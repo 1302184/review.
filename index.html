@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动物学 · 期末复习</title>
+<style>
+:root{
+  --bg:#fbfbfa; --card:#ffffff; --ink:#1f2328; --ink2:#4a5158; --ink3:#8b929a;
+  --line:#e6e4e0; --line2:#f0eeea;
+  --blue:#5b7c99; --blue-l:#eef3f7; --blue-d:#40596e;
+  --sand:#c9b79c;
+  --ok:#5c8a72; --warn:#b58a5c; --bad:#a86a6a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Songti SC","Songti SC","Noto Serif SC",serif; font-weight:600; letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+header{position:sticky; top:0; z-index:50; background:rgba(251,251,250,.93); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+.nav{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:4px;height:60px}
+.brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:17px;font-weight:700;letter-spacing:.08em;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--blue)}
+.nav a{padding:7px 12px;border-radius:6px;font-size:13.5px;color:var(--ink2);transition:.18s;white-space:nowrap}
+.nav a:hover{background:var(--line2);color:var(--ink)}
+.nav a.on{background:var(--blue-l);color:var(--blue-d);font-weight:500}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px 100px}
+.view{display:none;padding-top:42px}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--ink3);margin-bottom:12px}
+h1.big{font-size:33px;line-height:1.4;margin-bottom:12px}
+.lead{color:var(--ink2);font-size:15px;max-width:64ch}
+.hr{height:1px;background:var(--line);margin:36px 0}
+
+/* 徽标 */
+.b{display:inline-block;font-size:11px;line-height:1.7;padding:0 7px;border-radius:3px;white-space:nowrap;font-weight:400;vertical-align:1px}
+.lv1{background:#e6eef4;color:#3d5a70;border:1px solid #d5e2ea}
+.lv2{background:#f6f4ee;color:#8a7b5f;border:1px solid #ebe5d8}
+.lv3{background:#f4f4f3;color:#8f959b;border:1px solid #e9e8e5}
+.hard{background:#f9efef;color:#a06868;border:1px solid #efdede}
+
+/* 首页 */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.stat b{display:block;font-family:"Songti SC","Noto Serif SC",serif;font-size:26px;font-weight:700;color:var(--blue-d);line-height:1.35}
+.stat span{font-size:12.5px;color:var(--ink3)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--ink3)}
+.legend i{font-style:normal;margin-right:5px}
+.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:14px}
+.chcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer;transition:.18s}
+.chcard:hover{border-color:#cfd8de;transform:translateY(-2px);box-shadow:0 6px 18px rgba(60,70,80,.06)}
+.chcard .num{font-family:"Songti SC","Noto Serif SC",serif;font-size:11.5px;color:var(--sand);letter-spacing:.12em}
+.chcard h3{font-size:16px;margin:3px 0 5px}
+.chcard p{font-size:12px;color:var(--ink3);line-height:1.65;min-height:2.4em}
+.bar{height:3px;background:var(--line2);border-radius:2px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:.4s}
+
+/* 章节 */
+.layout{display:grid;grid-template-columns:208px 1fr;gap:42px}
+.sidenav{position:sticky;top:82px;align-self:start;font-size:13.5px}
+.sidenav .grp{font-size:11px;letter-spacing:.18em;color:var(--ink3);margin:16px 0 8px}
+.sidenav a{display:block;padding:5px 10px;border-radius:5px;color:var(--ink2);border-left:2px solid transparent}
+.sidenav a:hover{background:var(--line2)}
+.sidenav a.on{color:var(--blue-d);border-left-color:var(--blue);background:var(--blue-l);font-weight:500}
+.chead{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
+.chead .tag{display:inline-block;font-size:11.5px;color:var(--blue-d);background:var(--blue-l);padding:2px 9px;border-radius:20px;margin:0 6px 6px 0}
+.sec{margin-bottom:32px}
+.sec h3{font-size:17.5px;margin-bottom:12px;padding-left:12px;border-left:3px solid var(--blue);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sec ul{list-style:none}
+.sec li{padding:6px 0 6px 20px;position:relative;color:var(--ink2);border-bottom:1px dashed var(--line2)}
+.sec li:last-child{border-bottom:none}
+.sec li::before{content:"";position:absolute;left:4px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--sand)}
+.sec li b{color:var(--ink);font-weight:500}
+.note{background:var(--blue-l);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:13px 18px;font-size:13.5px;color:var(--blue-d);margin:14px 0}
+.vlab{font-size:11.5px;color:var(--ink3);margin:8px 0 0 12px}
+.vlab em{font-style:normal;color:var(--sand)}
+
+/* 名词行 */
+.trow{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line2)}
+.trow:last-child{border-bottom:none}
+.tmain{flex:1;min-width:0}
+.tterm{font-weight:500;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tdef{font-size:13.5px;color:var(--ink2);margin-top:1px}
+.tmark{display:flex;gap:4px;flex-shrink:0;align-items:center}
+.tmark button{font-family:inherit;font-size:11.5px;padding:2px 8px;border-radius:20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink3);transition:.15s;white-space:nowrap}
+.tmark button:hover{border-color:#cfd8de}
+.tmark button.s1{background:#eef4f0;border-color:#cddfd4;color:var(--ok)}
+.tmark button.s2{background:#f8f2ea;border-color:#e6d5bf;color:var(--warn)}
+.tmark button.s3{background:#f8eeee;border-color:#e6caca;color:var(--bad)}
+
+/* 筛选 */
+.filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.filters span{font-size:12px;color:var(--ink3);margin-right:2px}
+.filters button{font-family:inherit;font-size:12.5px;padding:4px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.filters button.on{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+
+/* 表格 */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:840px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.7}
+th{background:#f6f7f7;font-weight:500;color:var(--ink);white-space:nowrap}
+td:first-child,th:first-child{position:sticky;left:0;background:#fff;font-weight:500;border-right:1px solid var(--line2);z-index:1}
+th:first-child{background:#f6f7f7}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fcfcfb}
+tbody tr:hover td:first-child{background:#fcfcfb}
+
+/* 搜索 */
+.search{width:100%;padding:11px 16px;font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,124,153,.09)}
+
+/* 自测 */
+.modebar{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.modebar button{font-family:inherit;font-size:13.5px;padding:8px 18px;border-radius:7px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2);transition:.15s}
+.modebar button:hover{border-color:#cfd8de}
+.modebar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 32px;margin:16px 0 18px}
+.qmeta{font-size:12px;color:var(--ink3);letter-spacing:.06em;margin-bottom:10px}
+.qtext{font-size:16.5px;line-height:1.85;margin-bottom:20px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{text-align:left;font-family:inherit;font-size:14px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2);transition:.15s;line-height:1.7}
+.opt:hover{border-color:#cfd8de;background:#fcfcfb}
+.opt.right{background:#eef4f0;border-color:#a8c9b6;color:#3f6b52}
+.opt.wrong{background:#f8eeee;border-color:#d9b3b3;color:#8c4d4d}
+.exp{margin-top:14px;padding:13px 16px;background:#f7f8f8;border-radius:8px;font-size:13.5px;color:var(--ink2);display:none}
+.exp.on{display:block}
+.btn{font-family:inherit;font-size:13.5px;padding:8px 20px;border-radius:7px;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#fff;transition:.15s}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--blue-d);border-color:var(--line)}
+.btn.ghost:hover{background:var(--blue-l);border-color:#cfd8de}
+.btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+
+/* 翻卡 */
+.flash{background:#fff;border:1px solid var(--line);border-radius:14px;padding:50px 40px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.flash .fq{font-family:"Songti SC","Noto Serif SC",serif;font-size:26px;font-weight:700;letter-spacing:.03em}
+.flash .fh{font-size:12.5px;color:var(--ink3);margin-top:14px}
+.flash .fa{font-size:15px;line-height:2;color:var(--ink2);text-align:left;max-width:62ch;margin:0 auto}
+.grade{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+/* 论述 */
+.esq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-bottom:14px}
+.esq h3{font-size:15.5px;line-height:1.8;margin-bottom:5px}
+.esq .src{font-size:12px;color:var(--ink3);margin-bottom:12px}
+.esq .pts{display:none;margin-top:12px;background:#f9f9f8;border-radius:8px;padding:14px 18px}
+.esq .pts.on{display:block}
+.esq .pts li{font-size:13.5px;color:var(--ink2);margin-left:18px;line-height:1.95}
+
+/* 记忆法 */
+.mcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:12px}
+.mcard h3{font-size:15.5px;margin-bottom:8px}
+.mcard .mn{font-family:"Songti SC","Noto Serif SC",serif;font-size:16px;color:var(--blue-d);line-height:2;letter-spacing:.02em}
+.mcard .ex{font-size:13px;color:var(--ink2);margin-top:8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line2);border-radius:8px;margin-top:10px;overflow:hidden;font-size:13px}
+.cmp div{padding:9px 14px;border-bottom:1px solid var(--line2)}
+.cmp div:nth-child(odd){background:#fcfcfb}
+.empty{text-align:center;color:var(--ink3);padding:60px 0;font-size:14px}
+.tiny{font-size:12.5px;color:var(--ink3)}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:20px;background:var(--line2);color:var(--ink2)}
+.due{color:var(--bad)}
+/* 思考题全表 */
+.qch{font-size:13px;font-weight:600;color:var(--blue-d);margin:20px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.qrow{display:grid;grid-template-columns:26px 1fr 92px;gap:12px;align-items:start;padding:9px 0;border-bottom:1px dotted var(--line2);font-size:13.5px;line-height:1.8}
+.qrow b{color:var(--ink3);font-weight:500;font-size:12.5px;padding-top:2px}
+.qrow span{color:var(--ink2)}
+.qtag{font-family:inherit;font-size:11.5px;padding:2px 9px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.qtag:hover{border-color:var(--blue);color:var(--blue-d)}
+.qtag.nu{background:#f0ece3;border-color:#e3dbc9;color:#8a6d3b}
+.qtag.tp{background:var(--blue-l);border-color:#c9d8e4;color:var(--blue-d)}
+.qtag.es{background:#f4f7f4;border-color:#d6e0d6;color:#4f6b52}
+
+
+/* 大纲点名标记 */
+.b.dg{background:#f0ece3;color:#8a6d3b}
+.b.ref{background:#f2f2f2;color:#8a8a8a}
+/* 识图 */
+.figwrap{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:start}
+.figbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.figbox svg{width:100%;height:auto;display:block}
+.figcap{font-size:12.5px;color:var(--ink3);text-align:center;margin-top:6px}
+.imwrap{position:relative;display:inline-block;max-width:100%;line-height:0}
+.imwrap img{display:block;max-width:100%;max-height:min(58vh,540px);width:auto;height:auto;border-radius:8px}
+.figbox{text-align:center}
+.mkimg{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:50%;background:#fff;border:1.2px solid var(--blue);color:var(--blue-d);font-size:11.5px;line-height:19px;text-align:center;font-weight:600;cursor:pointer;box-shadow:0 1px 3px rgba(60,80,100,.16);line-height:18px}
+.mkimg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mkimg .lb{position:absolute;left:23px;top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-weight:500;font-size:11.5px;color:var(--blue-d);background:rgba(255,255,255,.95);border:1px solid #dfe6ec;border-radius:4px;padding:2px 6px;line-height:1.5}
+.mkimg.r .lb{left:auto;right:23px}
+.figsrc{font-size:11px;color:var(--ink3);text-align:center;margin-top:4px}
+@media(max-width:760px){.mkimg .lb{font-size:10.5px;left:20px}}
+
+.mk{cursor:pointer}
+.mk circle{fill:#fff;stroke:#5b7c99;stroke-width:1.2;transition:.15s}
+.mk.on circle{fill:#5b7c99}
+.mk text{font:600 11px/1 "Noto Sans SC",sans-serif;fill:#3d5570;transition:.15s}
+.mk.on text{fill:#fff}
+.leader{stroke:#b9c6cf;stroke-width:.9;stroke-dasharray:2 2}
+.keylist{display:flex;flex-direction:column;gap:6px}
+.keyitem{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;transition:.15s}
+.keyitem:hover{border-color:#cfd8de}
+.keyitem.on{background:var(--blue-l);border-color:#c3d3df}
+.keyitem b{color:var(--blue-d);font-weight:600;min-width:18px}
+.keyitem span{color:var(--ink3)}
+.keyitem.on span{color:var(--ink)}
+
+/* 专题 */
+.topic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+.topic h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topic .q{font-size:12px;color:#8a6d3b;background:#f0ece3;border-radius:20px;padding:1px 9px}
+.chain{margin:12px 0 0}
+.chain .row{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px;line-height:1.85}
+.chain .row b{color:var(--blue-d);font-weight:600;font-size:13px}
+.chain .row span{color:var(--ink2)}
+.topic .tpl{margin-top:14px;background:#f9f9f8;border-radius:8px;padding:13px 17px;font-size:13px;color:var(--ink2);line-height:1.9}
+.topic .tpl b{color:var(--ink)}
+.toc2{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.toc2 a{font-size:12.5px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink2);background:#fff}
+.toc2 a:hover{border-color:var(--blue);color:var(--blue-d)}
+@media(max-width:900px){
+  .figwrap{grid-template-columns:1fr}
+  .chain .row{grid-template-columns:1fr;gap:2px}
+  .nav{overflow-x:auto;height:auto;padding:9px 14px;gap:0}
+  .brand{font-size:14.5px;margin-right:8px}
+  .nav a{padding:6px 9px;font-size:12.5px}
+  .wrap{padding:0 15px 70px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .chgrid{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr;gap:0}
+  .sidenav{position:static;display:flex;flex-wrap:wrap;gap:3px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .sidenav .grp{display:none}
+  .sidenav a{border-left:none;border-bottom:2px solid transparent;border-radius:0;padding:4px 7px;font-size:12px}
+  .sidenav a.on{border-left:none;border-bottom-color:var(--blue);background:none}
+  h1.big{font-size:25px}
+  .qbox{padding:20px 16px}
+  .flash{padding:34px 18px}
+  .flash .fq{font-size:21px}
+  .cmp{grid-template-columns:1fr}
+  .trow{flex-direction:column;gap:6px}
+  .tmark{align-self:flex-start}
+}
+
+.figmask{position:relative;cursor:pointer}
+.figmask.on img{filter:blur(6px) saturate(.6);opacity:.9}
+.maskhint{display:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;color:#5b7c99;background:rgba(255,255,255,.85);padding:8px 0}
+.figmask.on .maskhint{display:block}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand">动物学<span> · 复习</span></div>
+    <a href="#home" data-v="home" class="on">总览</a>
+    <a href="#chapter" data-v="chapter">章节</a>
+    <a href="#table" data-v="table">对比表</a>
+    <a href="#terms" data-v="terms">名词速查</a>
+    <a href="#memory" data-v="memory">记忆法</a>
+    <a href="#topic" data-v="topic">进化专题</a>
+    <a href="#quiz" data-v="quiz">自测</a>
+    <a href="#wrong" data-v="wrong">复习队列</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <section class="view on" id="v-home">
+    <div class="eyebrow">动物学 · 期末复习</div>
+    <h1 class="big">按「考什么、记多深」分级的一张复习地图</h1>
+    <p class="lead">全部内容按重要度分三档：<b>必背</b>是名词解释和论述题的落点，<b>常考</b>要能复述，<b>选看</b>多为低频或难记的细节，时间紧可以直接跳过。名词卡按遗忘曲线排队，到期的自动排到最前。</p>
+    <div class="stats" id="stats"></div>
+    <div class="legend">
+      <span><i class="b dg">大纲</i>复习思考题里点名的名词</span>
+      <span><i class="b ref">参考</i>思考题未点名，老师口头提过，了解即可</span>
+      <span><i class="b lv1">必背</i>直接考，必须能默写</span>
+      <span><i class="b lv2">常考</i>要理解、能复述</span>
+      <span><i class="b lv3">选看</i>低频或难记，可跳过</span>
+      <span><i class="b hard">难记</i>易混淆的细节，单独标注</span>
+    </div>
+    <div class="toc2" style="margin:20px 0 4px">
+      <a href="#topic">→ 进化专题：思考题大题链条</a>
+      <a href="#quiz" onclick="mode='fig'">→ 识图图谱：17 张 PPT 原图</a>
+      <a href="#quiz">→ 选择题 95 道</a>
+      <a href="#wrong">→ 复习队列：错题与到期卡片</a>
+    </div>
+    <div class="hr"></div>
+    <div class="eyebrow">章节进度</div>
+    <div class="chgrid" id="chgrid"></div>
+  </section>
+
+  <section class="view" id="v-chapter">
+    <div class="layout">
+      <aside class="sidenav" id="sidenav"></aside>
+      <main id="chapterBody"></main>
+    </div>
+  </section>
+
+  <section class="view" id="v-table">
+    <div class="eyebrow">横向对比</div>
+    <h1 class="big">把「门与纲的特征」摊在一张表上</h1>
+    <p class="lead">论述题拉开差距的地方，是能一口气说完整套特征。表格是动物学最省力的记忆载体：同一行读下来就是一段答案，同一列读下来就是一条演化线。</p>
+    <div id="tables"></div>
+  </section>
+
+  <section class="view" id="v-terms">
+    <div class="eyebrow">名词解释</div>
+    <h1 class="big">考前两小时的救命页</h1>
+    <p class="lead">按章节排列，输入关键词即时过滤。右侧标记掌握度，标成「模糊」「不会」的会进复习队列。</p>
+    <div style="margin:22px 0 10px"><input class="search" id="termSearch" placeholder="搜索名词或释义，例如：假体腔、双重呼吸、羊膜卵"></div>
+    <div class="filters" id="termFilters"><span>显示</span></div>
+    <div id="termList"></div>
+  </section>
+
+  <section class="view" id="v-memory">
+    <div class="eyebrow">记忆法</div>
+    <h1 class="big">口诀、对照与易混辨析</h1>
+    <p class="lead">动物学的难点不在理解，而在几十个门、纲的平行特征互相干扰。这一页专治「张冠李戴」：先用口诀锁住顺序，再用成对辨析切断混淆。</p>
+    <div id="memoryBody"></div>
+  </section>
+
+  <section class="view" id="v-topic">
+    <div class="eyebrow">思考题 · 大题</div>
+    <h1 class="big">一条一条演化线，就是一道论述题</h1>
+    <p class="lead">复习思考题里最难的是「梳理某个结构的进化史」这一类：答案不是某个纲的特征，而是一串类群的递进。下面每一条线都按「类群 → 结构 → 功能意义」排成可默写的链条，直接背链条即成段。</p>
+    <div class="toc2" id="topicToc"></div>
+    <div id="topicBody" style="margin-top:18px"></div>
+    <div class="hr" style="margin:34px 0 10px"></div>
+    <div id="qaBody"></div>
+  </section>
+
+  <section class="view" id="v-quiz">
+    <div class="eyebrow">自测</div>
+    <h1 class="big">四种练法，各管一段</h1>
+    <p class="lead">选择题查细节记忆；识图题是老师《重要图谱复习 2026》的 17 张原图，引线和名称都照 PPT 原样排在图外，照着记位置；翻卡按遗忘曲线啃名词；论述题只看答题骨架，确认自己能列够要点。</p>
+    <div class="modebar" id="modebar">
+      <button data-mode="mcq" class="on">选择题</button>
+      <button data-mode="fig">识图谱</button>
+      <button data-mode="card">名词翻卡</button>
+      <button data-mode="essay">论述要点</button>
+    </div>
+    <div class="filters" id="quizFilters"><span>抽题范围</span></div>
+    <div id="quizBody"></div>
+  </section>
+
+  <section class="view" id="v-wrong">
+    <div class="eyebrow">复习队列</div>
+    <h1 class="big">错题与到期名词</h1>
+    <p class="lead">这里只放你还没搞定的部分：做错的选择题、标成「模糊/不会」的名词，以及遗忘曲线到期需要重看的卡片。</p>
+    <div id="wrongBody" style="margin-top:24px"></div>
+  </section>
+
+</div>
+
+<script>
+/* ==================================================================
+   数据
+   重要度：1 必背（直接考）｜2 常考（要理解）｜3 选看（低频或难记）
+   ================================================================== */
+const DATA = {
+chapters:[
+{n:1,t:"绪论",sub:"构建层次 · 分类阶元 · 胚胎发育 · 中胚层",tags:["分类阶元","双名法","囊胚","端细胞法","体腔囊法"],
+points:[
+ {h:"动物体的构建层次",lv:2,items:["<b>原生质→细胞→组织→器官→系统→个体</b>；更高层次为种群→群落→生态系统","<b>组织</b>：形态功能相似的细胞与细胞间质构成；<b>器官</b>：不同组织组合完成特定功能；<b>系统</b>：功能相关的器官联合","高等动物十一大系统：皮肤、骨骼、肌肉、消化、呼吸、循环、排泄、生殖、内分泌、神经、感官"]},
+ {h:"分类阶元与命名法",lv:1,items:["阶元：<b>界、门、纲、目、科、属、种</b>；需要时加亚级（亚门、亚纲、亚种、变种）","<b>双名法</b>（林奈）：属名 + 种加词，拉丁文，属名首字母大写、种加词小写，印刷斜体；命名人姓氏正体、首字母大写","<b>三名法</b>：属名 + 种加词 + 亚种名，仅用于亚种","种是最基本的分类单位，生殖隔离是 species 的实质"]},
+ {h:"生物分界",lv:2,items:["两界说（动物、植物）→ 三界 → 四界 → <b>五界</b>（原核生物界、原生生物界、真菌界、植物界、动物界）","六界：将原核界拆为古细菌界与真细菌界","病毒不列入五界系统，因其无细胞结构"]},
+ {h:"胚胎发育与中胚层的形成",lv:1,items:["<b>受精卵→卵裂→囊胚→原肠胚→三胚层→器官形成</b>","<b>端细胞法（裂体腔法）</b>：在原肠胚期，内外胚层交界处的端细胞分裂形成中胚层带，中胚层带内部裂开成为体腔——见扁形、原腔、环节、软体、节肢等<b>原口动物</b>","<b>体腔囊法（肠体腔法）</b>：原肠背侧壁向外突出形成体腔囊，囊壁成为体腔膜——见棘皮、半索、脊索等<b>后口动物</b>","中胚层出现的意义：产生肌肉与结缔组织，运动、代谢、再生能力提高，为体腔和器官系统复杂化奠基"]},
+ {h:"发育类型",lv:2,items:["<b>直接发育</b>：幼体与成体形态相似，无变态（如蚯蚓、涡虫）","<b>间接发育</b>：经幼虫期再变态为成体（如担轮幼虫、牟勒氏幼体、面盘幼虫）"]},
+ {h:"动物学的分科与研究方法",lv:3,items:["按类群分：无脊椎动物学、脊椎动物学、昆虫学、鱼类学等","按侧面分：形态学、解剖学、胚胎学、生理学、分类学、生态学、古动物学","方法：观察描述、比较解剖、实验、胚胎学证据、分子系统学"]}
+],
+terms:[
+ {k:"物种",v:"生物分类的基本单位。指形态结构、生理功能、生态习性上具有稳定差异，且在一定地域内能相互交配并产生可育后代的一群个体。生殖隔离是物种的实质。",lv:1},
+ {k:"双名法",v:"林奈确立的生物命名法。每个物种的学名由属名和种加词构成，均用拉丁文，属名首字母大写、种加词小写，书写时斜体。",lv:1},
+ {k:"三名法",v:"在双名法基础上加亚种名，即属名 + 种加词 + 亚种名，用于亚种的命名。",lv:2},
+ {k:"组织",v:"由形态、功能相似的细胞和细胞间质共同构成的结构，如上皮、结缔、肌肉、神经四大基本组织。",lv:2},
+ {k:"器官",v:"由不同的组织按一定方式组合起来、完成一定功能的结构，如胃、肾、眼。",lv:2},
+ {k:"系统",v:"功能上密切相关的多个器官联合起来，共同完成机体某一方面生理功能的结构，如消化系统。",lv:2},
+ {k:"囊胚",v:"受精卵经卵裂形成的球状胚胎，中央有囊胚腔，壁由一层细胞构成。",lv:1},
+ {k:"原肠胚",v:"囊胚继续发育，一部分细胞迁移到内部形成原肠腔和胚孔，具外、内两个胚层，是两胚层阶段。",lv:1},
+ {k:"端细胞法",v:"又称裂体腔法。原肠胚期内外胚层交界处的端细胞分裂形成中胚层带，中胚层带内裂开形成体腔。为原口动物（扁形、原腔、环节、软体、节肢）所特有。",lv:1},
+ {k:"体腔囊法",v:"又称肠体腔法。由原肠背侧壁向外突出形成体腔囊，囊壁成为体腔膜（壁体腔膜与脏体腔膜），体腔囊扩大形成体腔。见于后口动物（棘皮、半索、脊索）。",lv:1},
+ {k:"直接发育",v:"胚胎发育完成后，幼体形态习性与成体相似、不经明显变态即长成成体的发育方式。",lv:2},
+ {k:"间接发育",v:"胚胎发育后需经幼虫期，幼虫经变态才成为成体的发育方式，如海产环节动物的担轮幼虫。",lv:2},
+ {k:"生物发生律",v:"又称重演律（海克尔），指个体发育过程简短地重演其系统发育的主要阶段，反映动物的进化历史。",lv:3,hard:1},
+ {k:"后口动物",v:"胚胎发育中原肠胚的胚孔发育为肛门（或肛门附近开口）、口在另一端重新形成的动物，行辐射卵裂与肠体腔法。包括棘皮、半索、脊索动物。",lv:2},
+ {k:"原口动物",v:"胚胎发育中胚孔直接发育为口的动物，行螺旋卵裂与端细胞法。包括扁形、原腔、环节、软体、节肢等。",lv:2}
+],
+tips:["记忆口诀：<b>原口裂体腔、后口肠体腔</b>——见到棘皮、半索、脊索就归后口，其余都是原口。"]},
+
+{n:2,t:"原生动物门",sub:"单细胞 · 细胞器 · 生殖方式",tags:["单细胞","伸缩泡","接合生殖","包囊"],
+points:[
+ {h:"主要特征",lv:1,items:["身体<b>仅由一个细胞构成</b>，以细胞器完成摄食、消化、呼吸、排泄、生殖等全部生命活动——这是它最本质的特征","细胞器分工：运动（鞭毛、纤毛、伪足）、营养（胞口、胞咽、食物泡）、排泄（<b>伸缩泡</b>）、感应（眼点、刺丝泡）","体制：无对称性，或只有球状、辐射状对称；无胚层、无组织器官","体表：细胞膜或表膜（表膜使体形固定）"]},
+ {h:"营养方式",lv:2,items:["<b>植物性营养</b>（自养）：具色素体，行光合作用，如眼虫","<b>动物性营养</b>（异养）：吞食颗粒，形成食物泡，如变形虫、草履虫","<b>渗透营养</b>（腐生）：吸收溶解的有机物，如多数寄生种类"]},
+ {h:"呼吸、排泄与调节",lv:1,items:["呼吸与排泄主要靠<b>体表扩散</b>，因体小、相对表面积大","<b>伸缩泡</b>：收集并排出多余水分，调节渗透压，主要见于淡水种类；海产种类多无","伸缩泡的收缩节律随环境渗透压而变——这是常考的细节"]},
+ {h:"生殖",lv:1,items:["无性：<b>二分裂</b>（最常见）、出芽、<b>复分裂</b>、<b>孢子生殖</b>（疟原虫）、<b>包囊</b>","有性：<b>接合生殖</b>（草履虫，交换小核）、配子生殖（同配、异配、卵式）","<b>包囊</b>：环境不良时分泌厚壁包裹，代谢降低，可随风传播，环境适宜时脱囊而出"]},
+ {h:"四个纲的比较",lv:2,items:["<b>鞭毛纲</b>：具鞭毛，1—多根；眼虫、锥虫、利什曼原虫、白蚁消化道内的超鞭毛虫","<b>肉足纲</b>：伪足运动，体表仅细胞膜；大变形虫、有孔虫、放射虫（后两者有壳，是重要的地层指示化石）","<b>孢子纲</b>：全寄生，无运动细胞器，顶复合器；疟原虫（间日疟、恶性疟）","<b>纤毛纲</b>：纤毛运动，具大核与小核两个核，有胞口胞肛；草履虫、钟虫"]},
+ {h:"与多细胞动物的区别",lv:3,items:["原生动物一个细胞即一个个体，细胞器相当于多细胞动物的器官系统","多细胞动物出现细胞分化、组织、胚层，细胞失去独立生活能力"]}
+],
+terms:[
+ {k:"原生动物",v:"动物界最原始、最低等的单细胞动物，身体由一个细胞构成，以细胞器完成营养、呼吸、排泄、生殖等全部生命活动。",lv:1},
+ {k:"伸缩泡",v:"原生动物细胞质中的排泄调节细胞器，由收集管和储蓄泡组成，不断收集多余水分与代谢废物并排出体外，从而调节细胞内渗透压。淡水种类普遍具有。",lv:1},
+ {k:"孢子生殖",v:"无性生殖的一种。孢子纲动物在孢子增殖阶段，核反复分裂后被细胞质包裹形成许多孢子，一个个体产生多个后代。",lv:1},
+ {k:"接合生殖",v:"原生动物特有的有性生殖方式。两个个体以口沟处贴合、交换小核（遗传物质），随后各自分裂形成新个体。草履虫为代表。",lv:1},
+ {k:"包囊",v:"原生动物在环境恶化时由体表分泌厚壁将自身包裹而成的结构。囊内代谢降低、抵抗力强，可随风传播，环境适宜时脱囊而出。",lv:1},
+ {k:"鞭毛",v:"原生动物（鞭毛纲）的运动细胞器，由轴丝与基体构成，自体表伸出，摆动使虫体运动，兼有造成摄食水流的作用。",lv:2},
+ {k:"伪足",v:"肉足纲原生动物细胞质向外突出形成的临时运动与摄食结构，兼有运动与吞噬功能（吞噬形成食物泡）。",lv:2},
+ {k:"胞器",v:"又称细胞器，原生动物细胞内执行特定生理功能的特化结构，如鞭毛、伸缩泡、食物泡，相当于多细胞动物的器官系统。",lv:2},
+ {k:"复分裂",v:"又称裂体增殖，核先反复分裂形成多个核，随后细胞质分割，一次产生多个子个体的无性生殖方式，如疟原虫在红细胞内。",lv:3},
+ {k:"顶复合器",v:"孢子纲动物前端特有的结构复合体，由极环、棒状体和微线体等组成，用于侵入宿主细胞。是孢子纲的重要鉴别特征。",lv:3,hard:1},
+ {k:"眼虫",v:"鞭毛纲的代表动物，具叶绿体可行光合作用（植物性营养），无光时可渗透营养，兼具动物与植物特征；具眼点与伸缩泡。",lv:2}
+],
+tips:["四纲识别一句话：<b>鞭毛游、伪足爬、孢子寄生、纤毛跑</b>。","易错：伸缩泡不是「排代谢废物」的主角，核心功能是<b>调节水分（渗透压）</b>。"]},
+
+{n:3,t:"多孔动物门（海绵）",sub:"最原始的侧生动物 · 水沟系 · 发育逆转",tags:["领鞭毛细胞","水沟系","侧生动物","芽球"],
+points:[
+ {h:"主要特征",lv:1,items:["<b>无真正的组织与器官</b>，仅有细胞分化：扁细胞、孔细胞、<b>领鞭毛细胞</b>、变形细胞、原细胞、骨细胞","体表具大量皮孔（入水孔），体内有中央腔（海绵腔）与出水孔，构成<b>水沟系</b>","<b>领鞭毛细胞</b>鞭毛摆动造成水流，领环滤食，行<b>细胞内消化</b>","具骨针（钙质、硅质）或海绵丝（角蛋白）构成骨骼","固着生活，体形不规则或辐射状，无真正对称"]},
+ {h:"水沟系的三种类型",lv:1,items:["<b>单沟型</b>：体壁薄，中央腔即海绵腔，领鞭毛细胞遍布腔壁——如白枝海绵","<b>双沟型</b>：体壁褶皱成流入管与辐射管，领鞭毛细胞限于辐射管壁","<b>复沟型</b>：进一步褶皱形成众多鞭毛室，滤水效率最高——如浴海绵","演化意义：折叠增加领鞭毛细胞的分布面积，提高滤水与摄食效率"]},
+ {h:"生殖与发育",lv:1,items:["无性：出芽生殖、<b>芽球生殖</b>（芽球含营养细胞，可越冬）","有性：多为雌雄同体，受精后发育为<b>两囊幼体</b>","两囊幼体附着变态时发生<b>发育逆转</b>：内层领鞭毛细胞翻向外、外层细胞转入内","发育逆转是无真正胚层的直接证据"]},
+ {h:"细胞类型",lv:3,items:["扁细胞：覆盖体表，可收缩；孔细胞：形成入水孔","领鞭毛细胞：滤食与造流；变形细胞：运送营养、形成骨针与生殖细胞","原细胞：未分化细胞，可再生为各类细胞——海绵再生能力强的根源"]},
+ {h:"进化地位",lv:1,items:["领鞭毛细胞与原生动物领鞭毛虫高度相似，说明起源特殊","无胚层、无组织器官，且发育中出现逆转，不可能是其他多细胞动物的祖先","故列为<b>侧生动物</b>，是动物演化树上的旁枝"]}
+],
+terms:[
+ {k:"海绵动物（多孔动物）",v:"又称海绵动物，最原始的、无真正组织器官分化的多细胞动物。体表具皮孔、体内有中央腔与出水孔，领鞭毛细胞造流滤食，固着生活，属侧生动物。",lv:1},
+ {k:"领鞭毛细胞",v:"海绵特有的细胞，一端具一根鞭毛、周围有细胞质膜构成的领环。鞭毛摆动推动水流，领环过滤食物颗粒，行细胞内消化。",lv:1},
+ {k:"发育逆转",v:"海绵发育中两囊幼体附着变态时，内部领鞭毛细胞翻转到外层、外层细胞转入内部，即内外层颠倒的现象。表明海绵无真正胚层。",lv:1},
+ {k:"芽球生殖",v:"海绵的无性生殖方式。环境不良时内部细胞聚集成团，外被厚膜形成芽球，可越冬，环境适宜时发育为新个体。",lv:1},
+ {k:"侧生动物",v:"指多孔动物。与原生动物领鞭毛虫亲缘较近，但无胚层、无组织器官，不是其他多细胞动物的祖先，而是演化树上的旁支。",lv:1},
+ {k:"两囊幼体",v:"海绵发育中的一个幼虫阶段，形似两个囊套叠，外层小细胞、内层大细胞（领鞭毛细胞）；变态时发生发育逆转形成成体。",lv:2},
+ {k:"水沟系",v:"海绵体内水流经过的管道系统，由入水孔、鞭毛室（或中央腔）和出水孔组成。分单沟型、双沟型、复沟型，是海绵摄食、呼吸、排泄的共同通道。",lv:1},
+ {k:"骨针",v:"海绵的骨骼，由造骨细胞分泌形成，分钙质与硅质，形态有单轴、三轴、多轴等；另有海绵丝（角蛋白）起支撑作用。",lv:2},
+ {k:"原细胞",v:"海绵中未分化的细胞，能分裂、迁移并分化为其他各类细胞，是海绵再生能力极强的原因。",lv:3,hard:1},
+ {k:"细胞内消化",v:"食物颗粒被细胞吞入形成食物泡，在细胞内由酶分解消化的方式。海绵、原生动物仅行细胞内消化，腔肠动物开始兼有细胞外消化。",lv:2}
+],
+tips:["水沟系演变主线：<b>单沟→双沟→复沟，越折叠越高效</b>，本质是扩大领鞭毛细胞的分布面积。"]},
+
+{n:4,t:"腔肠动物门（刺胞）",sub:"两胚层 · 辐射对称 · 皮肌细胞 · 世代交替",tags:["辐射对称","消化循环腔","刺细胞","多态现象"],
+points:[
+ {h:"主要特征",lv:1,items:["<b>辐射对称</b>，适应固着与漂浮生活","<b>真正的两胚层</b>：外胚层、内胚层，其间为<b>中胶层</b>（无细胞或含少量细胞，起支持作用）","具<b>消化循环腔</b>，仅一个口，兼肛门作用——<b>不完全消化系统</b>","首次出现<b>组织分化</b>：<b>皮肌细胞</b>（上皮肌细胞），兼具上皮与收缩功能","<b>网状神经</b>：神经细胞突起相连成网，无神经中枢，传导不定向","<b>刺细胞</b>为特有，用于捕食与防御","呼吸与排泄靠体表扩散（体制小、细胞与外界距离短）"]},
+ {h:"两种基本体型",lv:1,items:["<b>水螅型</b>：圆筒状、固着，口向上，触手环生，适于摄食","<b>水母型</b>：伞状、漂浮，口向下，中胶层厚，适于浮游","两者基本结构相同，可视为同一结构在两个方向上的适应"]},
+ {h:"生殖与世代交替",lv:2,items:["无性：出芽生殖（水螅型常见）、纵分裂","有性：多雌雄异体，经<b>浮浪幼虫</b>（planula）","<b>世代交替</b>：水螅型行无性生殖产生水母型，水母型行有性生殖产生水螅型——如薮枝螅","<b>多态现象</b>：群体中个体分化为营养体、生殖体、指状体等"]},
+ {h:"三个纲的比较",lv:1,items:["<b>水螅纲</b>：水螅型与水母型均发达，多世代交替；中胶层无细胞；生殖细胞由外胚层产生——水螅、薮枝螅、桃花水母、僧帽水母","<b>钵水母纲</b>：水母型发达、水螅型退化；中胶层厚且含细胞；生殖细胞由内胚层产生；伞缘具触手与感觉器——海月水母、海蜇","<b>珊瑚纲</b>：只有水螅型；消化循环腔有隔膜（隔片）；具外胚层分泌的石灰质骨骼——海葵、珊瑚、鹿角珊瑚"]},
+ {h:"细胞类型",lv:3,items:["外胚层：皮肌细胞、刺细胞、感觉细胞、神经细胞、间细胞（未分化，可补充各类细胞）","内胚层：皮肌细胞（具鞭毛，可吞噬）、腺细胞（分泌消化酶，行细胞外消化）","中胶层：支持与物质运输"]},
+ {h:"进化地位",lv:1,items:["首次出现胚层、组织、消化腔与神经系统，是低等多细胞动物向高等动物演化的关键环节","但仍无体腔、无器官系统，神经为网状，故仍属低等"]}
+],
+terms:[
+ {k:"刺胞动物",v:"即腔肠动物，因具刺细胞得名。真正两胚层、辐射对称、有组织分化的低等多细胞动物，具消化循环腔与网状神经系统。",lv:1},
+ {k:"辐射对称",v:"通过身体中央轴的任一纵切面都能把身体分成相等的两半的对称形式，适应固着与漂浮生活，如腔肠动物。",lv:1},
+ {k:"消化循环腔",v:"腔肠动物体内由内胚层围成的腔，兼具消化与循环（输送营养）功能，只有一个开口，口兼肛门，属不完全消化系统。",lv:1},
+ {k:"网状神经",v:"腔肠动物的神经系统，神经细胞以突起彼此相连成网，无神经中枢，传导无定向，是最原始的神经系统。",lv:1},
+ {k:"刺细胞",v:"腔肠动物特有的细胞，内含刺丝囊与盘曲的刺丝，受刺激时刺丝射出并放出毒液，用于捕食与防御。",lv:1},
+ {k:"皮肌细胞",v:"又称上皮肌细胞，腔肠动物内外胚层的主要细胞，基部有肌原纤维，既起上皮的保护、分泌作用，又能收缩完成运动，代表上皮与肌肉尚未分化。",lv:1},
+ {k:"多态现象",v:"群体生活的腔肠动物（如薮枝螅、僧帽水母）中不同个体在形态与功能上分化（营养体、生殖体、指状体等），共同维持群体生活。",lv:2},
+ {k:"浮浪幼虫",v:"腔肠动物（及部分低等动物）的幼虫，椭圆形、全体被纤毛，营浮游生活，后附着变态为水螅型。",lv:2},
+ {k:"世代交替",v:"生活史中无性世代（水螅型，行出芽生殖）与有性世代（水母型，行有性生殖）相互交替的现象。",lv:2},
+ {k:"中胶层",v:"腔肠动物内外胚层之间的非细胞或含少量细胞的结构，起支持与连接作用。钵水母纲的中胶层最厚并含细胞。",lv:2},
+ {k:"隔膜",v:"珊瑚纲消化循环腔内由内胚层向腔内突出的膜状结构（隔片），增加消化吸收面积并支持体壁，是珊瑚纲区别于其他两纲的重要特征。",lv:3,hard:1},
+ {k:"间细胞",v:"腔肠动物外胚层中未分化的细胞，可分裂分化为皮肌细胞、刺细胞、生殖细胞等，参与再生。",lv:3}
+],
+tips:["三纲鉴别抓三点：<b>有没有水母型、中胶层有无细胞、生殖细胞来自哪个胚层、消化腔有无隔膜</b>。","水螅型口朝上固着、水母型口朝下漂浮——判断时先看口的朝向。"]},
+
+{n:5,t:"扁形动物门",sub:"两侧对称 · 三胚层 · 皮肌囊 · 寄生适应",tags:["两侧对称","中胚层","皮肌囊","原肾管"],
+points:[
+ {h:"主要特征",lv:1,items:["<b>两侧对称</b>（左右对称）：首次出现，身体分前后、左右、背腹，运动定向，感官与神经向头端集中","<b>三胚层</b>：外、中、内胚层；中胚层形成<b>实质组织</b>","<b>无体腔（无体腔动物）</b>，实质填充于体壁与肠之间","体壁与肌肉构成<b>皮肌囊</b>（环肌、纵肌、斜肌、背腹肌）","<b>不完全消化系统</b>（有口无肛门），涡虫肠管分支","排泄：<b>原肾管</b>，末端为焰细胞","<b>梯状神经系统</b>：一对脑神经节 + 纵神经索 + 横神经连合","多雌雄同体，生殖系统发达"]},
+ {h:"三个纲的比较",lv:1,items:["<b>涡虫纲</b>：自由生活，体表具纤毛与杆状体，有眼点与耳突，肠管分支，再生力强——涡虫、笄蛭涡虫","<b>吸虫纲</b>：全寄生，体表为角质层或合胞体层，具口吸盘与腹吸盘，消化系统退化，生活史需 1—2 个中间寄主——日本血吸虫、华枝睾吸虫（肝吸虫）、布氏姜片虫","<b>绦虫纲</b>：全寄生肠道，体分头节、颈、节片（未成熟、成熟、妊娠节片），<b>无消化道</b>靠体表吸收，生殖系统极度发达——猪带绦虫、牛带绦虫"]},
+ {h:"寄生的适应性特征",lv:1,items:["体表：合胞体层或角质层，抗宿主消化酶；绦虫体表具微毛，扩大吸收面积","附着：吸盘、小钩、吸槽","消化：退化甚至消失（绦虫），改由体表吸收已消化的养分","生殖：生殖系统极度发达，产卵量极大","生活史：复杂，有中间寄主与终寄主，幼虫阶段多样"]},
+ {h:"涡虫的排泄与神经",lv:2,items:["原肾管：焰细胞（盲端、内有纤毛束）→ 排泄管 → 排泄孔，只一端开口，主要排出多余水分","梯状神经：头端一对脑神经节，向后发出纵神经索，索间有横神经相连","感官：眼点（感光，不能成像）、耳突（化学感受）、触觉细胞"]},
+ {h:"寄生虫病防治原则",lv:2,items:["控制传染源：治疗病人与病畜、消灭保虫宿主（如灭螺）","切断传播途径：管粪管水、不生食或半生食鱼虾蟹、蔬菜要洗净","保护易感人群：健康教育、改善卫生条件、流行区普查普治"]},
+ {h:"中胚层出现的意义",lv:1,items:["产生肌肉与结缔组织，运动能力与代谢水平提高","形成实质组织，具储能、运输与再生作用","为体腔的形成与器官系统的复杂化奠基——这是动物进化史上的重大事件"]}
+],
+terms:[
+ {k:"左右对称",v:"又称两侧对称。通过身体纵轴只有一个对称面，把身体分成左右相等的两半，并有前后、背腹之分。使运动定向、感官头化，是动物由水生到陆生、由固着到爬行的重要进化基础。",lv:1},
+ {k:"实质组织",v:"扁形动物中由中胚层形成的、填充于体壁与消化管之间的柔软组织，具贮藏营养、输送物质、保护内脏和再生等作用。",lv:1},
+ {k:"皮肌囊",v:"由外胚层来源的表皮层与中胚层来源的肌肉层紧密结合而成的囊状结构，包被全身，兼保护与运动功能。扁形、原腔、环节动物均具。",lv:1},
+ {k:"原肾管",v:"由外胚层内陷形成的排泄器官，由焰细胞、排泄管和排泄孔组成。焰细胞为盲端，内有纤毛束摆动推动液体，只一端开口，主要排出多余水分，调节离子能力弱。",lv:1},
+ {k:"不完全消化系统",v:"只有口而无肛门的消化系统，消化腔仅一个开口，兼摄食与排遗功能。腔肠动物、扁形动物属此。",lv:1},
+ {k:"中间寄主",v:"寄生虫生活史中幼虫所寄生的寄主称中间寄主；成虫或有性生殖阶段所寄生的寄主称终寄主（终宿主）。",lv:1},
+ {k:"寄生",v:"一种生物（寄生物）生活在另一生物（寄主）的体表或体内，从中获得营养并对寄主造成一定损害的生活方式。",lv:2},
+ {k:"牟勒氏幼体",v:"海产涡虫类（牟勒涡虫）的幼虫，形似帽状、边缘具纤毛叶，营浮游生活，后变态为成体，是间接发育的例证。",lv:3,hard:1},
+ {k:"涡虫纲",v:"扁形动物门的一纲，多自由生活，体表具纤毛与杆状体，有眼点与耳突，肠管分支，梯状神经，再生力强。",lv:2},
+ {k:"吸虫纲",v:"扁形动物门的一纲，全部寄生，体表具角质层或合胞体层，具口吸盘与腹吸盘，消化系统退化，生活史复杂并需中间寄主。代表有日本血吸虫、肝吸虫。",lv:2},
+ {k:"绦虫纲",v:"扁形动物门的一纲，全部寄生肠道，体分头节、颈和节片，无消化道而由体表吸收营养，生殖系统极度发达。如猪带绦虫。",lv:2},
+ {k:"合胞体层",v:"寄生扁形动物体表由细胞融合形成的一层多核原生质层（微毛层），能抵抗宿主消化酶、便于吸收营养并具保护作用。",lv:3,hard:1},
+ {k:"杆状体",v:"涡虫上皮中的一种棒状分泌体，遇刺激时排出，遇水膨胀形成黏液，用于捕食防御和形成茧。",lv:3},
+ {k:"焰细胞",v:"原肾管的末端细胞，呈管状或球形，内有一束纤毛不断摆动（形似火焰）驱动体腔液流动，故得名。",lv:2},
+ {k:"再生",v:"动物体失去部分结构后重新形成完整个体的能力。涡虫再生力极强，与其体内大量未分化的间质细胞（新生细胞）有关。",lv:2}
+],
+tips:["三纲一句话：<b>涡虫自由带纤毛，吸虫有吸盘要寄主，绦虫无肠分节片</b>。","辨析：<b>原肾管一端开口（焰细胞端盲），后肾管两端开口</b>——这是名词解释最常设的陷阱。"]}
+,{n:6,t:"假体腔动物（原腔）",sub:"假体腔 · 完全消化系统 · 角质层 · 蛔虫生活史",tags:["假体腔","完全消化系统","角质层","孤雌生殖"],
+points:[
+ {h:"假体腔的本质（核心）",lv:1,items:["<b>假体腔 = 原体腔</b>：胚胎期囊胚腔的残存，位于体壁与肠壁之间","腔内<b>没有体腔膜（上皮）衬里</b>——这是与真体腔最本质的差别","比无体腔进步：为内脏提供容纳空间、起流体静力骨骼作用、便于物质运输","比真体腔原始：无体腔膜，器官不能悬系，肌肉与体壁未充分分化"]},
+ {h:"主要特征",lv:1,items:["体表具<b>角质层</b>，有蜕皮现象；体壁只有纵肌、无环肌，只能蛇形摆动","<b>完全消化系统</b>：口、咽、肠、直肠、肛门俱全（首次出现肛门）","排泄：腺型或管型原肾管","神经：筒状（围咽神经环 + 纵神经索）","雌雄异体，雄虫较小、尾端卷曲、具交合刺"]},
+ {h:"蛔虫的形态与生活史",lv:1,items:["成虫寄生于人小肠，雌虫产卵（日产约 20 万粒），卵随粪便排出","卵在外界发育为含幼虫的感染性卵，被人误食","幼虫在小肠孵出→穿肠壁入血→肝→右心→肺（在肺泡内蜕皮发育）→沿气管上行至咽→吞咽回小肠发育为成虫","感染途径：不洁蔬菜瓜果、手污染、苍蝇携带；儿童感染率高","症状：幼虫移行引起肺部炎症，成虫夺营养、引起腹痛或肠梗阻","防治：粪便无害化处理、饭前便后洗手、不生食不洁蔬菜"]},
+ {h:"其他类群",lv:2,items:["<b>轮虫</b>：体前端具头冠（轮盘）用于运动和摄食，咽部具咀嚼器；<b>孤雌生殖</b>为主，环境不良时产生休眠卵行有性生殖","<b>线虫</b>：蛔虫、蛲虫、钩虫、丝虫、秀丽隐杆线虫（模式生物）","<b>腹毛动物、线形动物、棘头动物</b>：体小，多水生或寄生"]},
+ {h:"与人类的关系",lv:3,items:["寄生线虫危害人畜健康（蛔虫、钩虫、丝虫、鞭虫）","农业害虫：根结线虫、松材线虫（造成松树枯萎）","模式生物：秀丽隐杆线虫是发育生物学与遗传学的重要材料","自由生活种类参与土壤物质循环"]}
+],
+terms:[
+ {k:"假体腔",v:"又称原体腔。胚胎期囊胚腔的残存，位于体壁与肠壁之间，腔内没有体腔膜（上皮）衬里。具流体静力骨骼和运输作用，但因缺体腔膜、器官不能悬系而比真体腔原始。",lv:1},
+ {k:"完全消化系统",v:"具有口和肛门两个开口的消化系统，食物沿单一方向通过消化道，消化吸收更充分，可分段行使不同功能。从线虫动物（原腔动物）开始出现。",lv:1},
+ {k:"孤雌生殖",v:"又称单性生殖，指卵不经受精即发育为新个体的生殖方式。轮虫在环境适宜时主要行孤雌生殖，可迅速增殖；环境不良时才产生休眠卵行有性生殖。",lv:1},
+ {k:"角质层",v:"原腔动物体表由上皮细胞分泌形成的坚韧非细胞层（胶原蛋白为主），具保护、防干燥与抵抗宿主消化酶的作用；生长中需蜕皮。",lv:2},
+ {k:"咀嚼器",v:"轮虫咽部特化的肌肉质结构，由砧骨与锤骨组成，用于咀嚼食物，是轮虫分类的重要依据。",lv:3,hard:1},
+ {k:"休眠卵",v:"轮虫在环境不良时行有性生殖所产生的厚壳卵，可耐受干燥与低温，环境适宜时孵化，是度过不良环境的适应。",lv:3,hard:1},
+ {k:"原体腔",v:"即假体腔，见该条。强调其来源为胚胎期囊胚腔的残留，而非中胚层形成的体腔囊。",lv:2},
+ {k:"筒状神经系统",v:"原腔动物的神经系统，由围咽神经环和向前后延伸的纵神经索组成，形似筒状，比梯状神经更集中。",lv:2},
+ {k:"蜕皮",v:"体表角质层（或外骨骼）在生长过程中脱去并被新形成的结构所替代的现象。线虫、节肢动物均有，受蜕皮激素调控。",lv:2},
+ {k:"感染性卵",v:"蛔虫卵在外界发育到含幼虫阶段的卵，被宿主吞食后幼虫孵出而致感染。与之相对的是未受精卵或未发育卵。",lv:2}
+],
+tips:["假体腔一句话：<b>有腔无膜，来自囊胚腔</b>；真体腔：<b>有腔有膜，来自体腔囊</b>。"]},
+
+{n:7,t:"环节动物门",sub:"同律分节 · 真体腔 · 闭管式循环 · 后肾管",tags:["同律分节","次生体腔","后肾管","疣足"],
+points:[
+ {h:"主要特征",lv:1,items:["<b>同律分节</b>：除头部与尾部分节不明显外，体节形态基本相同，内部器官（隔膜、排泄管、神经节、血管）也按节排列","<b>次生体腔（真体腔）</b>：由体腔囊法形成，有体腔膜，中胚层肌肉分化为体壁肌与肠壁肌","<b>闭管式循环</b>：血液始终在血管内流动，出现能搏动的心脏（环毛蚓为 4 对环血管）","排泄：<b>后肾管</b>，两端开口（肾口通体腔、肾孔通体表）","运动器官：<b>疣足</b>（多毛类）与<b>刚毛</b>（寡毛类）","神经系统：<b>链状</b>（围咽神经环 + 腹神经链，每节一对神经节）","发育：海产种类多有<b>担轮幼虫</b>"]},
+ {h:"三个纲的比较",lv:1,items:["<b>多毛纲</b>：海生，具疣足与刚毛，有担轮幼虫，头部发达——沙蚕、巢沙蚕","<b>寡毛纲</b>：陆生或淡水，无疣足、刚毛少，雌雄同体，有环带——环毛蚓、水丝蚓","<b>蛭纲</b>：体节固定（常 34 节）、外观分环（次生环），前后端具吸盘，无刚毛，多吸食血液，唾腺含<b>蛭素</b>抗凝血——蚂蟥、医蛭"]},
+ {h:"环毛蚓的解剖要点",lv:2,items:["体壁：角质膜、上皮、环肌、纵肌、壁体腔膜（体腔上皮）","消化：口、咽、食管、嗉囊、砂囊、胃、肠（有盲肠）、肛门；肠壁有环肌纵肌，可蠕动","循环：背血管、腹血管、4 对环血管（心脏）、食道侧血管；血液含血红蛋白，红色","排泄：每节一对后肾管；另有咽头小肾管、隔膜小肾管","神经：脑（咽上神经节）、围咽神经、腹神经链","生殖：雌雄同体、异体受精，具环带、受精囊、储精囊；生殖时形成卵茧"]},
+ {h:"真体腔的进步意义",lv:1,items:["有体腔膜，器官可悬系于体腔，获得独立活动空间","肠壁获得独立肌肉层，消化道能自主蠕动，消化效率提高","体腔液可运输物质，生殖腺成熟后可直接排入体腔再由肾管排出","流体静力骨骼作用更有效，配合分节使运动更灵活"]},
+ {h:"分节的进化意义",lv:1,items:["分节是特化的开始：不同体节可特化出不同功能","为附肢的出现和异律分节奠定基础","使身体运动更灵活、局部损伤不至于致命"]},
+ {h:"与人类的关系",lv:3,items:["蚯蚓改良土壤、作饵料与蛋白饲料；水丝蚓指示水体污染","蚂蟥吸血用于医疗（断指再植消肿、抗凝药物蛭素的来源）","沙蚕是鱼类饵料，也是滩涂生态的重要环节"]}
+],
+terms:[
+ {k:"同律分节",v:"环节动物身体由许多形态基本相同的体节构成，不仅外部形态相似，内部器官（隔膜、排泄管、神经节、血管）也按节重复排列，是分节的原始形式。",lv:1},
+ {k:"真体腔（次生体腔）",v:"又称真体腔。由体腔囊法形成，囊壁成为体腔膜（壁体腔膜与脏体腔膜），故体腔有中胚层来源的上皮衬里。使消化道获得独立肌肉层、器官可悬系，是动物进化的重要标志。",lv:1},
+ {k:"闭管式循环",v:"血液始终在血管内流动、不流入血窦的循环方式。血管分动脉、静脉、毛细血管，流速快、压力稳定。环节动物、棘皮动物、脊索动物属此。",lv:1},
+ {k:"后肾管",v:"由中胚层与外胚层共同形成的排泄器官，两端开口：肾口开口于体腔（常具纤毛），肾孔开口于体表，可收集体腔液中的废物并调节离子平衡。环节动物、软体动物具之。",lv:1},
+ {k:"疣足",v:"多毛纲环节动物体节两侧的肉质扁平突起，分背叶与腹叶，具刚毛和足刺，用于爬行、游泳与呼吸。",lv:1},
+ {k:"担轮幼虫",v:"海产环节动物（及软体动物）的幼虫，陀螺形，具口前纤毛环（原担轮）与口后纤毛环，顶端有顶纤毛束，营浮游生活，后变态为成体。",lv:2},
+ {k:"卵茧",v:"环毛蚓生殖时环带分泌黏液形成茧，受精卵产于其中，茧脱落后在土壤中发育，直接发育为幼蚓。",lv:2},
+ {k:"环带",v:"寡毛类性成熟个体体前端若干体节表皮增厚形成的腺体带，生殖时分泌黏液形成卵茧，是其重要鉴别特征。",lv:2},
+ {k:"蛭素",v:"蛭类唾腺分泌的抗凝血物质，能阻止血液凝固，便于吸血；医学上用于抗凝治疗。",lv:2},
+ {k:"砂囊", v:"环毛蚓消化道中壁厚、肌肉发达的囊状部分，位于第 8 体节（部分资料写 8–9 节），用于磨碎食物，代替牙齿的机械消化。", lv:3},
+ {k:"隔膜",v:"环节动物相邻体节之间的横向中胚层隔膜，将体腔分隔成小室，并作为后肾管、血管、神经的通道。",lv:3},
+ {k:"链状（链索状）神经系统",v:"由咽上神经节（脑）、围咽神经环、腹神经链及每体节一对神经节构成，呈链索状；比梯状神经更集中，为中枢神经集中的表现，课件称“链索状神经系统”。",lv:1}
+],
+tips:["蚯蚓的「四件宝」：<b>同律分节、真体腔、闭管式循环、后肾管</b>——四个名词解释可互为依据。"]},
+
+{n:8,t:"软体动物门",sub:"外套膜 · 贝壳 · 开管式循环 · 齿舌",tags:["外套膜","贝壳","开管式循环","齿舌"],
+points:[
+ {h:"主要特征",lv:1,items:["身体分<b>头、足、内脏团</b>三部分，多为两侧对称（腹足类因扭转而不对称）","<b>外套膜</b>：背侧皮肤褶皱延伸包被内脏团，其分泌物形成<b>贝壳</b>","外套膜与身体之间为<b>外套腔</b>，内有鳃、排泄孔、生殖孔与肛门","贝壳三层：<b>角质层（壳皮）</b>、<b>棱柱层（壳层）</b>、<b>珍珠层</b>","消化：口腔内具<b>齿舌</b>，有独立的消化腺——肝胰腺","循环：<b>开管式</b>，血液流入<b>血窦（血腔）</b>；头足类为闭管式","呼吸：栉鳃（瓣鳃类的瓣鳃）、外套膜或肺（肺螺）","排泄：后肾管（肾管）","神经：脑、足、侧、脏四对神经节，头足类最发达","发育：担轮幼虫→（部分）面盘幼虫"]},
+ {h:"五个纲的比较",lv:1,items:["<b>单板纲</b>：原始，具 8 块骨板与梯状神经——新蝶贝","<b>无板纲</b>：无贝壳，体蠕虫状——毛皮贝","<b>腹足纲</b>：一枚螺旋壳，身体与内脏团扭转 180° 不对称，足宽大，头部具触角与眼——田螺、蜗牛、鲍、海兔","<b>瓣鳃纲（双壳纲）</b>：两片贝壳，无头无齿舌，斧状足，瓣鳃滤食，多具水管——河蚌、牡蛎、扇贝、珍珠贝","<b>头足纲</b>：足特化为腕与漏斗，壳退化或内藏，闭管式循环，神经与眼高度发达——乌贼、章鱼、鱿鱼、鹦鹉螺"]},
+ {h:"贝壳与珍珠的形成",lv:1,items:["贝壳由外套膜上皮分泌：外层角质层防酸蚀、中层棱柱层加厚、内层珍珠层（文石）使内壁光滑","<b>珍珠</b>：外套膜受伤后，上皮细胞包裹异物形成珍珠囊，分泌珍珠质层层沉积而成","人工养殖即向贝内植入外套膜小片与珠核诱导珍珠囊形成"]},
+ {h:"循环与呼吸的适应",lv:2,items:["开管式：心脏（心室 + 心耳）→ 动脉 → 血窦 → 静脉 → 鳃 → 心耳","头足类因运动快速、代谢高而演化为闭管式，具鳃心辅助","瓣鳃类鳃丝上的纤毛造成水流，兼呼吸与滤食","陆生肺螺以外套腔壁形成的「肺」呼吸"]},
+ {h:"神经与感官",lv:2,items:["四对神经节：脑（头）、足、侧（鳃）、脏（内脏），由神经连索相连","头足类神经节集中并具软骨保护，形成脑，能学习记忆","头足类眼的结构与脊椎动物眼相似（趋同），但视网膜结构相反","其他类群感官不发达，仅有平衡囊、嗅检器、眼点"]},
+ {h:"乌贼的适应（论述常考）",lv:1,items:["流线型身体、外套膜肌肉收缩经漏斗喷水推进","8 腕 2 触腕，触腕可迅速伸出捕食","闭管式循环、鳃发达，供氧充足","具软骨保护脑与眼，眼结构近似脊椎动物","神经系统无脊椎动物中最发达，具学习能力","墨囊施放墨汁、色素细胞变色隐蔽"]},
+ {h:"与人类的关系",lv:3,items:["食用与养殖：牡蛎、扇贝、鲍、鱿鱼、章鱼","珍珠养殖、贝壳工艺与石灰原料","危害：船蛆蛀蚀木材、钉螺传播血吸虫、福寿螺危害农田","化石（菊石、双壳类）用于地层划分"]}
+],
+terms:[
+ {k:"外套膜",v:"软体动物背侧皮肤褶皱向下延伸、包被内脏团的膜状结构。其上皮分泌物形成贝壳，其间的腔为外套腔，内含鳃与生殖、排泄孔，与呼吸、滤食、繁殖密切相关。",lv:1},
+ {k:"外套腔",v:"外套膜与内脏团、足之间的腔隙，内含鳃、生殖孔、排泄孔和肛门，水流经此完成呼吸与滤食。",lv:2},
+ {k:"贝壳",v:"由外套膜上皮分泌形成的保护结构，分三层：外层角质层、中层棱柱层、内层珍珠层。珍珠由外套膜分泌珍珠质包裹异物形成。",lv:1},
+ {k:"开管式循环",v:"血液由动脉流出后进入组织间的血窦（血腔）、再汇集入静脉回心的循环方式。血压低、流速慢，软体动物（头足类除外）与节肢动物属此。",lv:1},
+ {k:"血窦",v:"又称血腔，开管式循环中血液流出血管后所充盈的组织间隙，无真正血管壁，血液与组织液直接接触。",lv:1},
+ {k:"齿舌",v:"软体动物口腔底部由横列的角质齿片构成的锉状器官，可前后伸缩刮取食物，是软体动物的鉴别特征（瓣鳃类无齿舌）。",lv:1},
+ {k:"担轮幼体",v:"软体动物（及环节动物）的幼虫，具口前、口后两圈纤毛环，营浮游生活，后发育为面盘幼虫或变态为成体。",lv:2},
+ {k:"腹足纲",v:"软体动物最大的一纲，具一枚螺旋形贝壳，身体因内脏团与外套膜扭转 180° 而不对称，足宽大扁平，头部有触角与眼，多以齿舌刮食。如田螺、蜗牛、鲍。",lv:1},
+ {k:"瓣鳃纲",v:"又称双壳纲，具两片贝壳，无头无齿舌，足呈斧状，鳃呈瓣状兼呼吸与滤食，多具出入水管。如河蚌、牡蛎、扇贝。",lv:1},
+ {k:"头足纲",v:"软体动物最高等的一纲，足特化为腕与漏斗，贝壳多退化或内藏，循环为闭管式，神经与眼高度发达，运动靠外套膜喷水推进。如乌贼、章鱼、鹦鹉螺。",lv:1},
+ {k:"面盘幼虫",v:"海产腹足类与瓣鳃类的幼虫阶段，具面盘（纤毛叶）用于游泳与摄食，贝壳开始形成，后变态为成体。",lv:3,hard:1},
+ {k:"肝胰腺",v:"软体动物（及节肢动物）特有的消化腺，兼具分泌消化液（外分泌）与贮存营养的功能，是软体动物首次出现的独立消化腺。",lv:2},
+ {k:"平衡囊",v:"软体动物（瓣鳃类、头足类等）的平衡感觉器官，内含耳石与感觉细胞，可感知体位变化。",lv:3},
+ {k:"珍珠",v:"外套膜受刺激后上皮细胞包裹异物形成珍珠囊，分泌珍珠质层层沉积而成的球形结构。",lv:2},
+ {k:"扭转",v:"腹足类发育过程中内脏团与外套膜相对足和头部旋转 180° 的现象，使外套腔开口转向前方，导致身体不对称。",lv:3,hard:1}
+],
+tips:["五纲记法：<b>单板原始、无板无壳、腹足螺旋、瓣鳃两扇、头足快跑</b>。","三个「首次」：首次出现<b>独立消化腺（肝胰腺）</b>、首次出现<b>齿舌</b>、首次出现<b>外套膜与贝壳</b>。"]},
+
+{n:9,t:"节肢动物门",sub:"异律分节 · 外骨骼 · 混合体腔 · 马氏管",tags:["异律分节","几丁质外骨骼","混合体腔","马氏管"],
+points:[
+ {h:"主要特征",lv:1,items:["<b>异律分节</b>：体节形态功能分化、愈合成头、胸、腹等体区，附肢也分节并特化","<b>几丁质外骨骼</b>：上角质层、外角质层、内角质层三层，保护、防失水、供肌肉附着；生长需<b>蜕皮</b>","<b>混合体腔（血腔）</b>：真体腔与假体腔沟通形成","<b>开管式循环</b>：心脏（背血管）—动脉—血腔—静脉","呼吸：鳃（甲壳类）、书鳃（鲎）、<b>气管</b>（昆虫、多足类）、<b>书肺</b>（蛛形类）","排泄：<b>马氏管</b>（昆虫、蛛形类）、触角腺/绿腺（甲壳类）、基节腺（蛛形类）","神经：链状，神经节愈合前移；脑分前脑、中脑、后脑","肌肉：横纹肌成束，附着于外骨骼内侧，收缩快而有力","感觉器：复眼、单眼、触角、听器、平衡器","生殖：多雌雄异体、体内受精，卵生或卵胎生"]},
+ {h:"亚门与纲",lv:1,items:["<b>三叶虫亚门</b>：已灭绝，化石指示古生代地层","<b>螯肢亚门</b>：无触角，第一对附肢为螯肢；肢口纲（鲎）、蛛形纲（蜘蛛、蝎、蜱螨）","<b>甲壳亚门</b>：两对触角，鳃呼吸；虾、蟹、水蚤、藤壶","<b>气管亚门</b>：多足纲（蜈蚣、马陆）、昆虫纲","<b>有爪亚门</b>：栉蚕，兼有环节与节肢特征"]},
+ {h:"昆虫的适应特征",lv:1,items:["体分头、胸、腹；胸部 3 对足、2 对翅（或退化）","<b>口器</b>类型：咀嚼式（蝗虫）、刺吸式（蚊、蝉）、<b>舔吸式</b>（蝇）、虹吸式（蝶）；嚼吸式（蜜蜂）为教材补充","<b>变态</b>：完全变态（卵—幼虫—蛹—成虫，如蝶、甲虫）、不完全变态（卵—若虫—成虫，如蝗虫、蝉）","翅为体壁的突起，具翅脉；飞行能力扩大分布与取食范围","具复眼与单眼；触角形态多样，为分类依据","呼吸靠气管系统，气门可开闭以减少水分散失"]},
+ {h:"外骨骼与蜕皮",lv:1,items:["外骨骼由上皮分泌，几丁质与蛋白质为主，外覆蜡质层减少水分散失——这是节肢动物登陆成功的关键","外骨骼坚硬不能随体增大，须周期性蜕皮","蜕皮受<b>蜕皮激素</b>（前胸腺分泌）与<b>保幼激素</b>（咽侧体分泌）共同调控","蜕皮期间个体柔软、防御力弱，易受攻击"]},
+ {h:"排泄与渗透压调节",lv:2,items:["马氏管：中后肠交界处突出的盲管，浸浴血腔，吸收尿酸排入后肠——重要保水机制","触角腺（绿腺）：甲壳类的排泄器官，位于头部，开口于第二触角基部","基节腺：蛛形类排泄器官，开口于步足基节","尿酸不溶于水，以半固体或结晶形式排出，最大限度保水"]},
+ {h:"神经与内分泌",lv:2,items:["链状神经，神经节愈合前移，头部神经节集中形成脑","脑分前脑（视）、中脑（触角）、后脑（上唇）","复眼由许多小眼组成，具镶嵌视觉与运动感知","内分泌：脑激素—前胸腺（蜕皮激素）—咽侧体（保幼激素）构成调控轴；甲壳类有 X 器官与 Y 器"]},
+ {h:"繁盛的原因（论述）",lv:1,items:["外骨骼保护、防失水、供肌肉附着；蜕皮适应生长","异律分节与附肢特化，运动灵活、功能分工","气管/书肺解决陆上呼吸，马氏管解决保水","混合体腔与开管循环能耗低，适应小体型","神经系统集中、复眼与触角灵敏","体型小、生殖力强、食性广、世代短，易形成适应辐射","昆虫具翅，扩大分布与取食范围"]},
+ {h:"与人类的关系",lv:3,items:["有益：蜜蜂授粉与产蜜、家蚕产丝、虾蟹食用、瓢虫与寄生蜂生物防治、甲壳类作饵料","有害：蚊蝇传播疾病、蝗虫危害作物、蜱螨传播疾病、白蚁蛀蚀木材","模式生物：果蝇是遗传学研究的经典材料"]}
+],
+terms:[
+ {k:"异律分节",v:"节肢动物身体不仅分节，且各体节在形态、功能上分化并相互愈合形成头、胸、腹等体区，附肢也按体区特化为不同功能，是分节的高级形式。",lv:1},
+ {k:"几丁质外骨骼",v:"由上皮细胞向外分泌形成的坚硬覆盖物。节肢动物为几丁质外骨骼，分上角质层、外角质层、内角质层，具保护、防失水与供肌肉附着的作用，但限制生长，须蜕皮。",lv:1},
+ {k:"蜕皮",v:"节肢动物生长过程中，在蜕皮激素作用下旧外骨骼脱去、分泌新外骨骼的过程，使身体得以增大。蜕皮期间动物体柔软、防御力弱。",lv:1},
+ {k:"混合体腔",v:"又称血腔。节肢动物发育中真体腔的体腔囊壁破裂、与假体腔沟通融合而成的腔，内充满血液，兼具体腔与血管作用。",lv:1},
+ {k:"马氏管",v:"昆虫、蛛形类等陆生节肢动物的排泄器官，由中后肠交界处肠壁上皮外突形成的细长盲管，浸浴于血腔，吸收尿酸等废物排入后肠，是适应陆地生活的重要保水机制。",lv:1},
+ {k:"气管",v:"陆生节肢动物（昆虫、多足类）的呼吸器官，由体壁内陷形成，分支为微气管直接分布到组织细胞间，直接将氧送到细胞，不需血液运输。",lv:1},
+ {k:"书肺",v:"蛛形纲的呼吸器官，由腹部体壁内陷形成的囊状结构，内有众多片状褶皱（形似书页），血液在其中与空气进行气体交换。",lv:1},
+ {k:"书鳃",v:"肢口纲（鲎）的呼吸器官，由腹部附肢的片状结构重叠而成，形似书页，用于在水中呼吸。",lv:3,hard:1},
+ {k:"触角腺",v:"又称绿腺，甲壳类的排泄器官，位于头部，开口于第二触角基部，由后肾管同源演化而来。",lv:2},
+ {k:"基节腺",v:"蛛形类的排泄器官，开口于步足基节，与后肾管同源。",lv:3,hard:1},
+ {k:"完全变态",v:"昆虫变态的一种，生活史经卵、幼虫、蛹、成虫四个阶段，幼虫与成虫形态习性差异极大，蛹期完成组织重建（如蝶、甲虫、蜜蜂）。",lv:1},
+ {k:"不完全变态",v:"昆虫变态的一种，生活史只有卵、若虫、成虫三个阶段，若虫与成虫形态相似、翅渐次发育（如蝗虫、蝉、蜻蜓）。",lv:1},
+ {k:"复眼",v:"由许多小眼（ommatidia）组成的视觉器官，每小眼具角膜、晶体与视网膜细胞，成像为镶嵌像，对运动物体敏感。",lv:2},
+ {k:"气门",v:"昆虫气管系统在体壁上的开口，可开闭以调节气体交换与减少水分散失，多位于胸腹部两侧。",lv:2},
+ {k:"保幼激素",v:"由昆虫咽侧体分泌的激素，维持幼虫性状、抑制变态；与蜕皮激素协同调控蜕皮与变态。",lv:3,hard:1},
+ {k:"蜕皮激素",v:"由昆虫前胸腺分泌的激素，在脑激素（PTTH）作用下释放，促进蜕皮；其滴度变化决定蜕皮后为幼虫还是蛹/成虫。",lv:3,hard:1},
+ {k:"口器",v:"昆虫的取食器官，由头部的附肢演变而成。课件列咀嚼式、刺吸式、<b>舔吸式</b>、虹吸式四型，另有嚼吸式（教材补充），类型与食性相适应。",lv:2},
+ {k:"翅脉",v:"昆虫翅上的管状结构，内有气管、血液与神经，起支持作用；其分布（脉序）是昆虫分类与进化研究的重要依据。",lv:3}
+],
+tips:["保水三件套：<b>几丁质外骨骼 + 气管内陷 + 马氏管排尿酸</b>——论述「昆虫为什么能上陆」就答这三点。","激素辨析：<b>前胸腺→蜕皮激素（管蜕皮）；咽侧体→保幼激素（管保持幼虫形）</b>。"]},
+
+{n:10,t:"棘皮动物门",sub:"五辐射对称 · 水管系统 · 后口动物",tags:["次生性辐射对称","水管系统","内骨骼","后口动物"],
+points:[
+ {h:"主要特征",lv:1,items:["成体<b>五辐射对称</b>（次生性），幼虫为两侧对称","<b>内骨骼</b>：由中胚层形成，为钙质骨片，埋于体壁中，表面具棘刺","<b>水管系统</b>：体腔的一部分特化形成，由筛板、石管、环水管、辐水管、侧水管、管足与坛囊构成","<b>围血系统</b>：由体腔起源的管道包被血系统","呼吸排泄：<b>皮鳃</b>、管足、体表","神经：无神经节，围口神经环 + 辐神经，感官不发达","发育：<b>后口动物</b>，辐射卵裂、肠体腔法、胚孔发育为肛门"]},
+ {h:"水管系统的构造与功能",lv:1,items:["<b>筛板（穿孔板）</b>：海水入口，位于反口面","石管：钙质管，连接筛板与环水管","环水管：围绕口部，分出辐水管；辐水管再分出侧水管与管足","<b>管足</b>：末端具吸盘，基部有坛囊，坛囊收缩使液体压入管足而伸长","功能：运动、捕食、呼吸、感觉"]},
+ {h:"五个纲的比较",lv:1,items:["<b>海百合纲</b>：固着生活，口面向上，具柄或卷枝，腕分支——海百合、海羽星","<b>海星纲</b>：五腕或更多，腕与中央盘界限不明显，管足发达——海盘车、海燕","<b>海胆纲</b>：无腕，壳由骨板紧密愈合，具长棘与叉棘——紫海胆、马粪海胆","<b>海参纲</b>：体延长，骨片微小（骨针），口周具触手，呼吸树呼吸——刺参","<b>蛇尾纲</b>：腕细长、与中央盘界限明显，腕内无内脏——蛇尾、筐蛇尾"]},
+ {h:"进化地位",lv:1,items:["胚胎发育为后口、辐射卵裂、肠体腔法，与脊索动物一致","说明棘皮动物与脊索动物亲缘关系最近","成体的五辐射对称是适应固着或缓慢运动的次生性特化，掩盖了其两侧对称的本质"]},
+ {h:"与人类的关系",lv:3,items:["食用：海参、海胆生殖腺","药用：海参、海星提取物","危害：海盘车大量捕食贝类，危害牡蛎养殖；海胆啃食海带","研究价值：胚胎学研究的经典材料（海胆卵）"]}
+],
+terms:[
+ {k:"次生性辐射对称",v:"棘皮动物成体呈五辐射对称，但幼虫为两侧对称，说明其祖先为两侧对称动物，辐射对称是适应固着或缓慢运动生活的次生性适应。",lv:1},
+ {k:"水管系统",v:"棘皮动物特有的、由体腔一部分特化形成的管道系统，包括筛板、石管、环水管、辐水管、侧水管、管足与坛囊。管内充满液体，通过压力变化使管足伸缩，完成运动、摄食与呼吸。",lv:1},
+ {k:"管足",v:"水管系统末端伸出体表的管状结构，末端具吸盘，基部有坛囊。坛囊收缩时液体压入管足使其伸长吸附，用于运动、捕食与气体交换。",lv:1},
+ {k:"围血系统",v:"棘皮动物中包绕血系统的管状结构，由体腔起源，分内、外两层，辅助血系统完成物质运输，为棘皮动物特有构造。",lv:2},
+ {k:"内骨骼",v:"由中胚层形成的骨骼，位于体壁之内。棘皮动物的钙质骨片与脊椎动物的骨骼系统均属内骨骼，与上皮分泌的外骨骼来源不同。",lv:1},
+ {k:"皮鳃",v:"棘皮动物体壁向外突出的薄壁结构，体腔液与海水仅隔一层上皮，主要行气体交换与排泄，海星、海胆常见。",lv:2},
+ {k:"筛板",v:"又称穿孔板，棘皮动物水管系统的海水入口，位于反口面，密布小孔，海水经此进入石管。",lv:2},
+ {k:"坛囊",v:"管足基部膨大的囊状结构，收缩时将液体压入管足使管足伸长，舒张时管足缩短。",lv:3},
+ {k:"呼吸树",v:"海参特有的呼吸器官，由泄殖腔壁向前突出形成的树枝状管，管壁薄，借泄殖腔的水流进行气体交换。",lv:3,hard:1},
+ {k:"叉棘",v:"海胆、海星体表的小型钳状结构，用于清除体表污物、防御和辅助捕食。",lv:3,hard:1}
+],
+tips:["棘皮「三个后口证据」：<b>后口、辐射卵裂、肠体腔法</b>——答「为什么它与脊索动物亲近」就写这三条。","水管系统路径：<b>筛板→石管→环水管→辐水管→侧水管→管足</b>（坛囊在管足基部）。"]}
+,{n:11,t:"脊索动物门",sub:"三大特征 · 三个亚门 · 文昌鱼 · 逆行变态",tags:["脊索","背神经管","咽鳃裂","尾索动物"],
+points:[
+ {h:"三大主要特征（必背）",lv:1,items:["<b>脊索</b>：位于消化道背方、神经管腹方的支持性棒状结构，由富含液泡的泡状细胞构成，外被脊索鞘；低等类群终生保留，高等类群仅胚胎期出现，后被脊柱取代","<b>背神经管</b>：位于脊索背方的中空管状神经结构，由外胚层内陷卷褶形成，前端膨大为脑、后端为脊髓","<b>咽鳃裂</b>：咽部两侧壁上的成对裂孔。水生类群终生保留用于呼吸与滤食，陆生类群仅胚胎期出现，后演化为咽鼓管等结构"]},
+ {h:"次要特征",lv:1,items:["心脏位于消化道<b>腹面</b>","<b>闭管式循环</b>","<b>肛后尾</b>：尾伸至肛门之后","内骨骼（中胚层来源）","后口动物、辐射卵裂、肠体腔法"]},
+ {h:"与非脊索动物的对比",lv:1,items:["神经：<b>背神经管（中空）</b> vs 腹神经索（实心）","循环：心脏<b>腹位</b> vs 背位","支持：有<b>脊索</b> vs 无","呼吸：普遍具<b>咽鳃裂</b> vs 无或不普遍"]},
+ {h:"三个亚门",lv:1,items:["<b>尾索动物亚门</b>：脊索仅存在于幼体尾部；成体体外被被囊（被囊素）；<b>逆行变态</b>——幼体自由游泳具脊索与神经管，成体固着、脊索与神经管退化。海鞘、柄海鞘","<b>头索动物亚门</b>：脊索、背神经管、咽鳃裂终生保留且伸至身体前端；无头、无脑、无成对附肢；文昌鱼","<b>脊椎动物亚门</b>：脊索被脊柱（或软骨性脊柱）取代，出现头骨与脑；包括圆口纲、鱼纲、两栖纲、爬行纲、鸟纲、哺乳纲"]},
+ {h:"文昌鱼的结构要点",lv:2,items:["体侧扁、半透明，约 5 cm，前端有口笠与触须，营滤食","脊索纵贯全身并伸至背鳍前端","背神经管前端稍膨大（脑泡），无真正的脑","咽部具 180 对左右的鳃裂，围鳃腔","无成对附肢，具背鳍、尾鳍、臀鳍","排泄为分节的肾管（与扁形动物的原肾管同源），是原始的证据"]},
+ {h:"起源与进化意义",lv:2,items:["脊索动物与棘皮动物同源于后口动物祖先","幼体进化说：脊索动物祖先的幼体保留脊索并性成熟（幼态延续），如海鞘幼体","文昌鱼是研究脊索动物起源与脊椎动物起源的关键材料","脊椎动物由类似文昌鱼的祖先演化，脊索被脊柱取代、头部感官集中"]}
+],
+terms:[
+ {k:"脊索",v:"脊索动物身体背部、消化道与神经管之间的一条支持性棒状结构，由富含液泡的泡状细胞构成，外被脊索鞘。低等类群终生保留，高等类群仅胚胎期存在，后被脊柱取代。",lv:1},
+ {k:"背神经管",v:"脊索动物位于脊索背方、呈管状的中空神经结构，由外胚层内陷卷褶形成，前端膨大为脑、后端为脊髓。与无脊椎动物实心、腹位的神经索根本不同。",lv:1},
+ {k:"咽鳃裂",v:"脊索动物咽部两侧壁上的成对裂孔，使咽腔与外界相通。水生类群终生保留用于呼吸与滤食，陆生类群仅胚胎期出现，后演化为咽鼓管等。",lv:1},
+ {k:"逆行变态",v:"尾索动物（海鞘）特有的变态方式：幼体具脊索、背神经管和尾，能自由游泳；变态后尾部连同脊索、神经管退化消失，成体固着生活、结构反而更简单，故称逆行变态。",lv:1},
+ {k:"颌口类",v:"具有上下颌的脊椎动物，包括软骨鱼纲、硬骨鱼纲及所有陆生脊椎动物。颌的出现大大加强摄食能力，是脊椎动物进化中的重大事件。",lv:2},
+ {k:"无头类",v:"指头索动物（文昌鱼），因无明显头部、无脑和眼等头部感官而得名。其脊索、神经管、咽鳃裂终生保留且分化不明显。",lv:2},
+ {k:"尾索动物",v:"脊索动物门的一个亚门，脊索仅存在于幼体尾部，成体体表被被囊（被囊素），多固着生活。海鞘为典型代表，具逆行变态。",lv:2},
+ {k:"头索动物",v:"脊索动物门的一个亚门，脊索、背神经管与咽鳃裂终生保留并延伸至身体前端，无头无脑。文昌鱼为代表。",lv:2},
+ {k:"被囊素",v:"尾索动物成体体表分泌的类似纤维素的被囊物质，起保护作用，是尾索动物（被囊动物）名称的由来。",lv:3,hard:1},
+ {k:"围鳃腔",v:"文昌鱼等头索动物咽部外围由体壁褶皱形成的腔，鳃裂开口于其中，水流经围鳃腔由腹孔排出，兼具保护鳃裂的作用。",lv:3,hard:1},
+ {k:"幼态延续",v:"又称幼体生殖或幼体进化，指祖先的幼体性状在性成熟个体中保留并延续的现象，被认为是脊索动物起源的重要方式之一。",lv:3,hard:1}
+],
+tips:["三大特征按「一条索、一根管、一串裂」记：<b>脊索在背、神经管在其上、鳃裂在咽侧</b>——从上到下的空间顺序即答题顺序。"]},
+
+{n:12,t:"圆口纲与鱼纲",sub:"无颌与有颌 · 鳃 · 单循环 · 鳔",tags:["无颌类","鳃囊","偶鳍","单循环"],
+points:[
+ {h:"圆口纲：最原始的脊椎动物",lv:1,items:["<b>无上下颌、无成对附肢</b>，只有奇鳍","口为漏斗状吸盘，具角质齿；舌具齿，可活塞式运动——营半寄生","<b>鳃囊</b>：鳃丝着生于鳃囊内壁，鳃囊经鳃孔通外界（七鳃鳗 7 对）","单个鼻孔（单个嗅囊）、单个松果眼（顶眼）","脊柱仅为软骨的髓弓，<b>脊索终生存在</b>；无真正的头骨与偶鳍带骨","脑分五部但小脑不发达，10 对脑神经","单循环：一心房一心室，静脉窦—心房—心室—动脉圆锥"]},
+ {h:"七鳃鳗的寄生适应（常考）",lv:2,items:["口漏斗与角质齿吸附鱼体、锉破皮肤","唾腺分泌抗凝血物质，防止血液凝固","鳃囊可独立泵水，吸附时仍能呼吸","肠内有螺旋瓣延缓食物通过，充分吸收","寄生后造成宿主死亡，是渔业害鱼"]},
+ {h:"鱼纲的进步特征",lv:1,items:["<b>出现上下颌</b>（由鳃弓演变），可主动捕食、咬碎食物","<b>出现成对偶鳍</b>（胸鳍、腹鳍），提高运动与平衡能力","脊柱出现完整椎体（双凹型），脊索残留于椎体间","具鳃与鳃盖（硬骨鱼），呼吸效率提高","出现<b>鳔</b>（硬骨鱼）：调节浮力，与肺同源","<b>侧线</b>系统感知水流与低频振动；内耳具三个半规管","10 对脑神经，大脑为古脑皮，中脑视叶为高级中枢"]},
+ {h:"鱼类的躯体结构",lv:2,items:["皮肤：盾鳞（软骨鱼）、硬鳞或骨鳞（硬骨鱼）+ 黏液腺，减少摩擦","骨骼：头骨、脊柱（躯椎 + 尾椎）、肋骨、奇鳍与偶鳍骨","肌肉：大侧肌分节，W 形肌节，是游泳动力","消化：口腔具齿，无唾液腺；肠分化为十二指肠、回肠、直肠；软骨鱼有螺旋瓣，硬骨鱼有幽门盲囊","呼吸：鳃由鳃弓、鳃丝、鳃耙构成，逆流交换提高效率","循环：单循环，静脉窦—心房—心室—动脉圆锥（或球）","排泄：中肾，排氨；淡水鱼排稀尿、海水鱼排浓尿或通过鳃排盐","生殖：多体外受精、体外发育；软骨鱼体内受精、卵胎生或卵生"]},
+ {h:"渗透压调节（常考对比）",lv:2,items:["<b>淡水鱼</b>：体液渗透压高于环境，水不断渗入→少饮不饮、排大量稀尿、鳃主动吸收盐","<b>海水硬骨鱼</b>：体液渗透压低，水不断渗出→大量吞海水、排少量浓尿、鳃主动排盐","<b>软骨鱼</b>：血液中保留尿素与氧化三甲胺，使体液略高于海水，接近等渗"]},
+ {h:"洄游与分类",lv:2,items:["洄游：生殖洄游（如鲑鱼溯河）、索饵洄游、越冬洄游；与温度、光照、内分泌有关","<b>软骨鱼纲</b>：骨骼全为软骨，盾鳞，板鳃，无鳔，具螺旋瓣，体内受精——鲨、鳐、银鲛","<b>硬骨鱼纲</b>：骨骼硬骨化，骨鳞，具鳃盖，多具鳔——鲤、鲫、鲈、带鱼、大黄鱼；分肺鱼亚纲、总鳍鱼亚纲、辐鳍亚纲（占现代鱼类 90% 以上），总鳍鱼被视为四足动物祖先"]}
+],
+terms:[
+ {k:"无颌类",v:"指圆口纲动物，因无上下颌、无成对附肢而得名，是最原始的脊椎动物。口为漏斗状吸盘、具角质齿，营寄生或半寄生生活。如七鳃鳗、盲鳗。",lv:1},
+ {k:"有颌类",v:"具有上下颌的脊椎动物，包括软骨鱼纲、硬骨鱼纲及所有陆生脊椎动物。颌由鳃弓演变而来，使动物能主动捕食、咬碎食物，是脊椎动物进化史的重大进步。",lv:1},
+ {k:"鳃囊",v:"圆口纲特有的呼吸器官结构。鳃丝着生于鳃囊内壁，鳃囊经鳃孔与外界相通，水流由鳃孔进出完成气体交换。七鳃鳗有 7 对鳃囊。",lv:1},
+ {k:"鳔",v:"硬骨鱼消化管背侧突出的囊状结构，内充气体，通过分泌与吸收气体调节浮力，使鱼在不同深度保持静止；与肺同源。软骨鱼无鳔。",lv:1},
+ {k:"单循环",v:"血液每循环一周只经过心脏一次的循环方式，心脏为静脉心（一心房一心室）。鱼类与圆口类属此。",lv:1},
+ {k:"侧线",v:"鱼类及水生两栖类的感觉器官，位于体侧皮肤内的管状结构，能感知水流方向、压力变化与低频振动，用于定向与集群。",lv:2},
+ {k:"螺旋瓣",v:"软骨鱼及圆口类肠壁黏膜向腔内突出形成的螺旋状褶皱，延长肠道、增加吸收面积并延缓食物通过。",lv:2},
+ {k:"盾鳞",v:"软骨鱼的鳞片，由表皮与真皮共同形成，形似牙齿（具釉质、齿质与髓腔），又称皮齿，使体表粗糙如砂纸。",lv:2},
+ {k:"骨鳞",v:"硬骨鱼的鳞片，由真皮形成，分圆鳞与栉鳞，薄而透明，边缘有年轮可判断年龄。",lv:2},
+ {k:"偶鳍",v:"鱼类的成对附肢，即胸鳍与腹鳍，用于平衡、转向与制动，是四足动物四肢的前身。",lv:1},
+ {k:"中肾",v:"脊椎动物胚胎期及鱼类、两栖类成体的肾脏类型，由前肾之后的肾单位形成，排泄尿素或氨，调节水盐平衡。",lv:2},
+ {k:"洄游",v:"鱼类等水生动物因季节、生殖或索饵等原因进行的周期性定向迁移，分生殖洄游、索饵洄游与越冬洄游。",lv:2},
+ {k:"古脑皮",v:"又称旧皮层，硬骨鱼类大脑半球背侧由嗅觉神经构成的皮层，为嗅觉中枢，是大脑皮层演化的最早阶段。",lv:3,hard:1},
+ {k:"动脉圆锥",v:"软骨鱼与圆口类心脏心室前方能搏动的圆锥形结构，内有瓣膜，可辅助心脏泵血；硬骨鱼则退化为动脉球。",lv:3,hard:1}
+],
+tips:["鱼的「四个飞跃」：<b>颌、偶鳍、椎体、鳔</b>——「鱼类比圆口类进步」就答这四条。","渗透压口诀：<b>淡水不喝排稀尿，海水猛喝排浓尿，软骨鱼靠尿素</b>。"]},
+
+{n:13,t:"两栖纲",sub:"五趾型附肢 · 肺皮呼吸 · 不完全双循环 · 变态",tags:["五趾型附肢","肺皮呼吸","咽式呼吸","变态"],
+points:[
+ {h:"登陆要解决的六个问题（论述骨架）",lv:1,items:["支撑体重与运动 → <b>五趾型附肢</b>","呼吸方式改变 → 出现<b>肺</b>，皮肤辅助呼吸","防止水分散失 → 皮肤角质化（但极不完善）","陆地繁殖 → <b>尚未解决</b>（仍水中产卵、体外受精，无羊膜卵）","保持旺盛代谢 → 三腔心、不完全双循环，效率有限","适应复杂环境 → 神经与感官有所发展，但大脑仍以原脑皮为主"]},
+ {h:"躯体结构特点",lv:1,items:["皮肤：裸露、湿润、富含黏液腺，皮下毛细血管丰富，可行皮肤呼吸","骨骼：出现<b>五趾型附肢</b>与肩带、腰带；脊柱分化为颈椎（1 枚）、躯椎、荐椎（1 枚）、尾椎；<b>首次出现荐椎与腰带连接</b>","肌肉：出现水平隔（原始），鳃肌退化，四肢肌肉发达","消化：口腔腺、肌肉质可动舌；牙齿为同型齿、多出齿","呼吸：<b>肺皮呼吸</b>，无胸廓，行<b>咽式呼吸</b>","循环：<b>不完全双循环</b>，二心房一心室，血液混合；保留动脉圆锥","排泄：<b>中肾</b>，排尿素；皮肤也是排泄器官","神经：大脑为原脑皮，视叶（中脑）为高级中枢；10 对脑神经；出现可活动的眼睑与泪腺","生殖：多雌雄异体、体外受精（无尾类抱对）、卵生，<b>变态</b>发育"]},
+ {h:"三大目",lv:1,items:["<b>无足目</b>：无四肢，体蠕虫状，穴居；蚓螈","<b>有尾目</b>：具尾、四肢短小，终生或幼体有鳃；大鲵、蝾螈、蝾螈类","<b>无尾目</b>：成体无尾、后肢发达善跳，幼体蝌蚪有尾；青蛙、蟾蜍、林蛙"]},
+ {h:"不完善之处",lv:1,items:["皮肤角质化差，不能有效防止水分散失，故不能远离水","肺为囊状、面积小，需皮肤、口咽腔黏膜辅助呼吸","心脏三腔、血液混合，代谢水平低，<b>变温</b>","繁殖离不开水，无羊膜卵；幼体水生、用鳃呼吸","<b>休眠</b>：冬眠、夏眠度过不良季节"]},
+ {h:"生殖与发育",lv:2,items:["雄性抱对刺激雌性产卵，体外受精，卵产于水中","卵为端黄卵、卵黄多，行不完全卵裂","蝌蚪具外鳃→内鳃，有尾、无四肢，以植物性食物为主","<b>变态</b>：长出后肢→前肢→尾萎缩→鳃消失、肺形成→登陆","变态受甲状腺激素调控"]},
+ {h:"与人类的关系",lv:3,items:["有益：捕食害虫（蛙类）、食用（牛蛙）、药用（蟾酥）、实验材料","有害：部分蛙类携带寄生虫（裂头蚴）","保护：两栖类数量下降是环境质量下降的指标，多数为保护动物"]}
+],
+terms:[
+ {k:"肺皮呼吸",v:"两栖动物特有的呼吸方式，即用肺呼吸并以湿润的皮肤辅助进行气体交换。因肺结构简单、面积有限，皮肤呼吸承担相当比例（冬眠时几乎全靠皮肤）。",lv:1},
+ {k:"咽式呼吸",v:"两栖动物的呼吸运动方式。无胸廓，靠口腔底升降改变口腔容积：口腔底下降、鼻孔张开，空气入口腔；随后鼻孔关闭、口腔底上升，把空气压入肺；肺弹性回缩排出气体。",lv:1},
+ {k:"变态",v:"两栖动物个体发育中，幼体（蝌蚪）与成体在形态、结构、生理与习性上发生显著变化的过程，如蝌蚪用鳃呼吸、有尾，变态后具四肢、用肺呼吸。受甲状腺激素调控。",lv:1},
+ {k:"变温动物",v:"又称冷血动物，体温随环境温度变化而改变、缺乏完善体温调节能力的动物。鱼类、两栖类、爬行类属此，需冬眠或夏眠。",lv:1},
+ {k:"休眠",v:"动物在不良环境条件（低温、高温、干旱、缺食）下进入代谢降低、活动停止的状态。冬季的称冬眠，夏季的称夏眠。",lv:1},
+ {k:"五趾型附肢",v:"两栖类首次出现的、由肩带或腰带及一系列肢骨构成、末端具五趾的附肢。能把体重支撑于地面并使身体抬离地面，是脊椎动物登陆的关键适应，也是四足动物的基础。",lv:1},
+ {k:"不完全双循环",v:"心脏为二心房一心室、体循环与肺循环的血液在心室混合的循环方式。出现在两栖类与爬行类，供氧效率低于完全双循环。",lv:1},
+ {k:"原脑皮",v:"又称旧皮层，两栖类大脑半球背侧的神经组织，主要与嗅觉有关，是新脑皮的前身。爬行类开始出现新脑皮。",lv:3,hard:1},
+ {k:"荐椎",v:"脊柱中与腰带相连的椎骨。两栖类首次出现 1 枚荐椎与腰带连接，使后肢的支撑力能传递到躯干，是登陆的重要适应。",lv:2},
+ {k:"水平隔",v:"两栖类体腔中的横向结缔组织隔，位于体腔前部，是哺乳类膈肌的雏形，但两栖类的不完整、无肌肉。",lv:3,hard:1},
+ {k:"抱对",v:"无尾两栖类繁殖时雄体抱于雌体背部的行为，可刺激雌体产卵并使精子同时排出，提高体外受精率。",lv:2},
+ {k:"不完全卵裂",v:"卵黄多的端黄卵（如两栖类、鸟类、鱼类）在卵裂时只有动物极分裂、植物极不分裂或分裂慢的卵裂方式。",lv:3,hard:1},
+ {k:"蟾酥",v:"蟾蜍耳后腺与皮肤腺分泌的白色浆液干燥制成，含蟾毒配基，为中药，具强心、解毒作用。",lv:3}
+],
+tips:["两栖「五个不完善」：<b>皮不防水、肺面积小、心三腔、变温、繁殖离不开水</b>——与「登陆六难题」对照记。"]},
+
+{n:14,t:"爬行纲",sub:"羊膜卵 · 角质鳞 · 胸廓 · 次生腭",tags:["羊膜卵","角质鳞","胸廓","次生腭"],
+points:[
+ {h:"羊膜卵的结构与意义（必背）",lv:1,items:["<b>卵壳</b>：石灰质或革质，防失水、通气、保护（龟鳖类为钙质硬壳，蛇蜥为革质）","<b>羊膜</b>：包被胚胎形成<b>羊膜腔</b>，腔内充满羊水，为胚胎提供稳定的液体环境","<b>卵黄囊</b>：贮存营养，囊壁血管吸收养分","<b>尿囊</b>：贮存代谢废物并参与呼吸（尿囊膜血管交换气体）","意义：繁殖彻底脱离水，可在陆地产卵孵化，是脊椎动物登陆成功的里程碑；爬行类、鸟类、哺乳类合称<b>羊膜动物</b>"]},
+ {h:"主要特征",lv:1,items:["体表<b>角质鳞片</b>或甲（表皮来源），缺少皮肤腺，有效防止水分散失——真正适应干燥陆地","骨骼：<b>次生腭</b>使鼻腔与口腔分隔；<b>胸廓</b>由胸椎、肋骨、胸骨构成；具颞窝；四肢向体侧伸展","呼吸：肺呈海绵状、面积增大，<b>胸式呼吸</b>（肋间肌收缩）","循环：不完全双循环，二心房一心室，<b>心室出现不完全隔膜</b>（鳄类近完全），仍为变温","排泄：<b>后肾</b>，排尿酸（节省水分）；部分有盐腺","神经：大脑出现<b>新脑皮</b>；12 对脑神经；小脑与视叶发达","生殖：体内受精，具交配器（阴茎），卵生或卵胎生"]},
+ {h:"四个目",lv:1,items:["<b>喙头目</b>：仅楔齿蜥（新西兰），顶眼发达，最原始","<b>龟鳖目</b>：具背甲与腹甲，无齿具角质喙；龟、鳖、海龟","<b>有鳞目</b>：体被角质鳞，方骨可动；蜥蜴亚目（蜥蜴、壁虎）、蛇亚目（蛇，四肢退化、下颌左右不愈合可吞咽大食）","<b>鳄目</b>：<b>次生腭完整、槽生齿、双颞窝；心室具不完全室间隔，仅留一个潘氏孔</b>，循环接近完全双循环，最接近鸟类——扬子鳄、湾鳄"]},
+ {h:"头骨的颞窝类型",lv:3,items:["<b>无颞窝</b>：龟鳖类，头骨完整无孔","<b>上颞窝</b>：鱼龙等，仅一个孔","<b>双颞窝</b>：蜥蜴、蛇、鳄、鸟，两个孔，咀嚼肌附着面积大","<b>合颞窝</b>：哺乳类祖先（兽孔类），一个孔","颞窝为咀嚼肌提供收缩空间，颞窝类型是爬行动物分类与演化的重要依据"]},
+ {h:"比两栖类进步之处",lv:1,items:["皮肤角质化、缺腺体，解决保水","出现胸廓与胸式呼吸，肺面积增大","羊膜卵，繁殖脱离水","后肾排尿酸，保水","新脑皮出现，小脑发达，行为更复杂","四肢与骨骼更坚固，腰带与荐椎连接牢固（2 枚以上荐椎）"]},
+ {h:"与人类的关系",lv:3,items:["有益：龟鳖食用与药用（龟甲）、蛇肉与蛇毒（药用）、鳄皮","有害：毒蛇咬伤、蟒蛇吞食家畜","保护：多数为国家重点保护动物，严禁滥捕"]},
+ {h:"爬行类的适应辐射与灭绝",lv:3,items:["中生代是爬行动物的时代：恐龙、鱼龙、蛇颈龙、翼龙","适应辐射的原因：羊膜卵、角质鳞、胸廓与高效运动","白垩纪末大规模灭绝，可能与陨石撞击、气候变化有关","现存仅 4 目约 7000 种"]}
+],
+terms:[
+ {k:"羊膜",v:"羊膜卵内包被胚胎的薄膜，由胚胎外胚层与中胚层形成。其围成的羊膜腔内充满羊水，为胚胎提供稳定液体环境，防止干燥与机械损伤。",lv:1},
+ {k:"羊膜卵",v:"具有羊膜的卵，外有卵壳，内含羊膜腔（羊水）、尿囊与卵黄囊。使胚胎能在陆地发育而不依赖水环境，是爬行类、鸟类、哺乳类成功登陆的关键，这三类合称羊膜动物。",lv:1},
+ {k:"羊膜动物",v:"胚胎发育中出现羊膜（羊膜卵）的脊椎动物，包括爬行纲、鸟纲、哺乳纲。其繁殖摆脱对水的依赖，是真正的陆生脊椎动物。",lv:1},
+ {k:"颞窝",v:"爬行动物头骨侧面、眼眶后方的凹陷区域，为咀嚼肌（颞肌）提供附着与收缩空间。按有无与数目分无颞窝、上颞窝、双颞窝、合颞窝，是分类与演化的重要依据。",lv:2},
+ {k:"胸廓",v:"由胸椎、肋骨与胸骨围成的笼状结构。爬行动物首次出现完善胸廓，既保护心、肺，又通过肋间肌收缩使胸廓扩大、缩小完成胸式呼吸。",lv:1},
+ {k:"胸式呼吸",v:"依靠肋间肌收缩使胸廓扩大、胸腔负压增大而吸气，肋间肌舒张时胸廓缩小而呼气的呼吸方式。爬行类、鸟类、哺乳类的主要呼吸方式。",lv:1},
+ {k:"次生腭",v:"由前颌骨、上颌骨、腭骨等向口腔中央延伸形成的骨质隔板（其后为软腭），把鼻腔与口腔隔开，使动物咀嚼时仍能呼吸（教材写作“次生颚”）。鳄类最完整，哺乳类亦发达。",lv:1},
+ {k:"鳄目动物", v:"爬行纲中最高等的类群：次生腭完整、双颞窝、槽生齿、方骨可动；心室有不完全室间隔，仅留一个潘氏孔。如扬子鳄、湾鳄，其循环最接近鸟类与哺乳类。", lv:2},
+ {k:"尿囊",v:"羊膜卵内的囊状结构，由胚胎后肠突出形成，用于贮存代谢废物（尿酸），其壁血管参与气体交换，是胚胎的呼吸与排泄器官。",lv:2},
+ {k:"卵胎生",v:"受精卵在母体内发育、幼体从母体产出，但胚胎营养主要来自卵黄（而非母体胎盘）的生殖方式，如蝮蛇、部分鲨鱼。",lv:2},
+ {k:"盐腺",v:"爬行类（海龟、鳄等）与鸟类（海鸟）的排盐器官，位于眼周或鼻腔，可分泌高浓度盐溶液以维持渗透平衡。",lv:3,hard:1},
+ {k:"新脑皮",v:"由爬行动物开始出现的大脑半球表层的神经细胞层（灰质），接受嗅觉以外的各种感觉冲动，是哺乳类大脑皮层的前身。",lv:2},
+ {k:"端生齿",v:"牙齿着生于颌骨边缘（顶面）的方式。爬行动物牙齿有端生、侧生、槽生三种着生方式，槽生最进步（鳄类、哺乳类）。",lv:3,hard:1},
+ {k:"顶眼",v:"喙头目（楔齿蜥）等头顶的感光器官，由间脑顶部的松果体演化而来，可感知光照强度，参与体温调节与昼夜节律。",lv:3,hard:1},
+ {k:"方骨",v:"爬行类、鸟类头骨中与下颌关节的骨块。蛇类的方骨可动，使口能大幅张开吞咽大食；哺乳类方骨演化为砧骨。",lv:3,hard:1}
+],
+tips:["羊膜卵四件套：<b>壳、羊膜（羊水）、卵黄囊、尿囊</b>——答题时按「保护、环境、营养、排泄与呼吸」四个功能对应着写。","鳄类之所以最进步：<b>四腔心 + 完整次生腭 + 槽生齿</b>，三点缺一不可。"]}
+,{n:15,t:"鸟纲",sub:"羽毛 · 气质骨 · 气囊与双重呼吸 · 恒温",tags:["羽毛","气质骨","气囊","双重呼吸"],
+points:[
+ {h:"适应飞翔的形态与骨骼",lv:1,items:["体呈流线型，被<b>羽毛</b>（正羽、绒羽、纤羽），前肢为翼","<b>气质骨</b>：骨腔内充气并有骨质支架，既轻又坚","骨片愈合：<b>综荐骨</b>、<b>尾综骨</b>；<b>龙骨突</b>发达供胸肌附着；<b>开放式骨盆</b>；肋骨具钩状突","胸骨、锁骨（叉骨）发达，肩带牢固"]},
+ {h:"肌肉与消化",lv:1,items:["胸大肌、胸小肌发达，肌纤维细、红肌多，耐疲劳","消化：<b>有喙无齿</b>；<b>嗉囊</b>贮存软化、<b>腺胃</b>分泌消化液、<b>肌胃</b>以角质膜与砂粒磨碎食物","直肠极短，不贮存粪便以减重；粪尿混合排出"]},
+ {h:"呼吸：气囊与双重呼吸（必背）",lv:1,items:["肺呈海绵状，由各级支气管构成彼此吻合的密网管道，<b>缺乏弹性</b>","<b>气囊</b>：由支气管突出形成，分布内脏间与骨腔内，共 9 个（颈气囊、锁间气囊、前胸、后胸、腹气囊）","<b>双重呼吸</b>：吸气时新鲜空气一部分入肺交换、一部分入气囊；呼气时气囊中新鲜空气再经肺排出，肺在吸气与呼气时均能换气","意义：极大提高呼吸效率，满足飞行的高代谢需求；兼有减轻体重、散热作用"]},
+ {h:"循环与代谢",lv:1,items:["<b>完全双循环</b>，心脏四腔，<b>仅保留右体动脉弓</b>（哺乳类保留左体动脉弓）","心率快（小型鸟可达 600 次/分以上），代谢旺盛","<b>恒温</b>：体温 38—42℃，高于哺乳类；羽毛与气囊保温、代谢产热","红细胞有核（与哺乳类不同）"]},
+ {h:"排泄与生殖",lv:1,items:["后肾，排尿酸（半固体），<b>无膀胱</b>，减少水分与重量负担","雌性仅<b>左侧卵巢与输卵管</b>发达（右侧退化），减重","体内受精，卵生；卵有钙质硬壳，蛋白与卵黄供给营养","繁殖行为复杂：占区、筑巢、孵卵、育雏"]},
+ {h:"神经与感官",lv:2,items:["大脑<b>纹状体</b>发达（新脑皮薄），是复杂行为的中枢","小脑发达，维持飞行平衡；12 对脑神经","视觉<b>双重调节</b>：晶状体与角膜曲度均可改变，反应极快；瞬膜发达","听觉发达，但嗅觉多不发达（少数例外）","无外耳廓，仅有外耳道口"]},
+ {h:"三个总目与生态类群",lv:1,items:["<b>平胸总目</b>：胸骨扁平无龙骨突、羽毛均匀分布、无尾综骨，善走不善飞——鸵鸟、鸸鹋、几维","<b>企鹅总目</b>：前肢鳍状，羽毛鳞片状，善潜水游泳——企鹅","<b>突胸总目</b>：具龙骨突，善飞，占现存鸟类 95% 以上","突胸总目的生态类群：游禽、涉禽、攀禽、陆禽、猛禽、鸣禽"]},
+ {h:"始祖鸟与起源",lv:2,items:["始祖鸟（侏罗纪）兼具：鸟类特征——被羽、前肢为翼、具羽毛；爬行类特征——具牙齿、长尾由多枚尾椎组成、前肢三指具爪","说明鸟类由爬行类（兽脚类恐龙）演化而来","其他证据：骨骼中空、羽毛化石、胚胎发育、分子系统学"]}
+],
+terms:[
+ {k:"鸟类",v:"体表被羽、前肢特化为翼、恒温、卵生、有喙无齿的脊椎动物。具气质骨、气囊与双重呼吸、完全双循环，是适应飞翔生活的高度特化类群。",lv:1},
+ {k:"气质骨",v:"鸟类中空、腔内充气并由骨质支架支撑的骨骼（又称含气骨），既减轻体重又不减弱坚固性，是与飞翔相适应的骨骼特征。",lv:1},
+ {k:"气囊",v:"鸟类由肺的各级支气管突出形成的薄壁囊状结构，分布于体腔与骨腔内。用于贮存空气、辅助呼吸（双重呼吸）、减轻体重与散热。",lv:1},
+ {k:"双重呼吸",v:"鸟类特有的呼吸方式：吸气时新鲜空气一部分入肺交换、一部分入气囊；呼气时气囊中的新鲜空气再经肺排出，肺在吸气与呼气时都能进行气体交换，极大提高呼吸效率。",lv:1},
+ {k:"龙骨突",v:"鸟类胸骨腹面中央隆起的嵴状突起，为发达的胸肌提供附着面，突胸鸟类尤为发达，与飞翔能力直接相关。",lv:1},
+ {k:"综荐骨",v:"鸟类腰部最后几枚胸椎、全部腰椎、荐椎与前几枚尾椎愈合而成的复合骨，与腰带牢固结合，使后肢承重与飞行时躯干稳定。",lv:1},
+ {k:"尾综骨",v:"鸟类由最后几枚尾椎愈合而成的骨块，支持尾羽，是飞行时控制方向的舵。",lv:1},
+ {k:"开放式骨盆",v:"鸟类左右耻骨、坐骨在腹面不愈合、骨盆底部开放的骨盆类型，便于产出有硬壳的大型卵。",lv:1},
+ {k:"双重调节",v:"鸟类的视觉调节方式：不仅可改变晶状体凸度（如哺乳类），还能改变角膜曲度，两种调节同时进行，使鸟类能在极短时间内完成远近视物转换。",lv:2},
+ {k:"平胸总目",v:"鸟类中胸骨扁平、无龙骨突、羽毛均匀分布、无尾综骨、后肢强大善走的一类，如鸵鸟、鸸鹋。",lv:1},
+ {k:"突胸总目",v:"鸟类中胸骨具龙骨突、善飞翔、占现存鸟类绝大多数的类群，包括游禽、涉禽、攀禽、陆禽、猛禽、鸣禽等生态类群。",lv:1},
+ {k:"始祖鸟",v:"发现于侏罗纪地层的最古老鸟类化石。兼具鸟类特征（被羽、前肢为翼）与爬行类特征（具牙齿、长尾由多枚尾椎组成、前肢三指具爪），是鸟类由爬行类起源的重要证据。",lv:1},
+ {k:"肌胃",v:"又称砂囊，鸟类胃的后部，壁厚、肌肉发达，内壁有角质膜，常含吞入的砂粒，用于机械磨碎食物，代替牙齿的功能。",lv:2},
+ {k:"嗉囊",v:"鸟类食管后段的膨大部分，用于暂时贮存并软化食物，部分种类可分泌鸽乳哺育幼雏。",lv:2},
+ {k:"正羽",v:"鸟类体表的大型羽毛，由羽轴与羽片构成，羽片由羽枝与羽小枝钩连而成，形成飞行面，覆盖体表起保护与飞行作用。",lv:2},
+ {k:"绒羽",v:"羽毛的一种，羽轴短、羽枝柔软不成羽片，蓬松保温，多位于正羽之下，是鸟类保温的主要结构。",lv:3},
+ {k:"叉骨",v:"鸟类左右锁骨愈合而成的 V 形骨，位于胸前，飞行时起弹簧作用，防止左右肩带受压靠拢。",lv:3,hard:1}
+],
+tips:["鸟的「恒温三件套」：<b>羽毛保温、气囊散热、高代谢产热</b>。","左右动脉弓：<b>鸟留右、哺乳留左</b>——这是最经典的送分点，也是最爱错的点。"]},
+
+{n:16,t:"哺乳纲",sub:"胎生哺乳 · 恒温 · 大脑皮层 · 异型齿",tags:["胎生","哺乳","胎盘","异型齿"],
+points:[
+ {h:"进步性特征（论述必背）",lv:1,items:["<b>高度发达的神经系统与感官</b>：大脑皮层有沟回、出现胼胝体，小脑与脑桥发达","<b>口腔咀嚼与消化</b>：异型槽生齿、三对唾液腺，口腔内即开始消化，能量摄取效率高","<b>高而恒定的体温（约 37℃）</b>：减少环境依赖，扩大分布范围","<b>四肢垂直位于躯干下方</b>，能在陆地快速奔跑","<b>胎生、哺乳</b>：后代成活率远高于其他脊椎动物"]},
+ {h:"胎生与哺乳",lv:1,items:["<b>胎生</b>：受精卵在母体子宫内发育，胚胎借<b>胎盘</b>与母体联系获取养料与氧、排出废物，直至分娩","<b>胎盘</b>：由胚胎的绒毛膜、尿囊膜与母体子宫内膜结合形成的器官；胎儿与母体血液循环并不直接相通，靠胎盘膜的弥散交换","<b>无蜕膜胎盘</b>：散布状（有蹄类）、叶状（反刍类），分娩不出血","<b>蜕膜胎盘</b>：环状（食肉目）、盘状（灵长目），分娩时子宫内膜脱落出血，效率更高","<b>假胎生</b>：鲨鱼等由卵黄囊形成胎盘，非绒毛膜形成","<b>哺乳</b>：乳腺（特化的汗腺）分泌乳汁哺育幼仔；乳腺类型有真乳头与假乳头"]},
+ {h:"皮肤与骨骼",lv:1,items:["皮肤：表皮与真皮加厚，<b>被毛</b>（保温），皮肤腺发达（皮脂腺、汗腺、<b>乳腺</b>、味腺）","衍生物：爪、蹄、指甲；角分洞角（牛）、实角（鹿，幼时为鹿茸）、瘤角（长颈鹿）、表皮角（犀牛）","头骨：骨块愈合减少、具<b>二个枕骨髁</b>、<b>次生腭</b>、颧弓、下颌仅由齿骨构成","脊柱：分颈、胸、腰、荐、尾五区；<b>颈椎大多为 7 枚</b>（课件原话“大多”）；脑神经 12 对（蜥蜴和蛇为 11 对，爬行类特征之延续）；椎体双平型，椎间有椎间盘","带骨：肩胛骨发达、乌喙骨退化；<b>闭锁式骨盆</b>；四肢垂直位于躯干下"]},
+ {h:"肌肉、消化与呼吸",lv:1,items:["肌肉：具特有<b>膈肌</b>，分隔胸腔与腹腔并参与呼吸；皮肤肌发达，灵长类有表情肌；咀嚼肌强大","消化：<b>异型齿</b>（门、犬、前臼、臼齿）槽生；口腔有唇、颊、硬腭软腭、肌肉质舌与三对唾液腺","<b>反刍胃</b>：瘤胃、网胃（蜂巢胃）、瓣胃、皱胃，前三室为食管变形，皱胃为胃本体","食草类盲肠极发达；<b>泄殖腔消失</b>，肛门与尿殖孔分开","呼吸：肺泡数量极多，膈肌与肋间肌协同，行胸式与腹式呼吸"]},
+ {h:"循环、排泄与神经",lv:1,items:["循环：<b>完全双循环</b>，心脏四腔，<b>仅保留左体动脉弓</b>；大静脉简化，肾门静脉消失，出现奇静脉；淋巴系统发达，有淋巴结","排泄：后肾，肾单位多、浓缩尿液能力强，排尿素；皮肤也是排泄器官","神经：<b>大脑皮层（新脑皮）发达</b>、有沟回；<b>胼胝体</b>为哺乳类特有；小脑皮层为新小脑，<b>脑桥</b>为特有结构；延脑为活命中枢","自主神经：交感与副交感，功能颉颃","感官：嗅觉与听觉高度发达；中耳有 3 块听小骨；具外耳壳"]},
+ {h:"生殖与子宫类型",lv:2,items:["雌性：卵巢、输卵管、子宫、阴道；<b>双子宫</b>（兔）、<b>分隔子宫</b>（牛、羊、马、猪）、<b>双角子宫</b>（犬、猫、鲸）、<b>单子宫</b>（灵长类）","雄性：睾丸（阴囊内）、附睾、输精管、副性腺、交配器","妊娠期长短与体型相关：鼠 20 天、兔 1 个月、狗 4 个月、马 11 个月、象 20 个月"]},
+ {h:"三个亚纲的比较",lv:1,items:["<b>原兽亚纲（单孔类）</b>：卵生、乳腺无乳头、有泄殖腔、肩带似爬行类、无胼胝体、体温 26—35℃——鸭嘴兽、针鼹","<b>后兽亚纲（有袋类）</b>：胎生但无真正胎盘（借卵黄囊）、幼仔在育儿袋发育、有乳头无胼胝体、体温 33—35℃——袋鼠、考拉","<b>真兽亚纲</b>：有真正胎盘、无泄殖腔、有乳头与胼胝体、体温恒定 37℃，占 95%"]},
+ {h:"真兽亚纲主要目",lv:2,items:["食虫目（刺猬、鼩鼱）、翼手目（蝙蝠，唯一真正飞翔的哺乳类）、灵长目（猴、猿、人）","啮齿目（种类最多，约占 1/3；门齿终生生长）、兔形目（2 对上门齿，重齿类）","食肉目（裂齿发达；犬科、熊科、大熊猫科、鼬科、猫科）、鳍脚目（海狮、海豹）、鲸目（须鲸与齿鲸）","长鼻目（象）、奇蹄目（马、犀，第三趾发达）、偶蹄目（猪、牛、鹿，第三四趾发达）、鳞甲目（穿山甲）、贫齿目（食蚁兽、树懒）"]}
+],
+terms:[
+ {k:"胎生",v:"动物的受精卵在母体子宫内发育，胚胎通过胎盘与母体联系获得养料与氧、排出代谢废物，直至发育为幼体才产出母体的生殖方式。为胚胎提供保护、营养与恒温条件，大大提高后代成活率。",lv:1},
+ {k:"哺乳",v:"母体乳腺分泌乳汁哺育幼仔的现象。乳汁富含水、蛋白质、脂肪、糖、无机盐、酶与维生素，营养丰富易消化，使后代在优越营养与保护下迅速成长。",lv:1},
+ {k:"胎盘",v:"哺乳类胚胎的绒毛膜、尿囊膜与母体子宫内膜结合形成的特殊器官。胎儿与母体血液循环并不直接相通，而是隔薄层胎盘膜以弥散方式交换气体、营养与废物，兼有内分泌功能。",lv:1},
+ {k:"有袋类",v:"即后兽亚纲，胎生但无真正胎盘，胚胎借卵黄囊与母体子宫壁接触，幼仔发育不完全即产出，须在母体育儿袋内继续发育。如袋鼠、考拉。",lv:1},
+ {k:"哺乳动物",v:"全身被毛、运动快速、恒温、胎生、哺乳的高等脊椎动物，又称兽类。具高度发达的神经系统与感官、口腔咀嚼、膈肌，是脊椎动物中结构功能最复杂、最高等的类群。",lv:1},
+ {k:"单孔类",v:"即原兽亚纲，因具泄殖腔（粪、尿、生殖产物同由一个孔排出）而得名。卵生、乳腺无乳头、肩带似爬行类、无胼胝体、体温调节能力弱。如鸭嘴兽、针鼹。",lv:1},
+ {k:"膈肌",v:"哺乳类特有的横纹肌，位于胸腔与腹腔之间，收缩时使胸腔扩大而吸气，是哺乳类特有的呼吸肌，也是与爬行类的重要区别。",lv:1},
+ {k:"胼胝体",v:"哺乳类特有的、由神经纤维构成的连接左右大脑半球的通路，原兽与后兽亚纲均无，是新脑皮发达的标志。",lv:2},
+ {k:"异型齿",v:"哺乳类的牙齿分化为门齿、犬齿、前臼齿与臼齿，形态功能各异，着生于颌骨齿槽中（槽生），与食性高度适应，是哺乳类的重要特征。",lv:1},
+ {k:"反刍胃",v:"又称复胃，反刍类（牛、羊、鹿）的胃由瘤胃、网胃、瓣胃与皱胃四室组成。前三室为食管变形，用于贮存与初步发酵分解纤维素；皱胃为胃本体，分泌胃液。",lv:2},
+ {k:"洞角",v:"由额骨突起外覆角质鞘形成的角，不分叉、终生不更换（如牛角）。与实角（鹿角，分叉且周期性脱落）、瘤角（长颈鹿）、表皮角（犀牛）相区别。",lv:3,hard:1},
+ {k:"蜕膜胎盘",v:"胚胎绒毛膜与母体子宫内膜结合紧密、分娩时需连同子宫内膜一起脱落的胎盘，包括环状（食肉目）与盘状（灵长目），交换效率高但分娩出血多。",lv:3,hard:1},
+ {k:"假胎生",v:"鲨鱼、部分毒蛇等的生殖方式，胚胎在母体内发育，但胎盘由卵黄囊形成而非绒毛膜，故称假胎生（卵黄囊胎盘）。",lv:3,hard:1},
+ {k:"闭锁式骨盆",v:"哺乳类左右坐骨与耻骨在腹中线愈合、骨盆底部封闭的骨盆类型，加强后肢支撑的牢固性，与鸟类的开放式骨盆相对。",lv:2},
+ {k:"子宫类型",v:"哺乳类子宫分化形式：双子宫（兔）、分隔子宫（牛、羊、马、猪）、双角子宫（犬、猫、鲸）、单子宫（灵长类），是分类与进化的重要依据。",lv:3}
+],
+tips:["哺乳「五个进步」：<b>神经发达、口腔咀嚼、恒温、四肢直立、胎生哺乳</b>——正好对应五条论述要点。","易错对照：<b>颈椎 7 枚（不是 5 枚）、枕骨髁 2 个（爬行类 1 个）、听小骨 3 块（两栖爬行 1 块）</b>。"]},
+
+{n:17,t:"动物机体结构与功能",sub:"体制 · 胚层 · 体腔 · 十一系统的演化主线",tags:["体制","胚层","体腔","器官演化"],
+points:[
+ {h:"构建类型与体制",lv:1,items:["构建层次：<b>原生质水平</b>（原生动物）→<b>细胞水平</b>（海绵、团藻）→<b>组织水平</b>（腔肠动物）→<b>器官系统水平</b>（多数动物）","体制：<b>无对称</b>（原生、海绵）→<b>辐射对称</b>（腔肠）→<b>两辐对称</b>（海葵、栉水母）→<b>两侧对称</b>（扁形起）→<b>五辐射对称</b>（棘皮，次生性）","两侧对称的意义：身体分前后、背腹、左右，运动定向，感官与神经向头端集中（头化），为主动生活与登陆奠基"]},
+ {h:"胚层",lv:1,items:["单细胞动物无胚层；腔肠动物为<b>两胚层</b>（外胚层、内胚层 + 中胶层）；扁形动物起为<b>三胚层</b>","中胚层出现的意义：产生肌肉与结缔组织，运动与代谢能力提高，为体腔与器官系统复杂化奠基"]},
+ {h:"体腔",lv:1,items:["<b>无体腔</b>：扁形、纽形，体壁与肠之间充满实质组织","<b>假体腔</b>：原腔动物，囊胚腔残存，无体腔膜","<b>真体腔</b>：环节动物起（体腔囊法），有壁体腔膜与脏体腔膜","软体动物真假体腔并存；节肢动物二者沟通为<b>混合体腔</b>","意义：为内脏提供容纳与悬系空间、流体静力骨骼、便于运输、生殖腺成熟与排卵更便利"]},
+ {h:"分节",lv:1,items:["<b>假分节</b>：绦虫、纽虫，仅体表分节而内部不分节","<b>同律分节</b>：环节动物，体节形态基本相同","<b>异律分节</b>：节肢动物，体节分化愈合成体区，附肢分节","分节是特化的开始、进化的标志，为附肢出现与运动分化奠基"]},
+ {h:"十一系统的演化主线",lv:1,items:["皮肤：单层上皮→皮肌囊→外骨骼/贝壳→角质鳞、羽、毛","骨骼：流体静力骨骼→外骨骼→内骨骼（中胚层）","消化：细胞内消化→不完全消化系统→完全消化系统→消化道分化与消化腺独立","呼吸：体表→鳃→气管/书肺→肺（咽式→胸式→双重呼吸→膈肌+肺泡）","排泄：伸缩泡→原肾管→后肾管/马氏管→肾脏（前肾→中肾→后肾）","循环：扩散→开管式→闭管式→单循环→不完全双循环→完全双循环","神经：无→网状→梯状→链状→集中型链状→背神经管与五部脑","生殖：无性→有性→体内受精→羊膜卵→胎生哺乳"]},
+ {h:"结构与功能的关系（论述写法）",lv:1,items:["每一步结构分化都对应功能提升：心室分隔越完整，血液混合越少，供氧效率越高，最终支撑恒温","表面积决定交换效率：鳃丝、肺泡、小肠绒毛都是扩大表面积的结构策略","分工越细、系统越复杂，对环境的适应能力越强，但再生能力相应下降"]}
+],
+terms:[
+ {k:"体制",v:"指动物身体的对称性，即机体各部分的布局方式。包括无对称、辐射对称、两辐对称、两侧对称与五辐射对称，其演化与生活方式密切相关。",lv:1},
+ {k:"组织水平",v:"动物体构建的一个层次，由形态功能相似的细胞聚集形成明确的结构并执行一定功能。腔肠动物仅有组织分化而无器官。",lv:2},
+ {k:"流体静力骨骼",v:"由充满液体的体腔（或囊）与周围肌肉共同构成的支撑系统。肌肉收缩时腔内液体压力改变，使身体变形或维持形状，从而完成运动与支撑。见于原腔、环节、软体动物。",lv:2},
+ {k:"无体腔动物",v:"体壁与消化道之间没有体腔、充满实质组织的动物，如扁形动物、纽形动物。器官缺乏容纳空间，身体多扁平。",lv:1},
+ {k:"真体腔动物",v:"具次生体腔（有体腔膜衬里）的动物，包括环节动物、软体动物、节肢动物、棘皮动物、半索动物与脊索动物。",lv:1},
+ {k:"假分节",v:"仅体表出现分节现象而内部器官并不按节排列的分节形式，如绦虫的节片、纽虫。与真正的体节不同。",lv:2},
+ {k:"神经肌肉兴奋",v:"中枢神经系统产生的电信号经神经肌肉突触引起肌细胞动作电位，导致肌动蛋白丝在肌球蛋白丝间滑行、肌肉收缩的过程。",lv:3,hard:1},
+ {k:"排泄",v:"动物将新陈代谢终产物与机体多余物质排出体外的过程，对维持内环境稳定、保障代谢正常进行有重要意义。与排遗（排出未消化的食物残渣）概念不同。",lv:2},
+ {k:"开管与闭管循环",v:"开管式：血液流出血管进入血窦再回心（软体、节肢）；闭管式：血液始终在血管内流动（环节、棘皮、脊索）。闭管式压力高、流速快、供氧效率高。",lv:1},
+ {k:"单循环与双循环",v:"单循环：血液每循环一周只经心脏一次（鱼类、圆口类）；双循环：体循环与肺循环并存（两栖类起），又分不完全双循环（三腔心）与完全双循环（四腔心）。",lv:1},
+ {k:"前肾、中肾与后肾",v:"脊椎动物肾脏演化的三个阶段：前肾位于胚胎期最前端，中肾为鱼类与两栖类成体的肾，后肾为羊膜动物成体的肾，浓缩能力依次增强。",lv:2},
+ {k:"排遗",v:"动物将消化后未被吸收的食物残渣（粪便）排出体外的过程，与排泄（排出代谢废物）概念不同，是常设的辨析点。",lv:3}
+],
+tips:["演化主线一句话：<b>对称由辐射到两侧，胚层由二到三，体腔由无到假到真，分节由无到同律到异律</b>——四条线穿起整个无脊椎动物。"]}
+],
+tables:[
+ {id:"t1",title:"表一 · 无脊椎动物各门横向对比",note:"论述「某门的主要特征」时，按列序逐格展开即可不漏项：对称→胚层→体腔→分节→消化→循环→呼吸排泄→神经→代表。",
+  head:["门","对称","胚层","体腔","分节","消化","循环","呼吸 / 排泄","神经","代表"],
+  rows:[
+   ["原生动物","无对称或球状","无（单细胞）","无","无","细胞内消化（食物泡）","无（靠细胞质流动）","体表扩散；伸缩泡","无，仅应激性","草履虫、变形虫、疟原虫"],
+   ["多孔动物","无对称或辐射","无真正胚层","无","无","细胞内消化（领鞭毛细胞）","无","水沟系水流；体表","无神经，仅芒状细胞","海绵、白枝海绵"],
+   ["腔肠动物","辐射对称","两胚层 + 中胶层","无","无","不完全（消化循环腔）","无，靠腔液流动","体表扩散；体表","网状神经","水螅、海蜇、海葵"],
+   ["扁形动物","两侧对称","三胚层","无体腔（实质）","无","不完全（有口无肛）","无","体表；原肾管（焰细胞）","梯状","涡虫、血吸虫、绦虫"],
+   ["原腔动物","两侧对称","三胚层","假体腔（无膜）","无","完全（有肛门）","无（假体腔液）","体表；腺型/管型原肾管","筒状","蛔虫、轮虫"],
+   ["环节动物","两侧对称","三胚层","真体腔（有膜）","同律分节","完全，消化道分化","闭管式，有心脏","体表/疣足；后肾管","链状","环毛蚓、沙蚕、蚂蟥"],
+   ["软体动物","两侧对称（腹足类扭转）","三胚层","真体腔（真假并存）","无","完全，齿舌+肝胰腺","开管式（头足类闭管）","鳃/外套膜/肺；后肾管","四对神经节，头足类集中成脑","河蚌、田螺、乌贼"],
+   ["节肢动物","两侧对称","三胚层","混合体腔（血腔）","异律分节","完全，口器特化","开管式，背血管/心脏","气管、书肺、鳃；马氏管、绿腺","链状，神经节集中","虾、蜘蛛、蜜蜂"],
+   ["棘皮动物","五辐射对称（次生）","三胚层","真体腔（部分成水管系）","无","完全（部分退化）","围血系统（无真正心脏）","皮鳃、管足；体表","围口神经环+辐神经，无神经节","海盘车、海胆、海参"]
+  ]},
+ {id:"t2",title:"表二 · 脊椎动物各纲横向对比",note:"心脏、呼吸、排泄、受精方式四列是历年比较题的高频落点，优先背这四列。",
+  head:["纲","皮肤","附肢与运动","循环","呼吸","排泄","受精与生殖","体温","代表"],
+  rows:[
+   ["圆口纲","裸露，富黏液腺","无偶鳍，蛇形游泳","单循环，一心房一心室","鳃囊（7 对鳃孔）","中肾","体外受精，卵生","变温","七鳃鳗、盲鳗"],
+   ["鱼纲","鳞片（盾鳞/骨鳞）+黏液","偶鳍（胸鳍、腹鳍）","单循环，一心房一心室","鳃（板鳃/鳃盖）","中肾，排氨","多体外受精，卵生/卵胎生","变温","鲨、鲤、鲈"],
+   ["两栖纲","裸露湿润，富腺体","五趾型附肢","不完全双循环，二房一室","肺 + 皮肤（咽式呼吸）","中肾，排尿素","体外受精，卵生，变态","变温","蛙、大鲵、蝾螈"],
+   ["爬行纲","角质鳞/甲，缺腺体","五趾型，四肢向体侧","不完全双循环，心室不完全隔（鳄四腔）","肺（海绵状），胸式呼吸","后肾，排尿酸","体内受精，羊膜卵","变温","蜥蜴、蛇、龟、鳄"],
+   ["鸟纲","薄，被羽，仅尾脂腺","前肢为翼，后肢支持","完全双循环，四腔，仅右体动脉弓","肺 + 气囊，双重呼吸","后肾，排尿酸，无膀胱","体内受精，卵生，仅左卵巢","恒温 38–42℃","鸡、鸽、鸵鸟"],
+   ["哺乳纲","表皮真皮加厚，被毛，腺体发达","四肢垂直位于躯干下","完全双循环，四腔，仅左体动脉弓","肺泡 + 膈肌，胸式/腹式","后肾，排尿素，浓缩力强","体内受精，胎生，哺乳","恒温 37℃","鼠、牛、鲸、人"]
+  ]},
+ {id:"t3",title:"表三 · 哺乳动物三亚纲比较",note:"三行六列，年年考，直接背下来。",
+  head:["亚纲","生殖方式","齿","泄殖腔","乳头","体温","代表"],
+  rows:[
+   ["原兽亚纲（单孔类）","卵生，具孵卵行为","无齿，代以角质鞘","有","无乳头（乳腺开口于腹面）","26–35℃，调节弱","鸭嘴兽、针鼹"],
+   ["后兽亚纲（有袋类）","胎生，无真正胎盘（卵黄囊），幼仔在育儿袋发育","异型齿，门齿多","残留","有，位于育儿袋内","33–35℃","袋鼠、考拉、袋狼"],
+   ["真兽亚纲（有胎盘类）","胎生，有真正胎盘","异型齿，齿数趋于减少","无","有，明显","37℃ 恒定","猪、牛、马、鲸、人"]
+  ]},
+ {id:"t4",title:"表四 · 脊椎动物登陆六大难题的逐步解决",note:"横向读一行看「谁先解决、谁解决得最好」，纵向读一列就是一个纲的完整答案。",
+  head:["难题","两栖纲","爬行纲","鸟纲","哺乳纲"],
+  rows:[
+   ["支撑体重与运动","五趾型附肢，四肢向体侧伸展","四肢更强壮，仍向体侧","后肢支持体重，前肢变翼，骨骼愈合轻便","四肢垂直位于躯干下方，快速奔跑"],
+   ["呼吸方式","肺 + 皮肤，咽式呼吸，无胸廓","肺海绵状，出现胸廓，胸式呼吸","肺 + 气囊，双重呼吸","肺泡 + 膈肌，胸式/腹式，效率最高"],
+   ["防止水分散失","角质化不完善，仍需湿润","角质鳞片、缺腺体，基本解决","羽毛 + 足部角质鳞，有效","厚皮肤 + 毛 + 汗腺调控，最完善"],
+   ["陆地繁殖","未解决，仍水中产卵、体外受精","羊膜卵，彻底摆脱水","羊膜卵 + 钙质卵壳 + 孵卵","胎生哺乳，胚胎在母体内发育"],
+   ["旺盛的新陈代谢","三腔心、血液混合，代谢低","心室不完全隔，代谢略高","四腔心、完全双循环，代谢极高","四腔心，代谢高而稳定"],
+   ["适应复杂环境","原脑皮，感官一般","出现新脑皮，感官改善","纹状体与小脑发达，视觉双重调节","大脑皮层发达、有沟回与胼胝体"]
+  ]},
+ {id:"t5",title:"表五 · 十一大器官系统的演化总表",note:"这张表是第 17 章论述题的弹药库，也是把 17 章串成一条线的唯一工具。",
+  head:["系统","原生 / 海绵","腔肠","扁形","原腔","环节","软体","节肢","棘皮","脊索动物"],
+  rows:[
+   ["皮肤","细胞膜 / 表膜","皮肌细胞","皮肌囊 + 纤毛（寄生者合胞体）","角质层 + 皮肌囊","角质膜 + 皮肌囊","外套膜 + 贝壳","几丁质外骨骼","上皮 + 结缔组织 + 骨片","角质鳞 / 羽 / 毛；表皮 + 真皮"],
+   ["骨骼","无","无","无","无（角质层支持）","无（体腔流体骨骼）","贝壳（外骨骼）","几丁质外骨骼","中胚层内骨骼（骨片）","内骨骼：脊柱 + 头骨 + 附肢骨"],
+   ["消化","细胞内消化","消化循环腔（不完全）","有口无肛（不完全）","首次完全（有肛门）","消化道分化 + 消化腺","齿舌 + 肝胰腺","口器特化 + 中肠","多退化，盲囊","消化道分区 + 肝胰，口腔消化（哺乳）"],
+   ["呼吸","体表","体表","体表","体表","体表 / 疣足","鳃 / 外套膜 / 肺","鳃、书鳃、气管、书肺","皮鳃、管足","鳃 → 肺（咽式→胸式→双重→膈肌）"],
+   ["排泄","伸缩泡","体表","原肾管（焰细胞）","腺型/管型原肾管","后肾管","后肾管（肾管）","马氏管、绿腺、基节腺","皮鳃、管足","前肾→中肾→后肾"],
+   ["循环","无","无（腔液流动）","无","无","闭管式，有心脏","开管式（头足闭管）","开管式，背血管","围血系统","单循环→不全双→完全双循环"],
+   ["神经","无","网状","梯状","筒状","链状","四对神经节","链状集中，脑分三部","围口神经环无神经节","背神经管，脑分五部"],
+   ["生殖","无性为主 + 接合","出芽 + 有性，世代交替","雌雄同体，生殖系统发达","雌雄异体","雌雄同体（寡毛）","雌雄异体，担轮幼虫","雌雄异体，体内受精","体外受精","体内受精→羊膜卵→胎生哺乳"]
+  ]}
+],
+memory:{
+ mnemonics:[
+  {t:"中胚层与体腔的形成方式",m:"原口裂体腔，后口肠体腔",ex:"见到棘皮、半索、脊索 → 后口 → 体腔囊法；其余（扁形、原腔、环节、软体、节肢）→ 原口 → 端细胞法。"},
+  {t:"动物体构建的四个层次",m:"单细胞 → 细胞水平 → 两胚层 → 三胚层",ex:"原生动物 / 海绵 / 腔肠 / 扁形起。答题时按这四级说「进化阶段」不会乱。"},
+  {t:"对称体制的演化顺序",m:"无 → 辐 → 两辐 → 两侧 → 五辐",ex:"无对称（原生、海绵）、辐射（腔肠）、两辐（海葵、栉水母）、两侧（扁形起）、五辐射（棘皮，次生性）。"},
+  {t:"消化系统的三级跳",m:"无口无肛 → 有口无肛 → 有口有肛",ex:"原生与海绵（细胞内消化）→ 腔肠、扁形（不完全）→ 原腔动物起（完全，首次有肛门）。"},
+  {t:"排泄器官的演化链",m:"泡 → 原肾（一端）→ 后肾（两端）→ 肾",ex:"伸缩泡 → 焰细胞原肾管 → 环节/软体的后肾管 → 脊椎动物的前肾、中肾、后肾。"},
+  {t:"循环系统的演化链",m:"无 → 开 → 闭 → 单 → 不全双 → 完全双",ex:"无（原生—扁形）、开管（软体、节肢）、闭管（环节、棘皮、脊索）、单循环（鱼）、不全双（两栖、爬行）、完全双（鸟、哺乳）。"},
+  {t:"神经系统的演化链",m:"无 → 网 → 梯 → 筒 → 链 → 集中链 → 背神经管",ex:"腔肠网状、扁形梯状、原腔筒状、环节与节肢链状、头足类集中成脑、脊索动物背神经管分五部。"},
+  {t:"软体动物五个纲",m:"单板原始，无板无壳，腹足螺旋，瓣鳃两扇，头足快跑",ex:"按「壳的形态 + 对称 + 运动方式」记，比记拉丁名省力。"},
+  {t:"节肢动物上陆的三件保水装备",m:"外骨骼挡水，气管内陷，马氏管排尿酸",ex:"再加上「气门可关闭」，就是昆虫能占据陆地的基本原因。"},
+  {t:"昆虫变态的两条路",m:"完全四段（卵幼蛹成），不全三段（卵若成）",ex:"蝶、甲虫、蜜蜂是完全变态；蝗虫、蝉、蜻蜓是不完全变态。"},
+  {t:"脊椎动物心脏的演化",m:"一房一室 → 二房一室 → 二房二室",ex:"鱼（单循环）→ 两栖、爬行（不全双）→ 鸟、哺乳（完全双）。判断某纲心脏，先问「几个心房几个心室」。"},
+  {t:"体动脉弓的取舍",m:"鸟留右，哺乳留左",ex:"这是最经典的送分点，也最容易记反——鸟在天上「右转」，哺乳在地上「左转」。"},
+  {t:"肾脏的三代",m:"前肾胚胎、中肾鱼蛙、后肾羊膜",ex:"后肾浓缩能力最强，配合排尿酸（爬行、鸟）或尿素（哺乳）解决保水。"},
+  {t:"哺乳三亚纲",m:"原兽卵生无乳头，后兽有袋无胎盘，真兽胎盘三十七",ex:"体温依次 26–35℃、33–35℃、37℃恒定，正好作为记忆的锚点。"},
+  {t:"陆生脊椎动物呼吸方式的对应",m:"两栖咽式、爬行胸式、鸟双重、哺乳膈肌",ex:"口诀把「纲—方式」一一绑定，避免答题时串纲。"}
+ ],
+ confusables:[
+  {a:"开管式循环",b:"闭管式循环",d:"开管：血液流出血管进入血窦（软体、节肢）；闭管：血液始终在血管内（环节、棘皮、脊索）。区别在「血是否离开血管」。"},
+  {a:"原肾管",b:"后肾管",d:"原肾管一端开口（焰细胞端为盲端），只能排水；后肾管两端开口（肾口通体腔、肾孔通体表），可调节离子。胚层来源也不同。"},
+  {a:"假体腔",b:"真体腔",d:"假体腔是囊胚腔残存、无体腔膜；真体腔由体腔囊形成、有体腔膜。口决：有腔无膜是假，有腔有膜是真。"},
+  {a:"同律分节",b:"异律分节",d:"同律：体节形态基本相同（环节动物）；异律：体节分化并愈合成体区、附肢分节（节肢动物）。"},
+  {a:"不完全消化系统",b:"完全消化系统",d:"不完全：只有口、无肛门（腔肠、扁形）；完全：口与肛门俱全（原腔动物起）。"},
+  {a:"单循环",b:"双循环",d:"单循环血液每圈只过心脏一次（鱼、圆口）；双循环有体循环与肺循环（两栖起）。双循环再分不完整（三腔心）与完整（四腔心）。"},
+  {a:"不完全双循环",b:"完全双循环",d:"不完全：二心房一心室，动静脉血在心室混合（两栖、爬行）；完全：二心房二心室，动静脉血完全分开（鸟、哺乳）。"},
+  {a:"咽式呼吸",b:"胸式呼吸",d:"咽式：靠口腔底升降把气压入肺（两栖，无胸廓）；胸式：靠肋间肌使胸廓扩大（爬行、鸟、哺乳）。"},
+  {a:"肺皮呼吸",b:"双重呼吸",d:"肺皮呼吸是两栖类「肺 + 皮肤」；双重呼吸是鸟类「肺 + 气囊」在吸气与呼气时都换气。两者完全不同。"},
+  {a:"原口动物",b:"后口动物",d:"原口：胚孔成口、螺旋卵裂、端细胞法（扁形—节肢）；后口：胚孔成肛门、辐射卵裂、肠体腔法（棘皮、半索、脊索）。"},
+  {a:"侧生动物",b:"后生动物",d:"侧生动物专指海绵（无胚层、旁支）；后生动物指所有多细胞动物。海绵属后生动物，但不是其他后生动物的祖先。"},
+  {a:"羊膜",b:"羊膜卵",d:"羊膜是包被胚胎的膜；羊膜卵是含羊膜、羊水、卵黄囊、尿囊与卵壳的整个卵。名词解释常要求区分。"},
+  {a:"盾鳞",b:"骨鳞",d:"盾鳞为软骨鱼所有，由表皮与真皮共同形成、形似牙齿；骨鳞为硬骨鱼所有，仅由真皮形成，分圆鳞与栉鳞。"},
+  {a:"鳃囊",b:"鳃裂",d:"鳃囊是圆口类容纳鳃丝的囊状结构；鳃裂是咽部通外界的裂孔（脊索动物三大特征之一）。"},
+  {a:"气质骨",b:"龙骨突",d:"气质骨是「骨内充气」的骨（减重）；龙骨突是胸骨上的突起（供胸肌附着）。一个管轻，一个管飞。"},
+  {a:"综荐骨",b:"尾综骨",d:"综荐骨在腰部，由胸腰椎荐椎愈合，与腰带结合承重；尾综骨在尾部，支持尾羽当舵。"},
+  {a:"开放式骨盆",b:"闭锁式骨盆",d:"鸟为开放式（耻骨坐骨腹面不愈合，便于产硬壳卵）；哺乳为闭锁式（腹中线愈合，加强后肢支撑）。"},
+  {a:"洞角",b:"实角",d:"洞角由骨质突起外覆角质鞘构成，不分叉、终生不换（牛）；实角为骨质、分叉、周期性脱落（鹿）。"},
+  {a:"无蜕膜胎盘",b:"蜕膜胎盘",d:"无蜕膜：绒毛膜与子宫内膜结合疏松，分娩不出血（有蹄、反刍）；蜕膜：结合紧密，分娩连内膜一起脱落出血（食肉、灵长），效率更高。"},
+  {a:"卵胎生",b:"假胎生",d:"卵胎生：卵在母体内孵出，营养仍靠卵黄（蝮蛇）；假胎生：有卵黄囊胎盘，与母体有物质交换（部分鲨鱼）。"},
+  {a:"孤雌生殖",b:"接合生殖",d:"孤雌生殖是卵不受精直接发育（轮虫）；接合生殖是两个个体交换遗传物质后再分裂（草履虫）。"},
+  {a:"世代交替",b:"多态现象",d:"世代交替是水螅型（无性）与水母型（有性）交替；多态是同一群体内个体形态功能分化（营养体、生殖体）。"},
+  {a:"原脑皮",b:"新脑皮",d:"原脑皮（两栖）主要管嗅觉；新脑皮（爬行类起）接受嗅觉以外的感觉，是哺乳类大脑皮层的基础。"},
+  {a:"马氏管",b:"触角腺",d:"马氏管由中后肠交界处肠壁外突形成、浸浴血腔（昆虫、蛛形类）；触角腺（绿腺）是甲壳类头部的排泄器官、与后肾管同源。"},
+  {a:"排泄",b:"排遗",d:"排泄指排出代谢废物（尿素、尿酸、CO₂）；排遗指排出未消化的食物残渣。名词解释常成对出现。"}
+ ]
+},
+mcq:[
+ {ch:1,q:"双名法规定属名的首字母应如何处理？",o:["必须大写","必须小写","大小写均可","用括号括起"],a:0,e:"属名首字母大写，种加词全小写，学名斜体。"},
+ {ch:1,q:"中胚层与体腔由原肠背侧壁向外突出形成，这种方式称为？",o:["端细胞法","体腔囊法","卵裂","内陷"],a:1,e:"体腔囊法（肠体腔法）见于棘皮、半索、脊索等后口动物。"},
+ {ch:1,q:"下列各组动物均以端细胞法形成中胚层的是？",o:["棘皮动物、脊索动物","环节动物、节肢动物","海绵动物、腔肠动物","海胆、文昌鱼"],a:1,e:"原口动物（扁形、原腔、环节、软体、节肢）用端细胞法。"},
+ {ch:1,q:"界、门、纲、目、科、属、种中，最基本的分类单位是？",o:["属","种","纲","科"],a:1,e:"种是最基本的分类单位，生殖隔离是其本质。"},
+ {ch:1,q:"下列哪一项不属于动物体构建的层次？",o:["组织","器官","种群","系统"],a:2,e:"种群属于个体以上的生态层次，不是个体的构建层次。"},
+ {ch:2,q:"原生动物中专门调节细胞水分平衡的细胞器是？",o:["食物泡","伸缩泡","刺丝泡","眼点"],a:1,e:"伸缩泡收集并排出多余水分；海产种类多无。"},
+ {ch:2,q:"草履虫的有性生殖方式是？",o:["接合生殖","孢子生殖","出芽生殖","复分裂"],a:0,e:"两个个体口沟处贴合、交换小核后各自分裂。"},
+ {ch:2,q:"原生动物在不良环境下形成包囊的主要意义是？",o:["加速繁殖","度过不良环境并传播","进行气体交换","储存食物"],a:1,e:"包囊壁厚、代谢低，抗逆性强，可随风传播。"},
+ {ch:2,q:"具有大核与小核两个细胞核的原生动物属于？",o:["鞭毛纲","肉足纲","孢子纲","纤毛纲"],a:3,e:"纤毛纲的草履虫具大核（营养）与小核（生殖）。"},
+ {ch:2,q:"疟原虫在人体红细胞内进行的增殖方式是？",o:["二分裂","复分裂（裂体增殖）","孢子生殖","出芽"],a:1,e:"在蚊体内才进行孢子生殖。"},
+ {ch:3,q:"海绵特有的、负责造流与摄食的细胞是？",o:["皮肌细胞","领鞭毛细胞","焰细胞","刺细胞"],a:1,e:"鞭毛摆动造流，领环滤食，行细胞内消化。"},
+ {ch:3,q:"海绵被称为侧生动物的主要理由是？",o:["有真正的胚层","结构原始、无胚层，只是演化侧枝","具发达神经系统","有完整消化系统"],a:1,e:"且有发育逆转现象，不可能是其他多细胞动物的祖先。"},
+ {ch:3,q:"海绵水沟系中滤水效率最高的是？",o:["单沟型","双沟型","复沟型","无沟型"],a:2,e:"复沟型形成大量鞭毛室，扩大领鞭毛细胞的分布面积。"},
+ {ch:3,q:"海绵发育过程中内外层细胞颠倒的现象称为？",o:["逆转录","发育逆转","逆行变态","变态"],a:1,e:"发生两囊幼体附着变态时，是无真正胚层的证据。"},
+ {ch:4,q:"腔肠动物的神经系统属于？",o:["梯状","链状","网状","管状"],a:2,e:"神经细胞连成网，无神经中枢，传导不定向。"},
+ {ch:4,q:"皮肌细胞的特点是？",o:["只能保护不能收缩","兼具上皮与肌肉功能","专司分泌消化酶","特化为刺细胞"],a:1,e:"上皮与肌肉尚未分化，是原始组织的典型代表。"},
+ {ch:4,q:"腔肠动物的消化循环腔属于？",o:["完全消化系统","不完全消化系统","无消化系统","细胞外消化为主"],a:1,e:"只有一个口，兼肛门作用。"},
+ {ch:4,q:"生殖细胞由内胚层产生、中胶层含细胞的类群是？",o:["水螅纲","钵水母纲","珊瑚纲","以上皆是"],a:1,e:"钵水母纲水母型发达、中胶层厚且含细胞。"},
+ {ch:4,q:"只有水螅型、消化循环腔具隔膜的类群是？",o:["水螅纲","钵水母纲","珊瑚纲","栉水母纲"],a:2,e:"珊瑚纲具隔片，且外胚层分泌石灰质骨骼。"},
+ {ch:5,q:"两侧对称最早出现的类群是？",o:["腔肠动物","扁形动物","环节动物","软体动物"],a:1,e:"两侧对称使运动定向、感官头化。"},
+ {ch:5,q:"扁形动物排泄器官原肾管的末端细胞是？",o:["焰细胞","肾细胞","领鞭毛细胞","管细胞"],a:0,e:"焰细胞内纤毛束摆动如火焰，只一端开口。"},
+ {ch:5,q:"下列属于寄生扁形动物适应特征的是？",o:["体表具纤毛、自由游泳","体表具合胞体层并有吸盘小钩","具闭管式循环","有真正的体腔"],a:1,e:"合胞体层抗消化酶，吸盘小钩用于附着。"},
+ {ch:5,q:"无消化道、靠体表吸收营养的扁形动物属于？",o:["涡虫纲","吸虫纲","绦虫纲","单殖纲"],a:2,e:"绦虫分头节、颈、节片，生殖系统极度发达。"},
+ {ch:5,q:"中胚层形成的实质组织不具有下列哪项功能？",o:["贮藏营养","输送物质","形成骨骼支持","再生"],a:2,e:"扁形动物无骨骼，实质组织不形成骨骼。"},
+ {ch:6,q:"假体腔的本质是？",o:["囊胚腔的残存、无体腔膜","体腔囊扩大而成","中胚层裂开形成","血腔与体腔混合"],a:0,e:"假体腔即原体腔，无上皮衬里，器官不能悬系。"},
+ {ch:6,q:"完全消化系统（有口有肛门）最早出现于？",o:["腔肠动物","扁形动物","线虫动物","环节动物"],a:2,e:"原腔动物首次出现肛门。"},
+ {ch:6,q:"轮虫在环境适宜时主要进行的生殖方式是？",o:["孤雌生殖","接合生殖","孢子生殖","出芽生殖"],a:0,e:"可迅速增殖；环境不良时才产生休眠卵行有性生殖。"},
+ {ch:6,q:"蛔虫幼虫在人体内的移行途径是？",o:["小肠→肝→肺→气管→咽→小肠","小肠→肺→肝→小肠","皮肤→血液→肺→小肠","小肠→大肠→肛门"],a:0,e:"经肠壁入血，经肝、心到肺发育，再沿气管上行吞咽回小肠。"},
+ {ch:6,q:"原腔动物体壁肌肉的特点是？",o:["只有环肌","只有纵肌","环肌与纵肌均发达","无肌肉"],a:1,e:"只有纵肌，故只能蛇形摆动。"},
+ {ch:7,q:"后肾管区别于原肾管的关键是？",o:["只有一端开口","两端开口，由体腔上皮围成","没有管腔","由外胚层内陷形成"],a:1,e:"肾口通体腔、肾孔通体表，且胚层来源不同。"},
+ {ch:7,q:"闭管式循环系统最早出现于？",o:["软体动物","环节动物","节肢动物","脊索动物"],a:1,e:"血液始终在血管内流动，并出现能搏动的心脏。"},
+ {ch:7,q:"环毛蚓的呼吸方式是？",o:["用鳃呼吸","用肺呼吸","体表扩散","用气管呼吸"],a:2,e:"体表湿润、密布毛细血管，靠扩散完成气体交换。"},
+ {ch:7,q:"具疣足、有担轮幼虫的环节动物属于？",o:["寡毛纲","多毛纲","蛭纲","吸蛭纲"],a:1,e:"多毛纲海生，疣足用于爬行、游泳与呼吸。"},
+ {ch:7,q:"环毛蚓的排泄器官是？",o:["原肾管","后肾管","马氏管","触角腺"],a:1,e:"每节一对后肾管，两端开口。"},
+ {ch:8,q:"软体动物的贝壳由哪一结构分泌形成？",o:["外套膜","足","齿舌","内脏团"],a:0,e:"外套膜上皮分泌角质层、棱柱层与珍珠层。"},
+ {ch:8,q:"软体动物中循环方式为闭管式的是？",o:["腹足纲","瓣鳃纲","头足纲","单板纲"],a:2,e:"头足类运动快速、代谢高，具闭管式循环。"},
+ {ch:8,q:"瓣鳃纲的瓣鳃除呼吸外还具有什么功能？",o:["滤食","运动","感觉","排泄"],a:0,e:"鳃丝纤毛摆动形成水流，滤取食物颗粒。"},
+ {ch:8,q:"软体动物首次出现的独立消化腺是？",o:["唾液腺","肝胰腺","胃腺","肠腺"],a:1,e:"肝胰腺兼具分泌消化液与贮存营养的功能。"},
+ {ch:8,q:"身体扭转 180°、贝壳呈螺旋形的类群是？",o:["腹足纲","瓣鳃纲","头足纲","无板纲"],a:0,e:"扭转导致身体不对称，是腹足纲的重要特征。"},
+ {ch:8,q:"乌贼快速游泳的直接动力来自？",o:["腕的摆动","外套膜收缩经漏斗喷水","鳍的波动","足的爬行"],a:1,e:"靠喷水的反作用力推进，属喷射推进。"},
+ {ch:9,q:"节肢动物的体腔属于？",o:["真体腔","假体腔","混合体腔","无体腔"],a:2,e:"真体腔与假体腔沟通形成血腔。"},
+ {ch:9,q:"昆虫的主要排泄器官是？",o:["触角腺","马氏管","基节腺","原肾管"],a:1,e:"马氏管浸浴血腔吸收尿酸排入后肠，是重要保水机制。"},
+ {ch:9,q:"蜘蛛的呼吸器官是？",o:["气管","书肺（及部分气管）","鳃","皮鳃"],a:1,e:"蛛形纲具书肺，部分种类兼有气管。"},
+ {ch:9,q:"节肢动物必须蜕皮的原因是？",o:["外骨骼不能随身体增大","要更换感觉器官","为了排除废物","为繁殖作准备"],a:0,e:"几丁质外骨骼坚硬，限制生长。"},
+ {ch:9,q:"身体分头、胸、腹，具 3 对足、一般 2 对翅的动物属于？",o:["甲壳纲","蛛形纲","昆虫纲","多足纲"],a:2,e:"这是昆虫纲的鉴别特征。"},
+ {ch:9,q:"节肢动物的肌肉类型是？",o:["平滑肌","斜纹肌","横纹肌、成束附着于外骨骼","心肌"],a:2,e:"横纹肌成束，收缩力强、反应快。"},
+ {ch:9,q:"昆虫的保幼激素由哪个腺体分泌？",o:["前胸腺","咽侧体","心侧体","脑"],a:1,e:"前胸腺分泌蜕皮激素，咽侧体分泌保幼激素。"},
+ {ch:9,q:"甲壳类的排泄器官是？",o:["马氏管","触角腺（绿腺）","基节腺","原肾管"],a:1,e:"位于头部，开口于第二触角基部，与后肾管同源。"},
+ {ch:10,q:"棘皮动物成体的五辐射对称属于？",o:["原始特征","次生性适应","两侧对称的变形","无对称"],a:1,e:"幼虫为两侧对称，成体辐射是适应固着或缓慢运动的次生特征。"},
+ {ch:10,q:"棘皮动物的运动与摄食主要依靠？",o:["疣足","管足与水管系统","刚毛","外套膜喷水"],a:1,e:"水管系统内液体压力变化使管足伸缩。"},
+ {ch:10,q:"棘皮动物与脊索动物胚胎发育的共同点是？",o:["螺旋卵裂、端细胞法","辐射卵裂、后口、肠体腔法","无体腔","体表呼吸"],a:1,e:"三点一致说明两者亲缘关系最近。"},
+ {ch:10,q:"海盘车的呼吸主要依靠？",o:["鳃","皮鳃与管足","书肺","肺囊"],a:1,e:"皮鳃为体壁外突的薄壁结构。"},
+ {ch:10,q:"水管系统的海水入口是？",o:["石管","筛板","环水管","坛囊"],a:1,e:"筛板位于反口面，密布小孔，经石管通环水管。"},
+ {ch:10,q:"无腕、骨板愈合成壳、具长棘的类群是？",o:["海星纲","海胆纲","海参纲","蛇尾纲"],a:1,e:"海胆纲骨板紧密愈合形成坚固的壳。"},
+ {ch:11,q:"脊索动物的三大主要特征不包括？",o:["脊索","背神经管","咽鳃裂","腹神经索"],a:3,e:"无脊椎动物才是腹位实心神经索。"},
+ {ch:11,q:"逆行变态见于？",o:["文昌鱼","海鞘","七鳃鳗","蛙"],a:1,e:"海鞘幼体具脊索与神经管，成体固着、结构退化。"},
+ {ch:11,q:"文昌鱼属于？",o:["尾索动物","头索动物","脊椎动物","半索动物"],a:1,e:"脊索、神经管、咽鳃裂终生保留并伸至体前，无头无脑。"},
+ {ch:11,q:"脊索动物心脏的位置是？",o:["消化道背位","消化道腹位","体侧","围心腔内背侧"],a:1,e:"心脏腹位、闭管式循环是次要特征之一。"},
+ {ch:11,q:"尾索动物成体体表被囊的主要成分是？",o:["几丁质","被囊素（类纤维素）","角质","胶原"],a:1,e:"被囊素类似纤维素，是尾索动物名称的由来。"},
+ {ch:12,q:"圆口纲区别于其他脊椎动物最突出的特征是？",o:["无上下颌、无成对附肢","无脊索","无鳃","无心脏"],a:0,e:"故称无颌类，口为漏斗状吸盘，营半寄生。"},
+ {ch:12,q:"鱼类区别于圆口类的两个关键进步是？",o:["脊柱和肋骨","上下颌和成对偶鳍","肺和皮肤","羊膜卵和胎盘"],a:1,e:"颌由鳃弓演变而来，偶鳍提高运动与平衡能力。"},
+ {ch:12,q:"硬骨鱼调节浮力的器官是？",o:["鳔","螺旋瓣","动脉圆锥","侧线"],a:0,e:"鳔与肺同源；软骨鱼无鳔，靠肝脏油脂调节。"},
+ {ch:12,q:"软骨鱼的鳞片类型是？",o:["骨鳞","盾鳞","硬鳞","无鳞"],a:1,e:"盾鳞由表皮与真皮共同形成，形似牙齿，又称皮齿。"},
+ {ch:12,q:"海水硬骨鱼维持渗透平衡的方式是？",o:["不饮水、排稀尿","大量吞海水、排少量浓尿、鳃排盐","靠尿素提高体液渗透压","皮肤吸水"],a:1,e:"靠尿素提高渗透压的是软骨鱼。"},
+ {ch:13,q:"两栖动物的呼吸方式是？",o:["胸式呼吸","腹式呼吸","咽式呼吸","双重呼吸"],a:2,e:"无胸廓，靠口腔底升降把气压入肺，皮肤辅助。"},
+ {ch:13,q:"两栖动物心脏的结构是？",o:["一心房一心室","二心房一心室","二心房二心室","一心房二心室"],a:1,e:"不完全双循环，血液在心室混合。"},
+ {ch:13,q:"五趾型附肢最早出现于？",o:["鱼类","两栖类","爬行类","鸟类"],a:1,e:"使体重得以支撑、身体抬离地面。"},
+ {ch:13,q:"两栖类首次出现、与腰带相连的椎骨是？",o:["颈椎","荐椎","尾椎","躯椎"],a:1,e:"1 枚荐椎把后肢的支撑力传给躯干。"},
+ {ch:13,q:"两栖类变态过程主要受哪种激素调控？",o:["胰岛素","甲状腺激素","保幼激素","性激素"],a:1,e:"甲状腺激素促进蝌蚪变态。"},
+ {ch:14,q:"羊膜卵出现的最大生物学意义是？",o:["提高产卵数量","使繁殖脱离水环境","加快胚胎发育","便于孵化"],a:1,e:"胚胎在羊水中发育，可在陆地孵化。"},
+ {ch:14,q:"爬行动物排出的含氮废物主要是？",o:["氨","尿素","尿酸","氨基酸"],a:2,e:"尿酸难溶于水，以半固体排出，利于保水。"},
+ {ch:14,q:"爬行动物主要的呼吸运动方式是？",o:["咽式呼吸","胸式呼吸","腹式呼吸","双重呼吸"],a:1,e:"胸廓由胸椎、肋骨、胸骨构成，靠肋间肌收缩。"},
+ {ch:14,q:"次生腭完整、具双颞窝、心室仅留一个潘氏孔的爬行动物是？",o:["龟鳖目","有鳞目","鳄目","喙头目"],a:2,e:"鳄类次生腭完整、心室仅留一个潘氏孔，循环最接近鸟类。"},
+ {ch:14,q:"羊膜卵中贮存代谢废物并参与呼吸的结构是？",o:["羊膜","卵黄囊","尿囊","卵壳"],a:2,e:"尿囊壁血管参与气体交换，腔内贮存尿酸。"},
+ {ch:15,q:"鸟类使吸气和呼气时肺内都能换气的结构基础是？",o:["肺泡与膈肌","气囊与肺的密网管道","书肺","皮肤"],a:1,e:"即双重呼吸。"},
+ {ch:15,q:"鸟类心脏的特点是？",o:["二心房一心室","完全四腔，仅保留右体动脉弓","完全四腔，仅保留左体动脉弓","三腔心"],a:1,e:"哺乳类保留左体动脉弓，鸟类保留右体动脉弓。"},
+ {ch:15,q:"鸟类开放式骨盆的意义是？",o:["便于飞行","便于产出大型硬壳卵","减轻体重","增强后肢力量"],a:1,e:"耻骨与坐骨在腹面不愈合，骨盆底开放。"},
+ {ch:15,q:"综荐骨的作用是？",o:["支持尾羽","愈合腰荐椎、与腰带牢固结合","扩大胸廓","附着胸肌"],a:1,e:"使飞行时躯干稳定、后肢承重有力。"},
+ {ch:15,q:"鸟类视觉的双重调节是指？",o:["双眼同时看两个物体","晶状体与角膜曲度均可调节","昼夜视觉均发达","眼球可转动 180 度"],a:1,e:"哺乳类只能调节晶状体。"},
+ {ch:15,q:"鸟类雌性生殖系统的特点是？",o:["左右卵巢均发达","仅左侧卵巢与输卵管发达","无卵巢","卵巢位于体腔后部"],a:1,e:"右侧退化以减轻体重。"},
+ {ch:16,q:"哺乳动物特有的、分隔胸腔与腹腔的肌肉是？",o:["腹直肌","膈肌","肋间肌","皮肤肌"],a:1,e:"膈肌参与呼吸，是哺乳类特有结构。"},
+ {ch:16,q:"哺乳动物特有的、连接左右大脑半球的结构是？",o:["纹状体","胼胝体","脑桥","海马"],a:1,e:"原兽与后兽亚纲均无胼胝体。"},
+ {ch:16,q:"哺乳动物颈椎数目通常为？",o:["5 枚","7 枚","9 枚","不定"],a:1,e:"课件原话“大多为 7 枚”，长颈鹿、鲸亦为 7 枚。"},
+ {ch:16,q:"胎盘由哪些结构结合形成？",o:["羊膜与卵黄囊","绒毛膜、尿囊膜与母体子宫壁","卵壳与尿囊","羊膜与绒毛膜"],a:1,e:"胎儿与母体血液并不直接相通，靠胎盘膜弥散交换。"},
+ {ch:16,q:"原兽亚纲（单孔类）的生殖方式是？",o:["胎生","卵生","卵胎生","假胎生"],a:1,e:"如鸭嘴兽、针鼹，乳腺无乳头，有泄殖腔。"},
+ {ch:16,q:"有袋类胚胎与母体联系依靠？",o:["真正的绒毛膜胎盘","卵黄囊","卵壳","羊膜"],a:1,e:"故称无真正胎盘，幼仔须在育儿袋内继续发育。"},
+ {ch:16,q:"灵长类的子宫类型是？",o:["双子宫","分隔子宫","双角子宫","单子宫"],a:3,e:"兔为双子宫，牛羊为分隔子宫，犬猫为双角子宫。"},
+ {ch:16,q:"反刍类复胃中真正相当于胃本体的是？",o:["瘤胃","网胃","瓣胃","皱胃"],a:3,e:"前三室为食管变形，皱胃（真胃）才有胃腺。"},
+ {ch:16,q:"哺乳动物头骨与爬行类相比的特点是？",o:["一个枕骨髁","二个枕骨髁","无枕骨髁","枕骨髁不定"],a:1,e:"两栖、爬行、鸟为一个枕骨髁，哺乳类为二个。"},
+ {ch:17,q:"动物体制演化中两侧对称最早出现于？",o:["腔肠动物","扁形动物","环节动物","节肢动物"],a:1,e:"随之出现前后、背腹分化，感官向头端集中。"},
+ {ch:17,q:"下列组合全部为真体腔动物的是？",o:["扁形动物、纽形动物","轮虫、线虫","环节动物、节肢动物、棘皮动物","海绵、腔肠动物"],a:2,e:"假体腔动物为轮虫、线虫；无体腔为扁形、纽形。"},
+ {ch:17,q:"节肢动物与软体动物体腔的差别是？",o:["节肢为混合体腔，软体真假并存","两者均为纯真体腔","两者均无体腔","节肢为假体腔"],a:0,e:"软体动物假体腔仍发达；节肢动物二者沟通成血腔。"},
+ {ch:17,q:"同律分节与异律分节的本质区别是？",o:["体节数目多少","体节是否发生形态功能分化并愈合","是否有体腔","是否有附肢"],a:1,e:"异律分节是分节的高级形式，为附肢特化奠基。"},
+ {ch:17,q:"脊椎动物肾脏演化中，羊膜动物成体的肾是？",o:["前肾","中肾","后肾","原肾"],a:2,e:"前肾、中肾为胚胎期，后肾为羊膜动物成体肾。"},
+ {ch:17,q:"下列哪一项属于排泄而非排遗？",o:["排出粪便","排出尿酸","吐出食物残渣","排出未消化骨片"],a:1,e:"排泄排代谢废物，排遗排未消化残渣。"}
+],
+essays:[
+ {ch:1,lv:1,q:"名词解释：物种、双名法、组织、器官、系统、端细胞法、体腔囊法、生物发生律。",pts:["物种：能相互交配并产生可育后代的自然种群，生殖隔离是本质","双名法：属名（首字母大写）+ 种加词，拉丁文，斜体","组织 / 器官 / 系统：细胞→组织→器官→系统四级构建","端细胞法：中胚层由端细胞分裂形成并裂开成腔，见于原口动物","体腔囊法：原肠背侧突出形成体腔囊，见于后口动物","生物发生律：个体发育重演系统发育的主要阶段"]},
+ {ch:2,lv:1,q:"原生动物门的主要特征是什么？为什么说它是最原始、最低等的一类动物？",pts:["身体由单个细胞构成，以细胞器完成全部生命活动","细胞器分工：运动（鞭毛、纤毛、伪足）、营养（食物泡）、排泄（伸缩泡）、感应（眼点）","无胚层、无组织器官，体制无对称或球状对称","营养方式多样：植物性、动物性、渗透性","生殖：无性（二分裂、出芽、复分裂、孢子生殖、包囊）与有性（接合生殖、配子生殖）","原始性：单细胞、无组织分化、无专用器官系统，一切功能由细胞器承担"]},
+ {ch:3,lv:1,q:"为什么说海绵动物是原始多细胞动物的一个侧枝？",pts:["无真正的组织和器官，仅有细胞分化","无胚层，发育中出现发育逆转，说明未形成稳定胚层","领鞭毛细胞与原生动物领鞭毛虫高度相似，起源特殊","具骨针与水沟系，为海绵特有","故不能是其他多细胞动物的祖先，只是演化树上的旁支——侧生动物"]},
+ {ch:4,lv:1,q:"腔肠动物门的主要特征及其在动物界中的重要地位。",pts:["辐射对称，适应固着与漂浮生活","真正的两胚层（外、内胚层 + 中胶层）","出现组织分化：皮肌细胞，上皮与肌肉未分化","消化循环腔，不完全消化系统","网状神经，神经系统演化的起点","刺细胞为特有，用于捕食防御","呼吸排泄靠体表扩散","地位：首次出现胚层、组织、消化腔与神经系统，是低等多细胞动物向高等演化的关键环节"]},
+ {ch:5,lv:1,q:"扁形动物比腔肠动物高等在哪些方面？这些特征在进化上有何意义？",pts:["体制：两侧对称——运动定向、感官头化，为登陆与主动生活奠基","胚层：三胚层，中胚层形成实质组织与肌肉","运动：皮肌囊，运动能力显著提高","消化：口、咽、肠分化，仍为不完全消化系统","排泄：原肾管，排泄功能专门化","神经：梯状神经，出现原始中枢","生殖：生殖系统发达，多雌雄同体"]},
+ {ch:6,lv:1,q:"原腔动物的主要特征，并说明假体腔比无体腔进步、比真体腔原始的地方。",pts:["体表角质层、有蜕皮；体壁只有纵肌","完全消化系统（首次有肛门）","排泄为腺型或管型原肾管；神经为筒状","进步：腔隙为内脏提供空间、流体静力骨骼、便于运输","原始：无体腔膜、器官不能悬系、肌肉与体壁未充分分化","代表：蛔虫、轮虫（孤雌生殖、休眠卵）"]},
+ {ch:7,lv:1,q:"真体腔（次生体腔）比假体腔进步在哪里？分节现象有何进化意义？",pts:["真体腔有中胚层来源的体腔膜，器官可悬系于体腔内","肠壁获得独立环肌纵肌，消化道能自主蠕动，消化效率提高","体腔液可运输物质，生殖腺成熟后可直接排入体腔再排出","流体静力骨骼作用更有效，运动更灵活","分节：身体按节重复排列，是特化的开始","意义：不同体节可特化出不同功能，为附肢出现与异律分节奠基"]},
+ {ch:8,lv:1,q:"软体动物门的主要特征是什么？各纲如何区别？",pts:["身体分头、足、内脏团三部分","外套膜包被内脏团并分泌贝壳（角质层、棱柱层、珍珠层）","外套腔内有鳃、生殖孔、排泄孔与肛门","消化系统有齿舌与肝胰腺（首次出现独立消化腺）","循环多为开管式（头足类闭管），血液流入血窦","排泄为后肾管，神经为四对神经节","发育经担轮幼虫、面盘幼虫","区别：腹足纲螺旋壳、身体扭转；瓣鳃纲两片壳、无头无齿舌、瓣鳃滤食；头足纲腕与漏斗、闭管循环、神经发达"]},
+ {ch:8,lv:2,q:"说明乌贼对其快速游泳和主动掠食生活的适应性特征。",pts:["流线型身体减少阻力","外套膜肌肉收缩经漏斗喷水，靠反作用力推进","8 腕 2 触腕，触腕可迅速伸出捕食","闭管式循环、鳃发达，供氧充足","软骨保护脑与眼，眼结构近似脊椎动物","神经系统无脊椎动物最发达，可学习记忆","墨囊施放墨汁、色素细胞变色隐蔽"]},
+ {ch:9,lv:1,q:"节肢动物门的主要特征及其繁盛的原因。",pts:["异律分节，体节愈合成体区，附肢分节特化","几丁质外骨骼，保护、防失水、供肌肉附着，需蜕皮","混合体腔（血腔），开管式循环","呼吸：鳃、书鳃、书肺、气管","排泄：马氏管、绿腺、基节腺","横纹肌成束，收缩力强、反应快","神经系统集中，复眼与触角发达","繁盛原因：外骨骼+异律分节+气管+保水排泄+飞行+体型小生殖力强，形成广泛适应辐射"]},
+ {ch:10,lv:1,q:"为什么说棘皮动物与脊索动物亲缘关系最近，尽管成体形态差异巨大？",pts:["胚胎发育为后口动物（胚孔发育为肛门）","辐射卵裂（而非螺旋卵裂）","体腔由肠体腔法形成","中胚层来源的内骨骼","上述胚胎学特征与脊索动物一致，说明同源于后口动物祖先","成体五辐射对称为适应固着或缓慢运动的次生性特化，掩盖了亲缘关系"]},
+ {ch:11,lv:1,q:"脊索动物的主要特征及三个亚门的特点。",pts:["三大特征：脊索、背神经管、咽鳃裂","次要特征：心脏腹位、闭管式循环、肛后尾、后口动物","尾索亚门：脊索仅存于幼体尾部，成体被囊，逆行变态（海鞘）","头索亚门：三大特征终生保留、无头无脑（文昌鱼）","脊椎亚门：脊索被脊柱取代，出现头骨与脑，脑分五部","与非脊索动物比较：背神经管（中空）对腹神经索（实心），心脏腹位对背位"]},
+ {ch:12,lv:1,q:"以七鳃鳗为例说明它是原始的脊椎动物，并说明鱼类比圆口类进步的特征。",pts:["圆口纲原始性：无上下颌、无成对附肢，口为漏斗状吸盘、具角质齿","鳃位于鳃囊内、7 对鳃孔；单个鼻孔与单个松果眼","脊柱仅为软骨髓弓，脊索终生存在，无真正头骨","脑分五部但小脑不发达，10 对脑神经；单循环，一心房一心室","寄生适应：吸盘与角质齿吸附、唾腺抗凝血、肠内螺旋瓣","鱼类进步：上下颌（鳃弓演变）、成对偶鳍、完整椎体、鳃盖与鳔"]},
+ {ch:13,lv:1,q:"两栖动物从水生到陆生面临哪些问题？它初步适应陆地生活的特点与不完善之处。",pts:["六大问题：支撑与运动、呼吸、防失水、陆地繁殖、代谢水平、环境适应","适应：五趾型附肢；出现肺并以皮肤辅助呼吸；荐椎与腰带连接；可动舌与口腔腺；神经感官发展","不完善：皮肤角质化差、离不开潮湿环境；肺结构简单；三腔心血液混合、变温；繁殖仍须在水中、无羊膜卵","故只能生活在近水环境，需冬眠、夏眠度过不良季节"]},
+ {ch:14,lv:1,q:"论述羊膜卵的结构特点及其生物学意义。",pts:["卵壳：石灰质或革质，防失水、通气、保护","羊膜：包被胚胎形成羊膜腔，腔内充满羊水，提供稳定液体环境","卵黄囊：贮存营养","尿囊：贮存代谢废物并参与呼吸","意义：胚胎发育完全脱离水环境，可在陆地产卵孵化","使脊椎动物真正征服陆地，爬行类、鸟类、哺乳类合称羊膜动物"]},
+ {ch:14,lv:2,q:"爬行动物比两栖类进步的特征有哪些？",pts:["皮肤角质化、缺腺体，有效防止水分散失","出现胸廓，肺海绵状、面积增大，行胸式呼吸","羊膜卵，繁殖脱离水","后肾排尿酸，保水能力强","新脑皮出现，小脑与视叶发达，行为更复杂","骨骼更坚固，荐椎 2 枚以上与腰带牢固连接，四肢向腹侧移动"]},
+ {ch:15,lv:1,q:"鸟类适应飞翔生活的特征与进步性特征。",pts:["外形：流线型、被羽、前肢为翼","骨骼：气质骨、骨片愈合（综荐骨、尾综骨）、龙骨突、开放式骨盆","肌肉：胸肌发达，肌纤维细、红肌多","消化：有喙无齿、嗉囊腺胃肌胃、直肠短不贮粪","呼吸：肺 + 气囊，双重呼吸","循环：完全双循环，四腔心，仅右体动脉弓","排泄生殖：排尿酸、无膀胱；仅左卵巢输卵管","神经感官：纹状体与小脑发达、视觉双重调节","进步性：恒温、四腔心、发达神经与复杂繁殖行为"]},
+ {ch:16,lv:1,q:"哺乳动物在系统演化中的进步性特征及胎生哺乳的生物学意义。",pts:["神经系统与感官高度发达，大脑皮层有沟回、具胼胝体","口腔咀嚼与消化：异型槽生齿、唾液腺，提高能量摄取效率","高而恒定的体温，减少环境依赖","四肢垂直位于躯干下方，可快速运动","胎生哺乳，后代成活率高","胎生意义：为胚胎提供保护、营养、恒温环境，减少外界不利影响","哺乳意义：幼仔在优越营养与保护下成长，形成完善的陆上繁殖能力"]},
+ {ch:16,lv:1,q:"脊椎动物由水生到陆生面临六大问题，两栖、爬行、鸟、哺乳如何逐步解决？",pts:["支撑与运动：五趾型附肢→四肢强壮→骨骼愈合轻便→四肢垂直位于躯干下","呼吸：肺+皮肤（咽式）→胸廓+胸式→气囊双重呼吸→膈肌+肺泡","防止失水：角质化不完善→角质鳞缺腺体→羽毛与角质鳞→厚皮+毛+汗腺","陆地繁殖：未解决（水中产卵）→羊膜卵→羊膜卵+钙质壳+孵卵→胎生哺乳","代谢：三腔心→心室不完全隔→四腔心完全双循环→四腔心+高代谢","环境适应：原脑皮→新脑皮→纹状体小脑发达→大脑皮层沟回与胼胝体"]},
+ {ch:17,lv:1,q:"何谓体腔？体腔的类型与生物学意义。",pts:["体腔：动物体内脏器官周围的腔隙，形成与中胚层分化有关","无体腔：扁形、纽形（实质填充）","假体腔：原腔动物，囊胚腔残存，无体腔膜","真体腔：环节动物起（体腔囊法），有壁体腔膜与脏体腔膜","软体动物真假并存，节肢动物沟通为混合体腔","意义：为内脏提供容纳与悬系空间、流体静力骨骼、便于运输、生殖腺成熟与排卵更便利"]},
+ {ch:17,lv:1,lun:1,q:"以 2—3 个器官系统为例，阐述动物器官系统的演化及结构与功能的关系。",pts:["循环：无→开管式（血窦低压慢流）→闭管式（高压快流）→单循环→不全双循环→完全双循环","结构每进一步（增加心房心室分隔），功能就进一步（供氧效率提高、代谢升高），最终支撑恒温","呼吸：体表扩散→鳃（表面积增大）→气管（气血直达细胞）→肺（肺泡扩大面积）→气囊双重呼吸","排泄：伸缩泡→原肾管（一端开口仅排水）→后肾管（两端开口可调离子）→肾（肾单位浓缩尿液）","神经：网状→梯状→链状→集中型→背神经管与五部脑，结构与行为复杂程度同步提高","结论：结构与功能相适应，功能提高又推动结构分化，二者共同构成进化主线"]},
+ {ch:17,lv:2,q:"总结无脊椎动物各门的进步特征（演化历程）。",pts:["原生动物：单细胞、细胞器分工，无胚层","海绵：多细胞、细胞分化，但无组织、无胚层（侧支）","腔肠：两胚层、组织分化、消化循环腔、网状神经","扁形：三胚层、两侧对称、皮肌囊、原肾管、梯状神经","原腔：假体腔、完全消化系统","环节：真体腔、同律分节、闭管循环、后肾管","软体：外套膜与贝壳、齿舌、肝胰腺、开管循环","节肢：异律分节、外骨骼、混合体腔、马氏管、气管","棘皮：后口、水管系统、内骨骼，与脊索动物同源"]},
+ {ch:17,lv:3,q:"比较海洋动物与淡水动物保持渗透压平衡的调节机制。",pts:["淡水动物：体液渗透压高于环境，水渗入→少饮不饮、排大量稀尿、鳃主动吸盐","海水硬骨鱼：体液渗透压低，水渗出→大量吞海水、排少量浓尿、鳃主动排盐","软骨鱼：血液保留尿素与氧化三甲胺，体液略高于海水，接近等渗","无脊椎淡水种类靠伸缩泡排水；海产种类多无伸缩泡","共同的本质：通过摄水、排尿与鳃的主动转运，维持体液渗透压稳定"]}
+]
+};
+
+/* —— 依复习思考题补入的 4 道比较型论述题 —— */
+DATA.essays.push(
+{ch:7, lv:1, q:'比较环节动物多毛纲、寡毛纲、蛭纲在形态、运动、呼吸、生殖发育上的差异，并各举代表动物。',
+ pts:['多毛纲：海生；头部发达，具触手、触须、眼；每节有疣足与刚毛；无环带；雌雄异体，发育经担轮幼虫；代表沙蚕。',
+      '寡毛纲：陆生或淡水；头部退化，无疣足，刚毛直接着生体壁；有环带；雌雄同体、异体受精，具生殖带与受精囊，直接发育（蚯蚓无幼虫）；代表环毛蚓。',
+      '蛭纲：多为淡水，部分陆生或寄生；体扁平，体节数固定（34节），有体环；无疣足与刚毛；前后端各有一吸盘；真体腔被葡萄状组织填充缩小成管道（血窦）；雌雄同体，有环带，直接发育；代表医蛭、蚂蟥。',
+      '答题线索：以「疣足的有无、环带的有无、吸盘、体腔的填充、幼虫的有无」五条对照，逐条说差异，最后收一句「三者分别对应海洋游动、土壤钻耕、体外寄生三种生活方式」。']},
+{ch:9, lv:1, q:'简要比较肢口纲、蛛形纲、甲壳纲、多足纲、昆虫纲的身体分部、附肢、呼吸、排泄与发育特点。',
+ pts:['肢口纲：头胸部与腹部，具背甲与剑尾；附肢为螯肢与步足；用书鳃呼吸；代表鲎。',
+      '蛛形纲：头胸部与腹部（不分节或仅腹部有痕）；无触角，第一对为螯肢、第二对为脚须；用书肺与气管呼吸；马氏管排泄；代表蜘蛛、蝎。',
+      '甲壳纲：头胸部（常愈合为头胸甲）与腹部；两对触角，附肢多为双肢型；用鳃呼吸；绿腺（触角腺）排泄；发育经无节幼体等幼虫；代表虾、蟹。',
+      '多足纲：头部与躯干部；一对触角，每节一对步足；用气管呼吸；马氏管排泄；代表蜈蚣、马陆。',
+      '昆虫纲：头、胸、腹三部；一对触角，胸部三对足、常两对翅；气管呼吸，气门开口；马氏管排泄；多变态发育；代表蝗虫、蜜蜂。',
+      '答题线索：一张表按「分部—触角—附肢型—呼吸—排泄—发育」六列写完，再补一句「附肢与呼吸器官的分化程度，直接对应水生到陆生的适应」。']},
+{ch:9, lv:1, q:'昆虫为什么能适应陆地生活并且种类繁多、分布广泛？',
+ pts:['体表：几丁质外骨骼＋蜡质层，防止水分散失，兼保护与支持。',
+      '运动：异律分节与三对分节足、两对翅，能飞行、跳跃、挖掘，扩散能力强。',
+      '呼吸：气管系统由气门直达细胞，避免依赖体表湿润的扩散，是陆生关键。',
+      '排泄：马氏管把尿酸排入后肠，与水一起回收，极省水。',
+      '取食：口器高度分化（咀嚼、刺吸、舔吸、虹吸），能利用几乎一切植物与动物性食物。',
+      '感官与行为：复眼、触角发达，具本能与学习行为，利于寻找食物与配偶。',
+      '繁殖：多数行有性生殖并有变态，幼体与成体食性不同可减少竞争；体型小、世代短、产卵量大，种群扩张快。',
+      '答题模板：按「外骨骼—气管—翅—口器—马氏管—变态—体型」七条写，每条先结构后意义，最后收「结构与机能的高度分化，是昆虫占据陆地各生境的原因」。']},
+{ch:11, lv:1, q:'阐述脊索动物与非脊索动物（无脊椎动物）在主要特征上的差异。',
+ pts:['脊索：脊索动物胚胎期具脊索（低等终身保留），位于消化道背方，为支持中轴；无脊椎动物无脊索，多为外骨骼或流体静力骨骼。',
+      '背神经管：中枢神经呈管状位于脊索背方，管腔为神经管腔；无脊椎动物神经索实心且位于消化道腹方。',
+      '咽鳃裂：消化管前段（咽部）两侧有成对鳃裂，直接或间接与外界相通；无脊椎动物无此结构（部分有鳃但不在咽壁）。',
+      '其他次要特征：肛后尾（肛门后方仍有肌肉质的尾）、心脏位于消化道腹面（无脊椎动物心脏在背方）、闭管式循环（部分无脊椎动物亦然）、内骨骼（部分无脊椎动物具内骨骼）。',
+      '答题模板：三条主要特征逐条「位置＋结构＋功能」对比写，再补三到四条次要特征，最后落一句「三大特征共同构成脊索动物体制的基本框架」。']}
+);
+
+
+DATA.essays.push(
+{ch:11, lv:1, q:'头索动物（文昌鱼）在进化上的意义。',
+ pts:['三大特征齐备：具脊索、背神经管、咽鳃裂，明确属脊索动物门。',
+      '与脊椎动物相似之处：具肌节、有奇鳍、有肛后尾、闭管式循环，胚胎发育与三胚层分化也相似。',
+      '比脊椎动物原始之处：无头（无头类）、无骨骼仅有脊索、无心脏、排泄器官为简单肾管。',
+      '桥梁地位：是无脊椎动物与脊椎动物之间的过渡环节，说明脊椎动物祖先应为自由游泳、具脊索而无头的动物。',
+      '活化石：代表最早的脊索动物模式，是脊索动物从后口动物分支演化过程中保留下来的活化石。',
+      '本地联系：厦门同安刘五店是厦门文昌鱼的世界著名产地，现为国家二级保护动物并建有国家级保护区。',
+      '答题模板：先「属脊索动物」→ 再「像脊椎动物的地方」→ 再「比脊椎动物原始的地方」→ 收「桥梁＋活化石」两句。']},
+{ch:10, lv:1, q:'棘皮动物的主要特征、分几个亚门及各亚门代表动物。',
+ pts:['体制：成体五辐对称、幼体两侧对称，为次生性对称。',
+      '骨骼：中胚层起源的内骨骼，由骨板构成，表面常具棘刺。',
+      '水管系：体腔特化形成，末端为管足，靠水压伸缩完成运动、摄食与呼吸。',
+      '胚孔发育：为后口动物（胚孔成肛门、口另开），与脊索动物同源。',
+      '其他：围血系统、皮鳃（海参为呼吸树）呼吸排泄；无头无脑，神经为围口神经环＋辐神经；再生力强。',
+      '分亚门：有柄亚门——海百合纲（海百合、海羽星）；游走亚门——海星纲（海盘车）、蛇尾纲（阳遂足）、海胆纲（紫海胆）、海参纲（刺参）。',
+      '答题模板：五个特征各一句，再列「2 亚门 5 纲」表，最后补一句「后口动物身份是它与脊索动物亲缘最近的证据」。']},
+{ch:13, lv:1, q:'比较两栖类有尾目（大鲵）与无尾目（蛙）的形态结构差异，并说明其与生活方式的对应关系。',
+ pts:['体形：有尾目鱼形（鲵螈型）细长；无尾目蛙形（蛙蟾型）粗短——水栖需流线型，陆栖跳跃需紧凑体型。',
+      '尾：有尾目尾发达、侧扁，为游泳器官；无尾目成体无尾——尾是水中推进器，陆上跳跃用不上。',
+      '四肢：有尾目前后肢短小、近等长；无尾目后肢远长于前肢、肌肉发达——水中爬行对陆上弹跳、蹬水。',
+      '皮肤：有尾目光滑湿润、疣粒少；无尾目背面多疣粒、具耳后腺——水栖不必强抗干燥，陆栖需减少失水并用毒腺御敌。',
+      '呼吸：有尾目肺＋皮肤，部分终生保留鳃；无尾目幼体用鳃、成体肺＋皮肤，口咽腔呼吸明显。',
+      '发生：有尾目变态不显著、幼体似成体；无尾目变态显著（蝌蚪→蛙）——陆栖种类幼体仍须在水中度过。',
+      '栖息：有尾目多在清凉流水、阴暗潮湿处；无尾目在水田、池塘、草地，繁殖期入水。',
+      '答题模板：一张七行表（体形—尾—四肢—皮肤—呼吸—发生—栖息），每行后面接「所以它适应××生活」。']}
+);
+
+
+/* —— 老师发的 7 道论述题：补齐其余 6 道（卷面 1 题 15 分） —— */
+DATA.essays.push(
+{ch:17, lv:1, lun:1, q:'论述动物呼吸系统的演化历程（原生动物→腔肠→扁形→线虫→环节→软体→节肢）。',
+ pts:['原生动物：无呼吸器官，靠体表（细胞膜）扩散，体小、表面积/体积比大即可满足。',
+      '海绵：水沟系造成水流，领鞭毛细胞与体细胞各自经体表交换气体。',
+      '腔肠：消化循环腔内的水随体壁收缩更新，内外胚层细胞直接与水交换。',
+      '扁形：仍无呼吸器官，靠体表扩散；身体扁平把扩散距离缩短，是“以形补器”。',
+      '线虫：体表扩散为主，假体腔液参与运输；寄生种类行无氧呼吸。',
+      '环节：皮肤＋疣足（多毛类疣足可作鳃），体腔液与闭管式循环把气体送到深处。',
+      '软体：外套腔内出现鳃（瓣鳃、本鳃）；陆生种类外套腔壁血管网化为“肺”。',
+      '节肢：鳃／书鳃／书肺／气管，气管由气门直达细胞，不依赖血液运输。',
+      '收尾规律：气体交换面积不断增大；运输由“扩散”改为“循环携带”；最终出现内呼吸表面（肺、气管），是陆生高代谢的前提。']},
+{ch:17, lv:1, lun:1, q:'从运动的结构和运动机能角度，论述非脊索动物的演化趋势。',
+ pts:['原生动物：运动细胞器——鞭毛、纤毛、伪足，属细胞级运动。',
+      '腔肠动物：皮肌细胞，上皮与肌肉未分化，只有收缩，无真正肌肉。',
+      '扁形动物：中胚层形成皮肌囊（表皮＋肌肉层），配合两侧对称，运动首次“定向”。',
+      '线虫动物：仅纵肌，靠假体腔液作流体静力骨骼，蛇形摆动。',
+      '环节动物：环肌＋纵肌成层，真体腔液作流体静力骨骼，配合刚毛／疣足，可蠕动钻土。',
+      '软体动物：肌肉质足（斧足、块足），头足类足特化为腕与漏斗，靠喷水反冲快速运动。',
+      '节肢动物：横纹肌成束、收缩力强；外骨骼作杠杆，附肢分节，可跳跃、飞行。',
+      '收尾规律：细胞器→上皮肌肉→独立肌肉层级→附肢杠杆；运动从无方向到定向、从缓慢到快速。']},
+{ch:17, lv:1, lun:1, q:'从消化系统结构和消化吸收机能角度，论述非脊索动物的演化趋势。',
+ pts:['原生动物：食物泡，细胞内消化。',
+      '海绵动物：领鞭毛细胞捕食，仍以细胞内消化为主。',
+      '腔肠动物：消化循环腔，细胞外＋细胞内消化兼有，有口无肛门。',
+      '扁形动物：不完全消化系统（口—咽—肠），肠分支扩大吸收面积，仍无肛门。',
+      '线虫动物：首次出现完全消化系统，口—咽—肠—直肠—肛门，食物单向流动。',
+      '环节动物：消化道分区，出现盲肠与消化腺，肠壁有独立肌肉可自主蠕动。',
+      '软体动物：口腔具齿舌与唾液腺，肝胰脏发达，瓣鳃纲靠鳃与唇瓣滤食。',
+      '节肢动物：口器高度特化，前肠、中肠、后肠分工，中肠腺分泌消化酶。',
+      '棘皮动物：消化道完整但常退化（海星胃可翻出体外）。',
+      '收尾规律：由胞内到胞外、由不完全到完全、由不分区到分区，每次升级都提高食物利用率。']},
+{ch:17, lv:1, lun:1, q:'从腔肠动物（水螅）到扁形动物（涡虫）、再到线虫动物（蛔虫）的形态结构变化，论述动物进化的趋势。',
+ pts:['对称：辐射对称→两侧对称→两侧对称（蛔虫前端分化出口与感官）。',
+      '胚层：二胚层→三胚层（出现中胚层）→三胚层＋假体腔。',
+      '体壁：皮肌细胞→皮肌囊（表皮＋肌肉＋实质）→角质层＋纵肌。',
+      '消化：消化循环腔（有口无肛）→不完全消化系统（肠分支）→完全消化系统（有口有肛）。',
+      '排泄：无专门器官→原肾管（焰细胞）→腺型／管型原肾管。',
+      '神经：网状神经（弥散）→梯形神经（前端成脑）→筒状神经（神经节＋纵索）。',
+      '生殖：世代交替→雌雄同体、固定生殖腺与导管→雌雄异体、生殖器官更完善。',
+      '一句话收尾：“对称定向、胚层加层、器官成系、神经集中、消化道贯通”。']},
+{ch:17, lv:1, lun:1, q:'从线虫动物（蛔虫）到环节动物（环毛蚓）、再到节肢动物（蝗虫）的形态结构变化，论述动物进化的趋势。',
+ pts:['体腔：假体腔→真体腔（有体腔膜、器官可悬系）→混合体腔（血腔）。',
+      '分节：无分节→同律分节→异律分节、体节愈合为体区。',
+      '附肢：无→疣足与刚毛→分节附肢（可特化为口器、足、翅）。',
+      '肌肉：仅纵肌→环肌＋纵肌→横纹肌成束。',
+      '循环：无循环（假体腔液运输）→闭管式循环→开管式循环（血腔）。',
+      '呼吸：体表／无氧呼吸→体表＋疣足→气管（气门直达细胞）。',
+      '排泄：腺型／管型原肾管→后肾管→马氏管（排尿酸、极省水）。',
+      '神经：筒状→链状（每节一对神经节）→更集中并具复眼、发达行为。',
+      '一句话收尾：“腔真化、肌束化、循环分工、排泄节水、附肢分节、体节异律”。']},
+{ch:17, lv:1, lun:1, q:'列举脊椎动物进化史上的重大进步事件，并论述每一事件的生物学意义（至少 5 个）。',
+ pts:['① 脊索、背神经管、咽鳃裂出现（脊索动物起源）：确立背神经中轴，为神经系统集中化奠基。',
+      '② 头化与脊柱取代脊索（圆口→鱼类）：支持保护中轴，运动与感觉能力提高。',
+      '③ 上下颌出现（有颌类）：由被动滤食转为主动捕食，捕食效率革命，带动运动与感官升级。',
+      '④ 成对附肢（偶鳍→五趾型附肢）：支撑体重、陆地行走，是登陆的结构前提。',
+      '⑤ 肺与双循环雏形（两栖）：可直接呼吸空气，循环分工提高供氧效率。',
+      '⑥ 羊膜卵（爬行）：胚胎在羊水中发育，繁殖彻底脱离水，真正成为陆生动物。',
+      '⑦ 恒温（鸟、哺乳）：体温调节自主，摆脱环境温度限制，扩大分布并提高活动能力。',
+      '⑧ 胎生哺乳（哺乳）：后代在体内发育并获哺育，成活率大幅提高。',
+      '规律总结：每个事件都是“一个新结构解决一个环境难题”，并连锁带动其他系统升级。']}
+);
+
+/* ==================================================================
+   状态与工具
+   ================================================================== */
+const KEY = 'zoo_review_v2';
+let ST = {};
+try{ ST = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ ST = {}; }
+ST.terms = ST.terms || {};
+ST.cards = ST.cards || {};
+ST.wrong = ST.wrong || [];
+ST.essay = ST.essay || {};
+ST.flt = ST.flt || 0;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+
+const CH = DATA.chapters;
+
+/* 补齐复习思考题点名、但原章节名词表里缺的 24 条（纲/目/亚门类名词） */
+const EXTRA = {
+  1:[{k:'肠腔法', v:'真体腔形成方式之一：胚胎发育时原肠背侧两侧的中胚层带中出现体腔囊，体腔囊扩大、囊壁成为体腔膜，囊内腔即真体腔。棘皮动物、半索动物、脊索动物属此类型。', lv:1}],
+  2:[{k:'肉足纲', v:'原生动物门以伪足为运动细胞器的一纲：体表仅具质膜、形状不固定，如大变形虫；部分种类分泌石灰质壳（有孔虫）。', lv:1},
+     {k:'孢子虫纲', v:'原生动物门全部寄生的一纲：成体无运动细胞器，前端具顶复合器（顶突、棒状体）以侵入宿主细胞，生活史有世代交替、常需两个宿主，如疟原虫。', lv:1}],
+  4:[{k:'钵水母纲', v:'腔肠动物门水母型发达的一纲：伞大、无缘膜，水螅型退化或消失，伞缘具触手囊（平衡器），生活史以水母型为主，如海月水母、海蜇。', lv:1},
+     {k:'珊瑚纲', v:'腔肠动物门只有水螅型的一纲：单体或群体，口道具隔膜（6或8的倍数），外胚层分泌石灰质骨骼，如海葵、珊瑚虫。', lv:1}],
+  6:[{k:'混交雌体', v:'轮虫在环境恶化时产生的雌体：行减数分裂，产出雄体与需精卵；与非混交雌体（孤雌生殖产非需精卵）交替出现，构成周期性孤雌生殖。', lv:2, hard:1}],
+  7:[{k:'裂体腔', v:'真体腔形成方式之一：中胚层带内部裂开形成体腔，体腔壁全由中胚层构成；环节动物、软体动物、节肢动物属此类型。', lv:1},
+     {k:'多毛类', v:'环节动物门多毛纲：海生，头部发达具触手、触须与眼，每节有疣足与刚毛，无环带，发育经担轮幼虫，如沙蚕。', lv:1},
+     {k:'寡毛类', v:'环节动物门寡毛纲：陆生或淡水生活，无疣足，刚毛直接着生于体壁，具环带，雌雄同体异体受精，直接发育，如环毛蚓。', lv:1},
+     {k:'环节动物', v:'具同律分节、真体腔、闭管式循环、后肾管和疣足（或刚毛）的三胚层两侧对称动物；身体分节使运动与器官重复排列成为可能，是高等无脊椎动物的开端。', lv:1}],
+  9:[{k:'螯肢亚门', v:'节肢动物门以螯肢为第一对附肢的亚门：身体分头胸部与腹部，无触角，用书鳃、书肺或气管呼吸，如鲎、蜘蛛、蝎。', lv:1},
+     {k:'甲壳亚门', v:'节肢动物门具两对触角、以鳃呼吸的亚门：身体分头胸部和腹部，附肢多为双肢型，如虾、蟹、水蚤。', lv:1},
+     {k:'六足亚门', v:'节肢动物门身体分头、胸、腹三部分，胸部具三对足（多数还有两对翅）的亚门，即昆虫纲及其近缘类群，是种类最多的动物类群。', lv:1}],
+  10:[{k:'棘皮动物', v:'后口动物中成体为次生性五辐对称、具中胚层起源的内骨骼与水系统（水管系统）、以管足运动的一门，如海星、海胆、海参；幼体两侧对称。', lv:1}],
+  11:[{k:'脊索动物', v:'具脊索、背神经管、咽鳃裂三大主要特征，并有肛后尾、心脏位于消化管腹面、闭管式循环等次要特征的一门动物，包括尾索、头索、脊椎动物三个亚门。', lv:1},
+     {k:'脊椎动物', v:'脊索动物门中脊索仅在胚胎期出现、后被脊柱取代，并具头骨、脑与成对附肢的亚门，包括圆口纲至哺乳纲。', lv:1}],
+  13:[{k:'有尾目', v:'两栖纲体长形、具尾、四肢短小、多为水栖或半水栖的一目，如大鲵、蝾螈；幼体与成体差异较小。', lv:1},
+     {k:'无足目（蚓螈目）', v:'两栖纲体呈蠕虫状、无四肢、眼退化隐于皮下、营穴居生活的一目，如蚓螈；体表具环状皱纹。', lv:1}],
+  14:[{k:'龟鳖目', v:'爬行纲躯干被背甲与腹甲包裹、无齿而具角质喙、肩带位于肋骨内侧的一目，如乌龟、鳖。', lv:1},
+     {k:'喙头目', v:'爬行纲最原始的一目：头顶具顶眼，双颞窝，方骨不能活动，现仅存楔齿蜥一种。', lv:2, hard:1},
+     {k:'蜥蜴目', v:'爬行纲体被鳞片、四肢发达或退化、具可动眼睑与外耳道、尾易断可再生的一目，如壁虎、石龙子。', lv:1},
+     ],
+  15:[{k:'企鹅总目', v:'鸟纲中不会飞翔而善游泳潜水的一目：前肢鳍状，羽毛呈鳞片状，骨骼沉重不充气，龙骨突发达，如企鹅。', lv:1}],
+  16:[{k:'原兽亚纲', v:'哺乳纲最原始的类群：卵生，具泄殖腔，乳腺无乳头，体温低且波动，如鸭嘴兽、针鼹（单孔类）。', lv:1},
+     {k:'后兽亚纲', v:'哺乳纲胎生但无真正胎盘、幼仔发育不全需在育儿袋内继续发育的一类，如袋鼠、考拉（有袋类）。', lv:1},
+     {k:'真兽亚纲', v:'哺乳纲具真正胎盘、幼仔发育较完全才产出的一类，占哺乳动物的绝大多数，如牛、马、人。', lv:1}]
+};
+CH.forEach(c => { if(EXTRA[c.n]) c.terms = c.terms.concat(EXTRA[c.n]); });
+/* ===== 第二轮逐章比对 PPT 后补齐的术语（分类学/结构细节） ===== */
+const EXTRA2 = {
+  1:[{k:"胚后发育", v:"动物从卵膜孵出（或从母体产出）后，经生长、变态、性成熟直至衰老死亡的整个阶段，与胚胎发育相对。", lv:2},
+     {k:"动物体的十一个系统", v:"皮肤、骨骼、肌肉、消化、呼吸、循环、排泄、生殖、神经、内分泌、免疫——器官系统由组织构成，是动物机体结构与功能的学习框架。", lv:3}],
+  2:[{k:"裂体生殖", v:"孢子虫纲的无性生殖：核多次分裂成裂殖体，再分割成多个裂殖子，如疟原虫在红细胞内繁殖。", lv:1},
+     {k:"滋养体", v:"原虫摄取营养、生长发育与繁殖的活动阶段（如溶组织内阿米巴、阴道毛滴虫），与传播用的包囊阶段相对。", lv:2, hard:1},
+     {k:"包囊形成", v:"不良环境下虫体分泌囊壁形成包囊：代谢降低、抗逆性强，是原生动物的传播与越冬阶段。", lv:2},
+     {k:"植鞭亚纲", v:"鞭毛纲具色素体、能光合自养的一类，如眼虫、衣藻；淡水浮游生物的重要组成。", lv:2, hard:1},
+     {k:"动鞭亚纲", v:"鞭毛纲无色素体、异养（渗透或吞噬）的一类，多为寄生，如锥虫、利什曼原虫。", lv:2, hard:1}],
+  3:[{k:"钙质海绵纲", v:"骨针为钙质（一轴/三轴/四轴），水沟系简单（单沟或双沟型），体小、浅海，如毛壶、白枝海绵。", lv:2, hard:1},
+     {k:"六放海绵纲", v:"骨针为六放硅质，复沟系，体大、深海绵质，如偕老同穴、拂子介。", lv:3, hard:1},
+     {k:"寻常海绵纲", v:"骨针为硅质或具海绵丝，复沟系，种类最多、分布最广，如浴海绵。", lv:2}],
+  4:[{k:"外皮肌细胞", v:"水螅外胚层的皮肌细胞：细胞体在表层、肌突沿体轴纵向排列，收缩使触手与身体缩短。", lv:2, hard:1},
+     {k:"内皮肌细胞", v:"水螅内胚层的皮肌细胞：具鞭毛可摆动、能吞噬食物颗粒，肌突环状排列，收缩使身体变细长。", lv:2, hard:1},
+     {k:"浮浪幼体", v:"腔肠动物发育中的浮游幼虫：体表具纤毛，一端有感觉棍，游泳一段后固着发育为水螅型。", lv:2, hard:1},
+     {k:"两辐射对称", v:"通过口面与反口面只有一个对称面（如海葵），是辐射对称向两侧对称过渡的体制。", lv:2, hard:1},
+     {k:"栉水母动物门", v:"具8条栉板（纤毛带）、两辐射对称、无刺细胞而以粘细胞捕食的一门，如球栉水母。", lv:3}],
+  5:[{k:"梯形神经系统", v:"涡虫前端一对脑神经节，向后发出纵神经索，索间以横神经相连如梯状——中枢神经系统雏形。", lv:1},
+     {k:"寄主（宿主）关系", v:"寄生虫与寄主相互适应又相互斗争：寄生虫以寄主为营养与环境，寄主产生免疫与组织反应；寄生生活的形态变化见吸虫、绦虫。", lv:3}],
+  6:[{k:"轮虫动物门", v:"体前端具头冠（轮器）、咽部具咀嚼器、体表具角质甲的一门；多行周期性孤雌生殖，如旋轮虫。", lv:2, hard:1},
+     {k:"线虫动物门", v:"体呈细长圆柱形、体表具角质层、假体腔、纵肌分四束、无循环与呼吸器官的一门，如蛔虫、钩虫。", lv:2},
+     {k:"腹毛动物门", v:"体表具纤毛与鳞片或刺、具假体腔的小型底栖动物，如鼬虫。", lv:3, hard:1}],
+  7:[{k:"生殖态（异沙蚕相）", v:"多毛类繁殖期体后部变宽、疣足变桨状、眼变大，形成专司生殖的个体；集群浮游产卵称群游现象。", lv:2, hard:1}],
+  8:[{k:"多板纲", v:"壳由8块横板组成、无眼无触角、神经呈梯状的一纲，如石鳖。", lv:2, hard:1},
+     {k:"掘足纲", v:"壳呈牛角状、两端开口，足圆柱状可伸出掘沙的一纲，如角贝。", lv:3, hard:1},
+     {k:"厣", v:"腹足类足后腺分泌的角质或钙质盖，可封闭壳口御敌与抗旱；田螺有厣，蛞蝓、无壳类无厣。", lv:3}],
+  9:[{k:"咀嚼式口器", v:"由上唇、大颚、小颚、下唇组成，具坚硬齿，适于咀嚼固体食物，如蝗虫——昆虫最原始的口器类型。", lv:1},
+     {k:"刺吸式口器", v:"口器各部件延长成针状（口针），适于刺入宿主吸食液体，如蚊、蝉、蚜虫。", lv:2},
+     {k:"渐变态", v:"不完全变态的一种：卵→若虫→成虫，若虫与成虫形态习性相似、仅翅未长成，如蝗虫、蝽。", lv:2, hard:1},
+     {k:"软甲纲", v:"甲壳亚门最大一纲：体分头胸甲与腹部、20个体节、具柄复眼，如虾、蟹、水蚤。", lv:2},
+     {k:"鳃足纲", v:"甲壳亚门体节多而不定、胸肢叶状兼呼吸的一纲，如溞（水蚤）、鲎虫。", lv:3, hard:1},
+     {k:"颚腺（触角腺）", v:"甲壳类的排泄器官，位于头部，开口于第二小颚（颚腺）或第二触角（触角腺）。", lv:3, hard:1}],
+  10:[{k:"半索动物门", v:"具口索、背神经索（前端中空）、咽鳃裂的一门，如柱头虫；与棘皮动物同属后口动物，是通向脊索动物的桥梁。", lv:1},
+     {k:"羽鳃纲", v:"半索动物门的一纲：群体固着生活，具羽状触手腕，如头盘虫。", lv:3, hard:1},
+     {k:"多棘海盘车", v:"黄渤海常见海盘车：五腕、体表多棘，是棘皮动物解剖实验的代表动物。", lv:3}],
+  11:[{k:"樽海鞘纲", v:"尾索动物门的一纲：成体桶状、被囊厚、入水管与出水管相邻，单体或群体浮游，如樽海鞘。", lv:3, hard:1},
+     {k:"肛后尾", v:"脊索动物特征之一：肛门后方的肌质尾，内含脊索与神经管的延伸，为运动器官；人类已退化。", lv:2, hard:1},
+     {k:"内柱", v:"尾索、头索动物咽腹壁的沟状腺体，分泌黏液粘取食物颗粒；与脊椎动物的甲状腺同源。", lv:2, hard:1}],
+  12:[{k:"盲鳗目", v:"圆口纲无口漏斗的一目：口缘具4对须、鼻孔开口于吻端、鳃孔1对而鳃囊多个，营寄生或食腐，如盲鳗。", lv:2, hard:1},
+     {k:"七鳃鳗目", v:"圆口纲具口漏斗与角质齿的一目：鼻孔单个、鳃孔7对，半寄生吸血，如七鳃鳗。", lv:2}],
+  13:[{k:"古总鳍鱼", v:"泥盆纪总鳍鱼类（如真掌鳍鱼）：具内鼻孔与肉质偶鳍，骨骼排列似五趾型附肢，被认为是两栖类的祖先。", lv:2, hard:1}],
+  14:[{k:"侧生齿", v:"牙齿着生于颌骨内侧缘，为低等爬行类（蜥蜴、蛇）的齿型；端生齿如鱼类、两栖类，槽生齿如鳄类。", lv:2, hard:1}],
+  15:[{k:"早成雏", v:"孵出时已睁眼、被绒羽、能站立行走并自行觅食的雏鸟，如鸡、鸭、雁。", lv:1},
+     {k:"晚成雏", v:"孵出时未睁眼、体裸露、不能站立，需亲鸟保温喂育的雏鸟，如雀形目、鸽形目。", lv:1},
+     {k:"对趾型足", v:"第二、三趾向前，第一、四趾向后，适于攀援树干，如啄木鸟、鹦鹉。", lv:3, hard:1},
+     {k:"蹼足", v:"三趾间具蹼膜，适于游泳划水，如鸭、鸥、鸬鹚。", lv:3, hard:1}],
+  16:[{k:"前肢肘关节向后转", v:"哺乳动物四肢由爬行类的体侧外展转为腹面下方：前肢肘关节向后、后肢膝关节向前，身体抬起离开地面，为快速奔跑与支撑体重奠定基础。", lv:2, hard:1}]
+};
+CH.forEach(c => { if(EXTRA2[c.n]) c.terms = c.terms.concat(EXTRA2[c.n]); });
+
+/* ===== 第三轮：按「课件名词解释行 + 老师录音点名」补齐 doc 未列的词 ===== */
+const EXTRA3 = {
+  5:[{k:"扁形动物", v:"身体扁平、两侧对称、三胚层、具皮肌囊与不完全消化系统、原肾管、梯状神经系统的一门动物；雌雄同体者多，分涡虫纲、吸虫纲、绦虫纲。", lv:1}],
+  6:[{k:"周期性孤雌生殖", v:"轮虫等的一类生殖节律：环境适宜时只产生非混交雌体，行孤雌生殖（产非需精卵）；环境恶化时产生混交雌体，行两性生殖（产需精卵），两种生殖方式交替出现。", lv:1, hard:1}],
+  7:[{k:"体节", v:"身体沿前后轴分成许多形态结构相似的环节，是分节现象的基本单位；体节的出现使运动更灵活、器官得以重复排列。", lv:1},
+],
+  8:[{k:"血腔", v:"血液与体腔液混合后充满的腔隙，见于头足类与节肢动物；其循环因此称开管式循环（头足类为闭管式，血腔仅局部存在）。", lv:2}],
+  10:[{k:"五辐对称", v:"通过口—反口轴有 5 个对称面、身体分 5 个步带区的体制；棘皮动物成体具此对称而幼体为两侧对称，故称次生性对称。", lv:1}],
+  11:[{k:"口索", v:"半索动物口腔背面向前伸入吻内的短盲管（口盲囊），曾被视为脊索，实为独立结构，为半索动物特有。", lv:2, hard:1},
+      {k:"半索动物", v:"具口索、背神经索（前端中空）、咽鳃裂的一小类海生动物，兼有无脊椎与脊索动物特征，是两者的过渡类群，代表为柱头虫。", lv:1}],
+  14:[{k:"鳄目", v:"爬行纲中最高等的目：具完整次生腭、双颞窝、槽生齿，心室具不完全室间隔而仅留一个潘氏孔，接近完全双循环；代表扬子鳄、湾鳄。", lv:2}]
+};
+CH.forEach(c => { if(EXTRA3[c.n]) c.terms = c.terms.concat(EXTRA3[c.n]); });
+
+
+
+const LBL = {1:'必背', 2:'常考', 3:'选看'};
+const ALL = [];
+CH.forEach(c => c.terms.forEach(t => ALL.push({ch:c.n, ct:c.t, k:t.k, v:t.v, lv:t.lv || 2, hard:t.hard, id:c.n + '|' + t.k})));
+
+/* 复习思考题「名词解释」点名清单（原文提取，作为最高优先级的重点依据） */
+const DG = ['物种','双名法','生物发生律','肠腔法','端细胞法','原生动物','肉足纲','孢子虫纲','伸缩泡','孢子生殖','接合生殖','海绵动物','多孔动物','芽球生殖','发育逆转','刺胞动物','辐射对称','消化循环腔','钵水母纲','珊瑚纲','实质组织','皮肌囊','寄生','原肾管','假体腔','孤雌生殖','混交雌体','裂体腔','真体腔','同律分节','疣足','后肾管','多毛类','寡毛类','环节动物','外套膜','开管式循环','瓣鳃纲','腹足纲','头足纲','气管','复眼','混合体腔','变态','口器','几丁质外骨骼','马氏管','螯肢亚门','甲壳亚门','六足亚门','原口动物','后口动物','棘皮动物','呼吸树','逆行变态','颌口类','无头类','尾索动物','头索动物','脊索动物','脊椎动物','无颌类','鳃囊','咽式呼吸','五趾型附肢','变温动物','有尾目','无足目','蚓螈目','羊膜卵','龟鳖目','喙头目','蜥蜴目','胸廓','次生颚','次生腭','双重呼吸','平胸总目','企鹅总目','突胸总目','胎生','胎盘','原兽亚纲','单孔类','后兽亚纲','有袋类','真兽亚纲'];
+const NM = s => String(s).replace(/[\s（）()、，,。；;：:·—\-]/g,'');
+const DG_SET = {};
+DG.forEach(d => { DG_SET[NM(d)] = 1; });
+
+/* ===== 范围收敛：只保留「思考题 doc 名词解释点名」＋老师/本人点名、doc 未列的词 ===== */
+const PICK = ['脊索','周期性孤雌生殖','完全消化系统','异律分节','闭管式循环','链状（链索状）神经系统','背神经管','肺皮呼吸','龙骨突','综荐骨','领鞭毛细胞','侧生动物','两囊幼体'];
+const KEEP = {};
+DG.forEach(d => KEEP[NM(d)] = 1);
+PICK.forEach(d => KEEP[NM(d)] = 1);
+const BASE = s => NM(String(s).replace(/（[^）]*）|\([^)]*\)/g, ''));
+const ALIAS = {'次生体腔':'真体腔', '开管式循环系统':'开管式循环', '外骨骼':'几丁质外骨骼'};
+const ok = k => !!(KEEP[NM(k)] || KEEP[BASE(k)] || KEEP[NM(ALIAS[String(k)] || '')]);
+CH.forEach(c => { c.terms = c.terms.filter(t => ok(t.k)); });
+for(let i = ALL.length - 1; i >= 0; i--){ if(!ok(ALL[i].k)) ALL.splice(i, 1); }
+function isDG(k){
+  const n = NM(k), b = BASE(k);
+  if(DG_SET[n] || DG_SET[b]) return true;
+  for(const d in DG_SET){
+    if(n === d) return true;
+    if(n.indexOf(d) >= 0 && n.length - d.length <= 3) return true;
+    if(d.indexOf(n) >= 0 && n.length >= 3) return true;
+  }
+  return false;
+}
+ALL.forEach(t => { t.dg = isDG(t.k) ? 1 : 0; });
+/* ===== 重要度：被课堂记忆/录音点名的 -> 必背；其余大纲词与参考词 -> 常考 ===== */
+const HOTN_RAW = ['假体腔','孤雌生殖','真体腔','同律分节','后肾管','外套膜','开管式循环','瓣鳃纲','腹足纲','头足纲','混合体腔','马氏管','棘皮动物','原口动物','后口动物','逆行变态','颌口类','无头类','咽式呼吸','变态','五趾型附肢','有尾目','无足目','羊膜卵','胸廓','次生腭','双重呼吸','胎生','胎盘','有袋类','单孔类','原兽亚纲','后兽亚纲','真兽亚纲','多孔动物','发育逆转','芽球生殖'];
+const HOTS = {};
+HOTN_RAW.forEach(x => { HOTS[NM(x)] = 1; });
+const rankOf = k => (HOTS[NM(k)] || HOTS[BASE(k)]) ? 1 : 2;
+CH.forEach(c => c.terms.forEach(t => { t.lv = rankOf(t.k); }));
+ALL.forEach(a => { a.lv = rankOf(a.k); });
+ALL.forEach(a => { const c = CH.find(x => x.n === a.ch); const t = c && c.terms.find(x => x.k === a.k); if(t) a.lv = t.lv || 2; });
+const DG_N = ALL.filter(t => t.dg).length;
+const DAY = 86400000;
+const IVL = [0, 1, 2, 4, 7, 15, 30];
+
+function lvBadge(lv){ return '<i class="b lv' + lv + '">' + LBL[lv] + '</i>'; }
+function dgBadge(k){ return isDG(k) ? '<i class="b dg">大纲</i>' : '<i class="b ref">参考</i>'; }
+function hardBadge(t){ return t ? '<i class="b hard">难记</i>' : ''; }
+function num(n){ return ['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七'][n-1] || n; }
+function pass(lv){ return ST.flt === 0 ? true : (ST.flt === 1 ? lv <= 2 : lv === 1); }
+function mark(id){ return ST.terms[id] || 0; }
+function card(id){ return ST.cards[id] || null; }
+function todayEnd(){ const d = new Date(); d.setHours(23,59,59,999); return d.getTime(); }
+function isDue(c){ return c && c.due <= todayEnd(); }
+function dueList(){ return ALL.filter(t => isDue(card(t.id))); }
+
+/* ==================================================================
+   路由
+   ================================================================== */
+const VIEWS = ['home','chapter','table','terms','memory','topic','quiz','wrong'];
+let curCh = 1;
+function go(){
+  const h = (location.hash || '#home').replace('#','');
+  const parts = h.split('/');
+  const v = VIEWS.includes(parts[0]) ? parts[0] : 'home';
+  if(v === 'chapter' && parts[1]) curCh = parseInt(parts[1]) || 1;
+  VIEWS.forEach(x => document.getElementById('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  ({home:renderHome, chapter:renderChapter, table:renderTables, terms:renderTerms,
+    memory:renderMemory, topic:renderTopic, quiz:renderQuiz, wrong:renderWrong})[v]();
+  if(v !== 'chapter') window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ==================================================================
+   筛选条
+   ================================================================== */
+function filterHTML(){
+  return '<span>显示</span>' + [[0,'全部'],[1,'必背 + 常考'],[2,'只看必背']].map(x =>
+    '<button class="' + (ST.flt === x[0] ? 'on' : '') + '" onclick="setFlt(' + x[0] + ')">' + x[1] + '</button>').join('');
+}
+function setFlt(v){
+  ST.flt = v; save();
+  document.querySelectorAll('.filters').forEach(el => { if(el.id !== 'quizFilters') el.innerHTML = filterHTML(); });
+  const v2 = (location.hash||'#home').replace('#','').split('/')[0];
+  ({home:renderHome, chapter:renderChapter, terms:renderTerms, memory:renderMemory, quiz:renderQuiz, wrong:renderWrong})[v2] && ({home:renderHome, chapter:renderChapter, terms:renderTerms, memory:renderMemory, quiz:renderQuiz, wrong:renderWrong})[v2]();
+}
+
+/* ==================================================================
+   总览
+   ================================================================== */
+function renderHome(){
+  const total = ALL.length;
+  const must = ALL.filter(t => t.lv === 1).length;
+  const known = ALL.filter(t => mark(t.id) === 1).length;
+  const due = dueList().length;
+  document.getElementById('stats').innerHTML = [
+    [total, '条名词解释'], [DG_N, '大纲点名'],
+    [must, '条必背'],
+    [known + ' / ' + total, '已掌握'],
+    ['<span class="' + (due ? 'due' : '') + '">' + due + '</span>', '今日到期卡片']
+  ].map(s => '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('');
+
+  document.getElementById('chgrid').innerHTML = CH.map(c => {
+    const ts = c.terms, vis = ts.filter(t => pass(t.lv || 2));
+    const k = ts.filter(t => mark(c.n + '|' + t.k) === 1).length;
+    const p = ts.length ? Math.round(k / ts.length * 100) : 0;
+    const must2 = ts.filter(t => t.lv === 1).length;
+    return '<div class="chcard" onclick="location.hash=\'#chapter/' + c.n + '\'">' +
+      '<div class="num">第 ' + num(c.n) + ' 章</div><h3>' + c.t + '</h3><p>' + c.sub + '</p>' +
+      '<div class="bar"><i style="width:' + p + '%"></i></div>' +
+      '<div class="tiny" style="margin-top:6px">必背 ' + must2 + ' 条 · 共 ' + ts.length + ' 条 · 当前显示 ' + vis.length + ' 条</div></div>';
+  }).join('');
+}
+
+/* ==================================================================
+   章节
+   ================================================================== */
+function termRow(ch, k, v, lv, hard){
+  const id = ch + '|' + k, m = mark(id);
+  const btn = (s, lab, cls) => '<button class="' + (m === s ? cls : '') + '" onclick="setMark(\'' + id.replace(/'/g,"\\'") + '\',' + s + ',this)">' + lab + '</button>';
+  return '<div class="trow"><div class="tmain"><div class="tterm">' + k + dgBadge(k) + lvBadge(lv) + hardBadge(hard) + '</div>' +
+    '<div class="tdef">' + v + '</div></div><div class="tmark">' + btn(1,'掌握','s1') + btn(2,'模糊','s2') + btn(3,'不会','s3') + '</div></div>';
+}
+
+function renderChapter(){
+  const c = CH.find(x => x.n === curCh) || CH[0];
+  document.getElementById('sidenav').innerHTML = '<div class="grp">目录</div>' +
+    CH.map(x => '<a href="#chapter/' + x.n + '" class="' + (x.n === curCh ? 'on' : '') + '">' + x.n + '. ' + x.t + '</a>').join('');
+
+  let h = '<div class="chead"><div class="eyebrow">第 ' + num(c.n) + ' 章</div><h1 class="big">' + c.t + '</h1>' +
+    '<p class="lead" style="margin-bottom:12px">' + c.sub + '</p>' +
+    c.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>';
+
+  h += '<div class="filters" id="chFilters" style="margin-bottom:18px">' + filterHTML() + '</div>';
+
+  let shownP = 0;
+  c.points.forEach(p => {
+    if(!pass(p.lv)) return;
+    shownP++;
+    h += '<div class="sec"><h3><span>' + p.h + '</span>' + lvBadge(p.lv) + '</h3><ul>' +
+      p.items.map(i => '<li><span>' + i + '</span></li>').join('') + '</ul></div>';
+  });
+  if(!shownP) h += '<div class="empty">当前筛选下本章没有要点，切换筛选试试。</div>';
+
+  const ts = c.terms.filter(t => pass(t.lv || 2));
+  h += '<div class="sec"><h3><span>名词解释</span></h3>' +
+    (ts.length ? ts.map(t => termRow(c.n, t.k, t.v, t.lv || 2, t.hard)).join('') : '<div class="tiny" style="padding:12px 0">当前筛选下本章没有名词。</div>') + '</div>';
+
+  if(c.tips && c.tips.length){
+    h += '<div class="note"><b>记忆提示 · </b>' + c.tips.join('<br>') + '</div>';
+  }
+  h += '<div class="note" style="background:#f8f7f5;border-left-color:#c9b79c;color:#6b6258"><b>用法：</b>先按当前筛选把要点复述一遍，再逐条对照名词解释检查用词。标成「模糊」「不会」的名词会立刻进入复习队列，并按遗忘曲线在 1、2、4、7、15、30 天后重新出现。</div>';
+
+  document.getElementById('chapterBody').innerHTML = h;
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function setMark(id, s, el){
+  ST.terms[id] = (ST.terms[id] === s) ? 0 : s;
+  if(ST.terms[id]){
+    const b = card(id) ? card(id).b : 0;
+    const nb = s === 1 ? Math.min(b + 1, 6) : 0;
+    ST.cards[id] = {b:nb, due: Date.now() + IVL[nb] * DAY};
+  } else { delete ST.cards[id]; }
+  save();
+  if(el && el.parentElement){
+    el.parentElement.querySelectorAll('button').forEach(b => b.className = '');
+    if(ST.terms[id]) el.className = s === 1 ? 's1' : (s === 2 ? 's2' : 's3');
+  }
+  if(document.getElementById('v-home').classList.contains('on')) renderHome();
+  if(document.getElementById('v-wrong').classList.contains('on')) renderWrong();
+}
+
+/* ==================================================================
+   对比表
+   ================================================================== */
+function renderTables(){
+  document.getElementById('tables').innerHTML = DATA.tables.map(t =>
+    '<div class="sec" style="margin-top:30px"><h3><span>' + t.title + '</span></h3>' +
+    '<p class="tiny" style="margin:-6px 0 10px 12px">' + t.note + '</p>' +
+    '<div class="tablebox"><table><thead><tr>' + t.head.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+    t.rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div></div>').join('');
+}
+
+/* ==================================================================
+   名词速查
+   ================================================================== */
+let termFilter = '', dgOnly = false;
+function renderTerms(){
+  document.getElementById('termFilters').innerHTML = filterHTML() +
+    '<button class="' + (dgOnly ? 'on' : '') + '" style="margin-left:10px" onclick="dgOnly=!dgOnly;renderTerms()">只看大纲点名（' + DG_N + '）</button>';
+  const q = termFilter.trim();
+  let list = ALL.filter(t => pass(t.lv) && (!dgOnly || t.dg));
+  if(q) list = list.filter(t => (t.k + t.v + t.ct).indexOf(q) >= 0);
+  const box = document.getElementById('termList');
+  if(!list.length){ box.innerHTML = '<div class="empty">没有匹配的名词，换个关键词或放宽筛选。</div>'; return; }
+  let h = '', last = 0;
+  list.forEach(t => {
+    if(t.ch !== last){ last = t.ch; h += '</div><div class="sec" style="margin:24px 0 0"><h3><span>第 ' + num(t.ch) + ' 章 · ' + t.ct + '</span></h3>'; }
+    h += termRow(t.ch, t.k, t.v, t.lv, t.hard);
+  });
+  box.innerHTML = '<div class="tiny" style="margin:8px 0 4px">共 ' + list.length + ' 条</div>' + h + '</div>';
+}
+
+/* ==================================================================
+   记忆法
+   ================================================================== */
+function renderMemory(){
+  const m = DATA.memory;
+  let h = '<div class="sec"><h3><span>一、口诀（把顺序锁住）</span></h3>';
+  h += m.mnemonics.map(x => '<div class="mcard"><h3>' + x.t + '</h3><div class="mn">' + x.m + '</div><div class="ex">' + x.ex + '</div></div>').join('');
+  h += '</div><div class="sec"><h3><span>二、易混辨析（把混淆切断）</span>' + lvBadge(1) + '</h3>';
+  h += '<p class="tiny" style="margin:-6px 0 10px 12px">以下 ' + m.confusables.length + ' 组是名词解释最常设的陷阱，建议成对背诵，不要单独记。</p>';
+  h += m.confusables.map((x,i) =>
+    '<div class="mcard"><h3 style="font-size:14.5px">' + (i+1) + '. ' + x.a + ' ｜ ' + x.b + '</h3>' +
+    '<div class="ex">' + x.d + '</div></div>').join('');
+  h += '</div>';
+  h += '<div class="note">用法：先看口诀把「顺序」记住，再逐组读辨析。做自测时如果因为串纲做错，回到这一页找到对应的一组，当场对比一次，比重复看笔记有效。</div>';
+  document.getElementById('memoryBody').innerHTML = h;
+}
+
+/* ==================================================================
+   识图题（17 张 PPT 原图）
+   ================================================================== */
+const FIGS = [
+{id:"lamprey_eye",ch:2,t:"绿眼虫及其鞭毛的基本结构示意（图 3-4）",note:"鞭毛、胞口、储蓄泡、光感受器、眼点、伸缩泡、基体、根丝体、副淀粉粒、胞核、叶绿体、表膜；B 图：微管、质膜、动基体",src:"assets/figs/f01.png"},
+{id:"amoeba",ch:2,t:"活跃的变形虫（图 3-13）",note:"外质、内质（溶胶质、凝胶质）、伸缩泡、质膜、食物泡、核、伪足",src:"assets/figs/f02.png"},
+{id:"paramecium",ch:2,t:"草履虫（纤毛虫）整体观",note:"大核、小核、伸缩泡、收集管、纤毛、胞口、食物泡、胞肛",src:"assets/figs/f03.jpeg"},
+{id:"sponge",ch:3,t:"白枝海绵的结构示意（图 5-2）",note:"领细胞、孔细胞、变形细胞、扁细胞、中央腔、出水孔、单轴骨针、三轴骨针；B：皮层、中胶层、胃层、原细胞、入水孔、领、鞭毛",src:"assets/figs/f04.png"},
+{id:"hydra",ch:4,t:"水螅的结构示意（图 6-2）",note:"触手、口、消化循环腔、外皮肌细胞、内皮肌细胞、腺细胞、间细胞、刺细胞、感觉细胞、神经细胞、中胶层、外纵肌纤维、内环肌纤维；刺细胞：囊盖、刺针、刺丝、倒钩、刺丝囊",src:"assets/figs/f05.png"},
+{id:"clonorchis",ch:5,t:"华枝睾吸虫成虫结构及雌性生殖系统放大（图 7-11）",note:"口吸盘、口、咽、脑神经节、肠、腹吸盘、雄孔、雌孔、排泄管、贮精囊、输精管、卵黄腺、子宫、卵模、卵巢、受精囊、劳氏管、排泄囊、后精巢；放大：成卵腔、梅氏腺、卵黄管",src:"assets/figs/f06.png"},
+{id:"ascaris",ch:6,t:"原腔动物（雌蛔虫）结构图解（图 8-1）",note:"整体：口、咽、排泄孔、肠、雌生殖孔、子宫、卵巢、肛门；横切：角质层、表皮层、肌肉（肌肉臂／胞质突起）、假体腔、背神经索、腹神经索、肠、卵巢、输卵管、子宫、排泄管；体壁：细胞体、细胞核、腹线",src:"assets/figs/f07.png"},
+{id:"earthworm",ch:7,t:"直隶环毛蚓结构示意（图 9-10）",note:"A 外形：前端、生殖环带、后端；B 前端腹面：口、受精囊孔、雌孔、雄孔；C 解剖：隔膜、受精囊、精巢囊、精巢、贮精囊、精漏斗、卵巢、卵漏斗、输卵管、前列腺、副性腺、背血管、盲肠；D 横切：角质层、表皮、环肌、纵肌、壁体腔膜、脏体腔膜、体腔、肠上皮、肠壁肌肉层、肠腔、后肾管、肾口、腹神经索、腹血管、侧神经血管、神经下血管、刚毛、刚毛牵引肌；E 皮肤：腺细胞、腺孔、感光细胞、感觉细胞、表皮细胞",src:"assets/figs/f08.png"},
+{id:"earthworm_ls",ch:7,t:"蚯蚓的纵剖面示意图",note:"口、咽、围咽神经、咽上神经节、咽下神经节、食管、砂囊、胃、肠、体腔、背血管、腹血管、心脏、腹神经索",src:"assets/figs/f09.png"},
+{id:"unio",ch:8,t:"淡水蚌（Anodonta）解剖示意（图 10-17）",note:"A 外形：壳、铰合位置、外套膜、触唇、口、食物沟、入水管、出水孔；B 解剖：前闭壳肌、后闭壳肌、前主动脉、后主动脉、心耳、心室、围心腔、肾、肾孔、生殖孔、生殖腺、鳃、消化腺、胃、肠、直肠、肛门、外套膜",src:"assets/figs/f10.png"},
+{id:"squid",ch:8,t:"乌贼内部结构示意（图 10-20）",note:"触腕、触手、颚、齿舌、漏斗、平衡器、“脑”、唾液管、食道、胃、盲囊、消化腺、肾、鳃、鳃心、心室、生殖腺、生殖管、墨囊、肠、肛门、内壳、外套膜、外套膜动脉、后腔静脉、前主动脉",src:"assets/figs/f11.png"},
+{id:"crayfish",ch:9,t:"螯虾（克氏原螯虾）内部结构",note:"脑神经节、前大动脉、前侧动脉、触角腺、食道、口、食道下神经节、贲门胃、幽门胃、肝、肝胰腺、心脏、心孔、围心腔、胸直动脉、后大动脉、体节动脉、精巢、贮精囊、输精管、胸下动脉、腹神经链、腹下动脉、中肠、后肠、肛门",src:"assets/figs/f12.png"},
+{id:"locust",ch:9,t:"雌蝗虫的内部结构示意（图 11-34）",note:"脑、食道下神经节、胸神经节、腹神经节、大动脉、心脏、心孔、前胃、嗉囊、唾液腺、食道、中肠、肠盲囊、马氏管、卵巢、输卵管、受精囊、阴道、产卵管、结肠、直肠、肛门、上唇、下唇、口",src:"assets/figs/f13.png"},
+{id:"balanoglossus",ch:10,t:"柱头虫身体前段纵剖结构（图 13-2）",note:"吻、吻腔、吻骨、口索、吻孔、心囊、血管球、领、领腔、领神经索、口腔、口、咽、鳃裂、背神经索、背血管、腹血管、腹神经索、环肌、纵肌",src:"assets/figs/f14.png"},
+{id:"frog_digest",ch:13,t:"蛙的消化系统结构（图 17-9）",note:"犁骨齿、内鼻孔、喉门、食道口、耳咽管孔、舌、肝脏、胆囊、胆管、胰管、胰腺、食道、胃、小肠、十二指肠、总胆管、肠系膜、大肠、泄殖腔、膀胱、泄殖腔孔",src:"assets/figs/f15.png"},
+{id:"amniote",ch:14,t:"羊膜卵结构（蛙／爬行类卵对比图）",note:"卵壳、卵膜、气室、绒毛膜、卵黄囊、羊膜、羊膜腔、胚胎、胚外体腔、尿囊（图中另有 O₂、CO₂ 箭头示气体交换）",src:"assets/figs/f16.jpeg"},
+{id:"chicken_digest",ch:15,t:"鸡（鸟）的消化系统",note:"食道、嗉囊、腺胃、肌胃、肝脏、胆囊、胰脏、十二指肠、空回肠、盲肠、直肠、泄殖腔",src:"assets/figs/f17.jpeg"}
+];
+
+let figIdx = 0, figMask = false;
+function figMaskToggle(){ figMask = !figMask; renderFig(); }
+function renderFig(){
+  const f = FIGS[figIdx];
+  const nav = FIGS.map((x,i)=>'<button class="btn ghost" style="padding:5px 10px;font-size:12px;margin:0 6px 6px 0;'+(i===figIdx?'background:#5b7c99;color:#fff;border-color:#5b7c99':'')+'" onclick="figGo('+i+')">'+(i+1)+'· '+x.t.replace(/（.*?）/,'').replace(/／.*/,'')+'</button>').join('');
+  document.getElementById('quizBody').innerHTML =
+    '<div class="tiny" style="margin-bottom:10px">'+nav+'</div>'+
+    '<div style="background:#fff;border:1px solid #dfe6ec;border-radius:8px;padding:10px">'+
+      '<div class="figmask'+(figMask?' on':'')+'" onclick="figMaskToggle()"><img src="'+f.src+'" alt="" style="width:100%;display:block;border-radius:4px"><div class="maskhint">点一下揭开名称</div></div>'+
+      '<div style="font-size:13px;color:#5b7c99;margin-top:10px;font-weight:600">图 '+f.t+'　·　第'+num(f.ch)+'章</div>'+
+      '<div class="tiny" style="margin-top:6px;line-height:1.9"><b>图上带名称的部位：</b>'+f.note+'</div>'+
+      '<div style="margin-top:8px"><button class="btn ghost" onclick="figMaskToggle()">'+(figMask?'揭开名称':'遮住名称再自测')+'</button></div>'+
+    '</div>'+
+    '<div class="tiny" style="margin-top:10px">左/右按钮切换 17 张原图；每张都是老师《动物学重要图谱复习 2026》的原样（引线＋名称），直接照着背，考场上按同样位置认部位。</div>';
+}
+function figGo(i){ figIdx = i; renderFig(); }
+function figTap(n){}
+function figAll(v){}
+
+/* ==================================================================
+   专题（进化史）
+   ================================================================== */
+/* ==================================================================
+   进化专题（思考题大题）
+   ================================================================== */
+const TOPICS = [
+{ id:'resp', t:'呼吸系统的演化', q:'第17章 思考题1',
+  lead:'从「靠体表扩散」到「气管直达细胞」「肺泡＋膈」，主线是：气体交换面积不断增大，运输从扩散改成靠循环携带，最后为陆生恒温动物解决「内呼吸表面」问题。',
+  rows:[
+    ['原生动物','无专门呼吸器官，靠体表（细胞膜）扩散；伸缩泡排出多余水分与部分废物'],
+    ['海绵动物','水沟系造成水流，领鞭毛细胞与体细胞各自经体表交换气体'],
+    ['腔肠动物','消化循环腔内的水随体壁收缩更新，内外胚层细胞直接与水交换'],
+    ['扁形动物','无呼吸器官，靠体表扩散；身体扁平使扩散距离缩短，是「以形补器」的典型'],
+    ['假体腔动物','体表扩散为主，假体腔液参与运输；寄生种类行无氧呼吸（糖酵解）'],
+    ['环节动物','体表＋疣足（多毛类疣足可作鳃），体腔液与闭管式循环把气体送到深处'],
+    ['软体动物','外套腔内出现鳃（瓣鳃纲的瓣鳃、腹足纲的本鳃）；陆生种类外套腔壁血管网化为「肺」'],
+    ['节肢动物','水生用鳃（甲壳纲）、书鳃（鲎）；陆生用书肺（蜘蛛）与气管（昆虫：气门—气管—微气管直接进入细胞）'],
+    ['棘皮动物','皮鳃（体腔上皮外突）＋管足壁交换气体，无专门呼吸器官'],
+    ['脊椎动物（补充）','鳃（鱼）→ 咽式呼吸（两栖：口底运动把气压入肺）→ 胸廓＋肋间肌（爬行）→ 气囊双重呼吸（鸟）→ 肺泡＋膈（哺乳）']
+  ],
+  tpl:'答题模板：<b>逐个门说结构 → 再说功能含义 → 最后收成三条规律</b>（交换面积增大、运输由扩散转为循环携带、陆生需把呼吸表面内化并保持湿润）。考「演化趋势」时每门一到两句，不要只写「越来越发达」。'},
+{ id:'move', t:'运动结构与运动机能的演化', q:'第17章 思考题2',
+  lead:'主线是运动单位的升级：细胞器（纤毛鞭毛）→ 上皮细胞内的肌丝（皮肌细胞）→ 中胚层来源的肌肉组织（皮肌囊）→ 体节与附肢、外骨骼构成的杠杆系统。',
+  rows:[
+    ['原生动物','纤毛、鞭毛、伪足，属细胞器水平的运动'],
+    ['腔肠动物','皮肌细胞：上皮细胞基部具肌丝，运动与覆盖合一，无独立肌肉'],
+    ['扁形动物','皮肌囊（环肌＋纵肌＋斜肌）与实质组织配合，可做真正的蠕形运动；纤毛仅辅助滑动'],
+    ['假体腔动物','体壁只有纵肌，靠背腹肌交替收缩作蛇形摆动；角质层限制变形'],
+    ['环节动物','纵肌与环肌分层，配合体腔液压骨骼与刚毛、疣足，实现高效的蠕动与钻土'],
+    ['软体动物','肌肉集中于足（块状肌）；头足类具横纹肌与外套膜喷射推进，运动速度达无脊椎动物之最'],
+    ['节肢动物','横纹肌成束附着于几丁质外骨骼，关节与分节附肢构成杠杆，运动效率与速度突增'],
+    ['棘皮动物','管足靠水管系统液压伸缩，运动缓慢（五辐对称的代价）']
+  ],
+  tpl:'答题模板：按「运动单位 → 支持系统 → 杠杆效率」三层递进。关键对照句：皮肌囊（肌肉与体壁未分离）→ 肌肉束（肌肉独立、附着骨骼）是效率跃升的关键。'},
+{ id:'digest', t:'消化系统与消化吸收机能的演化', q:'第17章 思考题3',
+  lead:'两条线并行：消化场所由细胞内转到细胞外，消化道由「一孔」变成「两孔」并分区专一化。肛门出现之后，动物才能连续进食。',
+  rows:[
+    ['原生动物','细胞内消化（食物泡），部分种类有胞口、胞咽'],
+    ['海绵动物','领鞭毛细胞捕食，细胞内消化，无肠腔'],
+    ['腔肠动物','消化循环腔：细胞外消化（腺细胞分泌酶）＋细胞内消化，口兼肛门，属不完全消化系统'],
+    ['扁形动物','不完全消化系统：口—咽—分支盲肠，无肛门；寄生种类（绦虫）消化系统退化消失，靠体表吸收'],
+    ['假体腔动物','首次出现完全消化系统：口—咽—肠—肛门，食物单向流动'],
+    ['环节动物','消化道分区：咽—食道—嗉囊—砂囊—胃—肠—直肠，出现盲肠与消化腺，吸收面积增大'],
+    ['软体动物','口腔具齿舌与唾液腺，肝胰脏发达；瓣鳃纲靠鳃与唇瓣滤食，晶杆搅拌',
+    ],
+    ['节肢动物','口器高度特化（咀嚼、刺吸、舔吸、虹吸），前肠（嗉囊、砂囊）与后肠（马氏管开口）分工，中肠腺分泌消化酶'],
+    ['棘皮动物','消化道完整，有的具直肠盲囊（呼吸树），后口动物式胚胎发育']
+  ],
+  tpl:'答题模板：<b>细胞内 → 细胞外；不完全 → 完全；不分区 → 分区＋腺体</b>，每条后面补一句「意义」（连续摄食、专一酶解、吸收面积）。'},
+{ id:'excr', t:'排泄与渗透调节器官的演化', q:'第17章 思考题7 相关',
+  lead:'主线是「过滤装置」的升级，同时伴随含氮废物从氨到尿素、尿酸的变化，本质是为陆生保水服务。',
+  rows:[
+    ['原生动物','伸缩泡：收集并排出多余水分（淡水种类），兼排部分含氮废物'],
+    ['扁形动物','原肾管：焰细胞（管细胞）＋排泄管，靠纤毛束造成负压过滤，开口于体表'],
+    ['假体腔动物','原肾型（轮虫、线虫的腺型或管型），寄生线虫排氨/尿素'],
+    ['环节动物','后肾管：肾口（漏斗）开口于体腔、肾孔开口于体表，可主动重吸收，效率高于原肾管'],
+    ['软体动物','后肾管演变的后鳃肾（鲍）、围心腔腺参与排泄'],
+    ['节肢动物','马氏管（昆虫、蜘蛛）：游离于混合体腔内吸收尿酸排入后肠，与水一起回收，极省水；甲壳类用绿腺（触角腺）'],
+    ['棘皮动物','无专门排泄器官，靠体腔细胞与皮鳃排泄'],
+    ['脊椎动物','前肾（胚胎）→ 中肾（鱼类、两栖成体）→ 后肾（羊膜类）；废物由氨 → 尿素（两栖、哺乳）→ 尿酸（爬行、鸟）']
+  ],
+  tpl:'答题模板：写清「过滤部位—导管—开口位置」三要素。原肾管＝焰细胞＋体外开口；后肾管＝肾口在体腔＋肾孔在体表；马氏管＝盲管游离于血腔、排入后肠。这几个是选择题最爱设的区分点。'},
+{ id:'circ', t:'循环系统的演化', q:'第17章 思考题7 相关',
+  lead:'先解决「有没有」，再解决「管闭不闭」，最后解决「氧合血与缺氧血分不分」。四腔心＋完全双循环是恒温与飞行/奔跑高代谢的前提。',
+  rows:[
+    ['原生—扁形','无循环系统，靠细胞内运输、体腔液或实质组织扩散'],
+    ['假体腔动物','假体腔液承担运输，无血管'],
+    ['环节动物','闭管式循环：背血管（搏动）、腹血管、环血管（心脏）、毛细血管网，血液始终在管腔内'],
+    ['软体动物','开管式循环：血液离开血管进入血窦；头足类接近闭管式，并有鳃心辅助'],
+    ['节肢动物','开管式循环，混合体腔（血腔），背方管状心＋动脉，血液（血淋巴）回流心门'],
+    ['棘皮动物','围血系统与水管系统，循环作用弱'],
+    ['脊椎动物','鱼：单循环，一心房一心室；两栖：不完全双循环，二心房一心室；爬行：二心房＋室间隔（鳄四腔）；鸟、哺乳：完全双循环，四腔心']
+  ],
+  tpl:'答题模板：一句「开管/闭管」＋一句「单循环/双循环」＋一句「心腔数」，最后补意义：血压与流速提高、氧合血与缺氧血分离，支撑恒温与持续飞行。'},
+{ id:'coelom', t:'体腔的演化', q:'第6章 思考题4',
+  lead:'这一条几乎每年都考，因为它是「动物体制等级」的骨架：无体腔 → 假体腔 → 真体腔 → 混合体腔。',
+  rows:[
+    ['无体腔','扁形动物：体壁与肠壁之间被中胚层来源的实质组织填满，器官无活动空间'],
+    ['假体腔','假体腔动物：囊胚腔残留，只有体壁有肌肉层，肠壁无肌肉、无体腔膜，器官不能独立运动'],
+    ['真体腔（次生体腔）','环节动物起：由中胚层裂开形成（裂体腔法）或由肠腔法形成，有壁体腔膜与脏体腔膜，肠壁具肌肉层'],
+    ['混合体腔','节肢动物：真体腔退化，与囊胚腔混合成血腔，血液即血淋巴'],
+    ['脊椎动物','体腔进一步分化为心包腔、胸膜腔、腹膜腔，哺乳类出现膈，把胸腔与腹腔分开']
+  ],
+  tpl:'答题模板：名词解释写「来源＋有无体腔膜＋肠壁有无肌肉」；论述写「意义」四条：器官独立运动、容纳并保护器官、流体静力骨骼、运输与储存。'},
+{ id:'sym', t:'对称体制与胚层的演化', q:'第1、5、10章 连线',
+  lead:'对称方式是生活方式写在身体上的记录：固着或漂浮 → 辐射对称；主动定向爬行 → 两侧对称＋头化。',
+  rows:[
+    ['无对称','海绵动物：固着生活，无对称轴'],
+    ['辐射对称','腔肠动物：通过口—反口轴有多个切面，适应固着或漂浮'],
+    ['两辐对称','栉水母：两侧各一触手，属辐射与两侧之间的过渡'],
+    ['两侧对称','扁形动物起：只有一个对称面，分出前后左右，前部集中神经与感官（头化），运动定向'],
+    ['次生性辐射对称','棘皮动物：幼体两侧对称，成体五辐对称，是次生特化，不能当作低等证据']
+  ],
+  tpl:'答题模板：写「对称方式＋生活方式＋神经感官的对应关系」。棘皮动物考「为什么说高等」时必须点出「次生性」三字。'},
+{ id:'nerve', t:'神经系统与感官的演化', q:'第17章 思考题7 相关',
+  lead:'主线是「集中」：从散布的神经网到神经节、脑、脑的分区，感官则由分散感受器变成成对的特化器官。',
+  rows:[
+    ['腔肠动物','网状神经系统，无中枢，传导无方向，兴奋传递慢'],
+    ['扁形动物','梯状神经系统：一对脑神经节＋纵神经索＋横神经连合，出现中枢化雏形'],
+    ['假体腔动物','围咽神经环＋纵神经索，感官退化（寄生）或具头冠感觉（轮虫）'],
+    ['环节动物','链状神经系统：咽上神经节（脑）＋腹神经链，每节一对神经节，反射更快'],
+    ['软体动物','神经节集中：脑、足、侧、脏神经节；头足类神经节愈合为脑并有软骨匣保护，具学习能力'],
+    ['节肢动物','神经节愈合、脑分化（前脑、中脑、后脑），复眼与触角为高效感官'],
+    ['脊椎动物','背神经管→脑与脊髓；脑分五部（端脑、间脑、中脑、后脑、延脑），十对脑神经，出现三半规管、耳蜗、新脑皮']
+  ],
+  tpl:'答题模板：写「有无中枢—中枢位置—神经节是否集中—感官是否头化」四步，再举一例说明反射速度或行为复杂度提高。'},
+{ id:'repro', t:'生殖方式、羊膜卵与胎生', q:'第14、16章 论述题',
+  lead:'上岸繁殖是脊椎动物摆脱水的最后一道关卡，羊膜卵解决它，胎生哺乳进一步提高后代存活率。',
+  rows:[
+    ['无性生殖','分裂（原生）、出芽（水螅、海绵）、孢子生殖（疟原虫）、孤雌生殖（轮虫、蚜虫）'],
+    ['有性生殖起步','接合生殖（草履虫，交换小核）；雌雄同体与异体受精（涡虫、蚯蚓、蜗牛）'],
+    ['固定生殖腺','扁形动物首次出现固定的生殖腺与生殖导管，生殖系统高度发达（绦虫每节一套）'],
+    ['体外受精','鱼类、两栖类：卵在水中受精发育，需水，幼体多变态'],
+    ['体内受精＋羊膜卵','爬行类起：交接器，卵产在陆上；羊膜（防干燥）、尿囊（呼吸与储尿）、卵黄囊（营养）、绒毛膜（呼吸）'],
+    ['胎生与哺乳','哺乳类真兽亚纲：胎盘由绒毛膜与母体子宫内膜共同形成，胚胎在母体内发育，产后哺乳']
+  ],
+  tpl:'答题模板：羊膜卵的意义写三条——<b>脱离水繁殖、胚胎受保护与保湿、为胚胎提供独立「小水体」</b>；胎生哺乳的意义写两条——提高后代成活率、加速神经系统发育。'},
+{ id:'vert', t:'脊椎动物进化史上的重大事件', q:'第17章 思考题6',
+  lead:'这一题标准答案就是「事件＋意义」成对写，六到八个事件足够拿满。',
+  rows:[
+    ['① 脊索、背神经管、咽鳃裂','确立脊索动物三大特征：内骨骼支持、中枢神经背置、鳃裂滤食呼吸'],
+    ['② 颌的出现','由鳃弓演变，主动捕食与咬合，取食效率质变'],
+    ['③ 成对附肢（偶鳍）','运动可控，转向与制动成为可能'],
+    ['④ 五趾型附肢','支撑体重、在陆地上推进，是登陆的关键结构'],
+    ['⑤ 肺与双循环','空气呼吸＋氧合血与缺氧血分流，支撑陆上高代谢'],
+    ['⑥ 羊膜卵','脱离水繁殖，真正登陆'],
+    ['⑦ 恒温（鸟、哺乳）','羽毛/毛发保温＋高代谢＋四腔心，扩大活动时空范围'],
+    ['⑧ 胎生哺乳','后代在体内发育并获得哺乳，成活率与脑发育水平提高'],
+    ['⑨ 脑与感官、次生腭、异型齿','取食与处理食物的效率提高，行为复杂化']
+  ],
+  tpl:'答题模板：每条按「<b>结构变化 → 功能提高 → 生态意义</b>」三句写，八个事件约 700 字，正好一篇论述。'},
+{ id:'sf', t:'结构与功能的关系（答题方法论）', q:'第17章 思考题7',
+  lead:'这类题的得分点不在背得多，而在于把「结构参数」与「功能需求」逐条对应起来，再归纳成演化规律。',
+  rows:[
+    ['面积与效率','鳃丝、小肠绒毛、肺泡、盲肠、马氏管的游离端，都是把交换面积做到最大'],
+    ['厚度与距离','扁形动物扁平化、肺泡壁单层上皮、毛细血管壁一层细胞，都是为了缩短扩散距离'],
+    ['分区与专一','消化道分区、口腔分工（咀嚼/刺吸/虹吸）、心脏分腔，功能专一化提高整体效率'],
+    ['管状化与流动','闭管式循环、气管、后肾管，用管道定向运输，替代低效扩散'],
+    ['支持与杠杆','外骨骼＋关节附肢、内骨骼＋肌肉，支持方式的改变直接决定运动效率'],
+    ['规律总结','分化（一种结构一种功能）→ 集中（神经、心脏）→ 表面积最大化 → 功能叠加与冗余减少']
+  ],
+  tpl:'答题模板：先给一对「结构—功能」实例，再给第二对，最后用「分化、集中、表面积最大化」三词收束成规律。举例时优先用水螅/涡虫/蝗虫三个「全能模特」，几乎所有系统都能接上。'}
+];
+
+const QA = [
+{c:1,n:1,q:'名词解释：物种，双名法、生物发生律、肠腔法、端细胞法',r:{"k":"nu"}},
+{c:1,n:2,q:'生物分类的基本等级有哪些？生物分为哪几界？',r:{"k":"ch","n":1}},
+{c:2,n:1,q:'名词解释：原生动物、肉足纲、孢子虫纲、伸缩泡、孢子生殖、接合生殖',r:{"k":"nu"}},
+{c:2,n:2,q:'如何理解原生动物是动物界最原始、最低等的一类动物？',r:{"k":"essay","i":1}},
+{c:2,n:3,q:'原生动物有哪些主要类群？代表动物各是什么？',r:{"k":"ch","n":2}},
+{c:2,n:4,q:'简述原生动物如何完成运动、摄食营养、呼吸、循环、排泄和生殖等各种生活机能。',r:{"k":"ch","n":2}},
+{c:3,n:1,q:'名词解释：海绵动物（多孔动物）；芽球生殖；发育逆转；',r:{"k":"nu"}},
+{c:3,n:2,q:'海绵动物的特点是什么？',r:{"k":"ch","n":3}},
+{c:4,n:1,q:'名词解释：刺胞动物；辐射对称；消化循环腔；钵水母纲；珊瑚纲',r:{"k":"nu"}},
+{c:4,n:2,q:'腔肠动物门的主要特征是什么？（从外部形态、解剖结构、组织分化特点、生殖特点和发育特点等方面来回答）',r:{"k":"ch","n":4}},
+{c:4,n:3,q:'腔肠动物分哪几个纲？代表动物各是什么？',r:{"k":"ch","n":4}},
+{c:5,n:1,q:'名词解释：实质组织、皮肌囊、寄生、原肾管',r:{"k":"nu"}},
+{c:5,n:2,q:'为什么扁形动物比腔肠动物高等？（两侧对称，三胚层，皮肌囊，器官系统，排泄，固定生殖腺，运动能力，消化系统、神经感官特点等。）',r:{"k":"ch","n":5}},
+{c:5,n:3,q:'扁形动物门分成哪几纲？代表动物各是什么？',r:{"k":"ch","n":5}},
+{c:5,n:5,q:'吸虫和绦虫营寄生生活，其形态结构与涡虫比较发生了哪些变化？（从运动结构和机能、神经感觉结构机能、消化系统结构机能、生殖系统结构机能、附着器官结构机能、生活史复杂程度、且多个幼体阶段、多个宿主等方面）。',r:{"k":"ch","n":5}},
+{c:5,n:6,q:'两侧对称、中胚层出现的生物学意义是什么？',r:{"k":"tp","id":"sym"}},
+{c:6,n:1,q:'名词解释：假体腔、孤雌生殖、混交雌体',r:{"k":"nu"}},
+{c:6,n:2,q:'原腔动物的主要特征是什么？',r:{"k":"ch","n":6}},
+{c:6,n:3,q:'试述轮虫动物的主要特征、生殖发育的特殊性及其意义。特征包括：身体分为哪几部分大小特点、外形特点（头冠）、结构、怎么呼吸、排泄系统、消化系统等。怎么生殖？',r:{"k":"ch","n":6}},
+{c:6,n:4,q:'阐述体腔的结构、演化历程及其意义。',r:{"k":"tp","id":"coelom"}},
+{c:7,n:1,q:'名词解释：裂体腔（真体腔）；同律分节；疣足；后肾管；多毛类；寡毛类；环节动物',r:{"k":"nu"}},
+{c:7,n:2,q:'比较环节动物三个纲的特点（多毛纲、寡毛纲、蛭纲：形态、结构、生殖、发育等的差异）。各代表动物是什么？',r:{"k":"essay","i":23}},
+{c:7,n:3,q:'环节动物的主要特征是什么？（为什么说环节动物是无脊椎动物高等种类的开始？）',r:{"k":"ch","n":7}},
+{c:7,n:4,q:'以环毛蚓为例，指出环节动物进步性特征及其进化意义。',r:{"k":"ch","n":7}},
+{c:8,n:1,q:'名词解释：外套膜；开管式循环；瓣鳃纲；腹足纲；头足纲',r:{"k":"nu"}},
+{c:8,n:2,q:'软体动物的主要特征是什么？',r:{"k":"essay","i":7}},
+{c:8,n:3,q:'软体动物分为几个纲？代表动物？',r:{"k":"ch","n":8}},
+{c:8,n:4,q:'阐述河蚌等瓣鳃纲动物（或者田螺腹足纲、或者乌贼头足纲）的形态结构对其生活方式的适应（从外形对称形式、贝壳形态和数量、头、足、外套膜、呼吸特点、血液循环特点、神经特点、发育特点和生活方式等方面阐述）。',r:{"k":"ch","n":8}},
+{c:8,n:5,q:'分析头足纲动物形态结构与其快速运动生活习性如何相适应。（头部发达？视觉如何？运动器官？骨骼是否轻便？感官是什么？发达？是否有鳍？是否流线型外形？肌肉发达？呼吸？循环特点？捕食能力？）',r:{"k":"ch","n":8}},
+{c:9,n:1,q:'名词解释：气管、复眼、混合体腔、变态、口器、几丁质外骨骼、马氏管、螯肢亚门、甲壳亚门、六足亚门',r:{"k":"nu"}},
+{c:9,n:2,q:'节肢动物比环节动物高等表现在那些方面？（异律分节？分部？附肢怎么分节？种类？灵活性？外骨骼、肌肉、神经、感官、呼吸系统、排泄系统、循环系统等方面特点来说明）',r:{"k":"ch","n":9}},
+{c:9,n:3,q:'简要比较肢口纲、蛛形纲、甲壳纲、多足纲及昆虫纲的特点和生活方式。（身体分部特点？附肢种类？附肢形态（触角、口器、单双肢型等等）？头部结构、运动结构、呼吸器官、排泄、神经、感官、发育等方面特点）',r:{"k":"essay","i":24}},
+{c:9,n:4,q:'昆虫为什么能适应陆地生活，且种类繁多？',r:{"k":"essay","i":25}},
+{c:9,n:5,q:'请阐述节肢动物种类繁多、分布广泛的原因（阐述节肢动物对各种环境生活的适应性特征表现在哪些方面。）',r:{"k":"essay","i":25}},
+{c:9,n:6,q:'举例说明水生和陆生的节肢动物形态结构是如何与其生活习性想适应的。（水生可以是虾蟹，陆生可以是昆虫，各自如何适应水生，如何适应陆生。从几丁质骨骼、身体分节分部、附肢及其分节特点、肌肉特点、呼吸器官、运动器官、感觉器官、生殖特点等来说明）',r:{"k":"ch","n":9}},
+{c:10,n:1,q:'名词解释：原口动物、后口动物、棘皮动物、呼吸树',r:{"k":"nu"}},
+{c:10,n:2,q:'为什么说棘皮动物是无脊椎动物中高等类群？',r:{"k":"ch","n":10}},
+{c:10,n:3,q:'概述棘皮动物的特征。',r:{"k":"ch","n":10}},
+{c:10,n:4,q:'简述半索动物和棘皮动物的演化关系。',r:{"k":"ch","n":10}},
+{c:11,n:1,q:'名词解释：逆行变态、颌口类、无头类、尾索动物，头索动物、脊索动物、脊椎动物',r:{"k":"nu"}},
+{c:11,n:2,q:'脊索动物的主要特征是什么？试加以简略说明。',r:{"k":"ch","n":11}},
+{c:11,n:3,q:'阐述非脊索动物和脊索动物差异特征。',r:{"k":"essay","i":26}},
+{c:11,n:4,q:'简述尾索动物和头索动物的主要特征。',r:{"k":"essay","i":11}},
+{c:11,n:5,q:'脊椎动物进步特点表现在哪些方面？',r:{"k":"ch","n":11}},
+{c:11,n:6,q:'简述文昌鱼结构的原始性、特化性（适应埋栖滤食生活的特化）和进步性。',r:{"k":"ch","n":11}},
+{c:12,n:1,q:'名词解释：无颌类、鳃囊',r:{"k":"nu"}},
+{c:12,n:2,q:'圆口动物特化的特征有哪些？',r:{"k":"ch","n":12}},
+{c:12,n:3,q:'鱼类比圆口动物进步的主要特征是什么？',r:{"k":"ch","n":12}},
+{c:12,n:4,q:'鱼类适应水生生活的主要特点是什么？',r:{"k":"ch","n":12}},
+{c:13,n:1,q:'名词解释：咽式呼吸、五趾型附肢、变温动物、有尾目，无足目（蚓螈目）',r:{"k":"nu"}},
+{c:13,n:2,q:'两栖动物从水生过渡到陆生面临哪些问题？两栖动物初步适应陆地生活的特点是什么？其不完善的特点有哪些？',r:{"k":"essay","i":13}},
+{c:13,n:3,q:'两栖动物有哪些主要目？代表动物是什么？',r:{"k":"ch","n":13}},
+{c:13,n:4,q:'以大鲵和牛蛙为例，比较两栖动物有尾目和和无尾目的生态习性和形态结构差异。',r:{"k":"ch","n":13}},
+{c:14,n:1,q:'名词解释：羊膜卵；龟鳖目；喙头目；蜥蜴目；胸廓；次生颚；',r:{"k":"nu"}},
+{c:14,n:2,q:'论述羊膜卵的特点及其生物学意义。',r:{"k":"essay","i":14}},
+{c:14,n:3,q:'爬行动物适应干燥陆地生活的主要特征有哪些？',r:{"k":"essay","i":15}},
+{c:14,n:4,q:'概述爬行动物比两栖动物进步的特征（从皮肤、骨骼、肌肉、循环、呼吸、排泄、神经、感官、繁殖等方面）',r:{"k":"ch","n":14}},
+{c:14,n:5,q:'爬行动物有哪些主要目？代表动物是什么？',r:{"k":"ch","n":14}},
+{c:15,n:1,q:'名词解释：双重呼吸；平胸总目；企鹅总目；突胸总目',r:{"k":"nu"}},
+{c:15,n:2,q:'鸟类适应飞翔生活的特征是什么？（从外形、羽毛、前肢特化为翼、皮肤特点、骨骼特点、呼吸器官特点和双重呼吸、肌肉系统特点、循环系统特点、神经和感官特点、消化系统特点等方面论述）',r:{"k":"ch","n":15}},
+{c:15,n:3,q:'鸟类比爬行类进步性的特征是什么？（列出6点）',r:{"k":"ch","n":15}},
+{c:16,n:1,q:'名词解释：胎生；胎盘；原兽亚纲（单孔类）；后兽亚纲（有袋类）；真兽亚纲',r:{"k":"nu"}},
+{c:16,n:2,q:'哺乳动物在系统演化中的进步性特征表现在哪些方面？（6个方面）',r:{"k":"essay","i":17}},
+{c:16,n:3,q:'哺乳动物比爬行动物更适应陆生的特点是什么？（恒温特点、胎生哺乳特点、神经感官是否更发达、肌肉和骨骼的特点是否更适合陆生，呼吸系统、循环系统、消化系统等是否在哪些方面更适合陆生）',r:{"k":"ch","n":16}},
+{c:16,n:4,q:'哺乳动物有哪些主要类群？代表动物？',r:{"k":"ch","n":16}},
+{c:17,n:1,q:'论述动物的呼吸系统的演化历程（从原生动物、腔肠动物、扁形动物、线虫动物、环节动物、软体动物到节肢动物）。',r:{"k":"tp","id":"resp"}},
+{c:17,n:2,q:'从运动的结构和运动机能角度，论述非脊索动物的演化趋势（从原生动物、腔肠动物、扁形动物、线虫动物、环节动物、软体动物到节肢动物）。',r:{"k":"tp","id":"move"}},
+{c:17,n:3,q:'从消化系统结构和消化吸收机能角度，论述非脊索动物的演化趋势（从原生动物、腔肠动物、扁形动物、线虫动物、环节动物、软体动物、节肢动物、棘皮动物）。',r:{"k":"tp","id":"digest"}},
+{c:17,n:4,q:'从腔肠动物（水螅）到扁形动物（涡虫）、再到线虫动物（蛔虫）的形态结构变化，论述动物进化的趋势。',r:{"k":"tpList"}},
+{c:17,n:5,q:'从线虫动物（蛔虫）到环节动物（环毛蚓）、再到节肢动物（蝗虫）的形态结构变化，论述动物进化的趋势。',r:{"k":"tpList"}},
+{c:17,n:6,q:'列举脊椎动物进化史上重大的进步事件，并论述每一个进步事件的生物学意义。',r:{"k":"tp","id":"vert"}},
+{c:17,n:7,q:'请以2—3种器官系统的演化为例，阐述结构与功能的关系及其在进化上的意义和演化规律。',r:{"k":"tp","id":"sf"}}
+];
+/* ===== 逐题重要度：1 必背（录音/记忆点名）、2 常考（大纲常规题） ===== */
+const QRANK = {'1|2':2,'2|2':2,'2|3':2,'2|4':2,'3|2':1,'4|2':2,'4|3':2,'5|2':1,'5|3':2,'5|5':2,'5|6':2,'6|2':2,'6|3':2,'6|4':1,'7|2':2,'7|3':1,'7|4':1,'8|2':2,'8|3':1,'8|4':2,'8|5':1,'9|2':1,'9|3':1,'9|4':1,'9|5':1,'9|6':1,'10|2':2,'10|3':1,'10|4':2,'11|2':2,'11|3':2,'11|4':2,'11|5':2,'11|6':1,'12|2':2,'12|3':2,'12|4':2,'13|2':1,'13|3':2,'13|4':1,'14|2':1,'14|3':1,'14|4':1,'14|5':2,'15|2':1,'15|3':2,'16|2':2,'16|3':1,'16|4':1,'17|1':1,'17|2':1,'17|3':1,'17|4':1,'17|5':1,'17|6':1,'17|7':1};
+QA.forEach(q => { q.lv = QRANK[q.c + '|' + q.n] || 2; });
+function qaStar(lv){ return '<i class="b lv' + lv + '">' + (lv === 1 ? '★★★' : '★★') + '</i>'; }
+function qaTag(r){
+  if(r.k === 'nu') return '<button class="qtag nu" onclick="location.hash=\'#terms\'">名词速查</button>';
+  if(r.k === 'essay') return '<button class="qtag es" onclick="qaGo(\'essay\',' + r.i + ')">论述要点</button>';
+  if(r.k === 'tp') return '<button class="qtag tp" onclick="qaGo(\'tp\',\'' + r.id + '\')">进化专题</button>';
+  if(r.k === 'tpList') return '<button class="qtag tp" onclick="qaGo(\'tpList\')">进化专题</button>';
+  return '<button class="qtag ch" onclick="location.hash=\'#chapter/' + r.n + '\'">章节页</button>';
+}
+function renderQA(){
+  let h = '<div class="sec"><h3><span>复习思考题全表 · 72 问逐条定位</span>' + lvBadge(1) + '</h3>' +
+    '<p class="tiny" style="margin:-6px 0 12px 12px">按你发来的复习思考题原文整理，共 16 名词 + 49 问答 + 7 论述。<b>★★★</b> 是你在课堂记忆或录音里点过名的题，优先吃透；<b>★★</b> 是大纲里的常规题，按点答即可。右侧是答案位置，点一下跳过去。</p>';
+  let last = 0;
+  QA.forEach(q => {
+    if(q.c !== last){ last = q.c; const c = CH.find(x => x.n === q.c) || {};
+      h += '<div class="qch">第' + num(q.c) + '章 · ' + (c.t || '') + '</div>'; }
+    h += '<div class="qrow"><b>' + q.n + '</b><span>' + q.q + (q.r && q.r.k === 'nu' ? '' : qaStar(q.lv)) + '</span>' + qaTag(q.r) + '</div>';
+  });
+  document.getElementById('qaBody').innerHTML = h + '</div>';
+}
+function qaGo(kind, arg){
+  if(kind === 'essay'){
+    mode = 'essay'; cardQ = []; qOrder = [];
+    location.hash = '#quiz';
+    setTimeout(() => { const el = document.getElementById('esq-' + arg); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+  } else if(kind === 'tp'){
+    location.hash = '#topic';
+    setTimeout(() => { const el = document.getElementById('tp-' + arg); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+  } else {
+    location.hash = '#topic';
+    setTimeout(() => window.scrollTo({top: 0, behavior:'smooth'}), 120);
+  }
+}
+
+function renderTopic(){
+  renderQA();
+  document.getElementById('topicToc').innerHTML = TOPICS.map((t,i) =>
+    '<a href="javascript:void 0" onclick="document.getElementById(\'tp-' + t.id + '\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">' + t.t + '</a>').join('');
+  document.getElementById('topicBody').innerHTML = TOPICS.map(t =>
+    '<div class="topic" id="tp-' + t.id + '"><h3>' + t.t + '<span class="q">' + t.q + '</span></h3>' +
+    '<p class="tiny" style="line-height:1.9;margin:6px 0 0">' + t.lead + '</p>' +
+    '<div class="chain">' + t.rows.map(r => '<div class="row"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>').join('') + '</div>' +
+    '<div class="tpl">' + t.tpl + '</div></div>').join('') +
+    '<div class="note">这些链条与第十七章的七道思考题一一对应。默写时先只看「类群」一列，逐行把结构与意义说出来；说不出的行，回到对应章节页看要点。</div>';
+}
+
+/* ==================================================================
+   自测
+   ================================================================== */
+let mode = 'mcq', qOrder = [], qi = 0, answered = false, cardQ = [], ci = 0, cardShown = false;
+
+function renderQuiz(){
+  document.querySelectorAll('#modebar button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  document.getElementById('quizFilters').innerHTML = (mode === 'mcq' || mode === 'fig') ? '' : filterHTML();
+  if(mode === 'mcq') renderMCQ();
+  if(mode === 'fig') renderFig();
+  if(mode === 'card') renderCard();
+  if(mode === 'essay') renderEssay();
+}
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+function renderMCQ(){
+  if(!qOrder.length){ qOrder = shuffle(DATA.mcq.map((q,i)=>i)); qi = 0; }
+  const idx = qOrder[qi], q = DATA.mcq[idx];
+  const chName = (CH.find(c => c.n === q.ch) || {}).t || '';
+  document.getElementById('quizBody').innerHTML =
+    '<div class="qbox"><div class="qmeta">第 ' + (qi+1) + ' / ' + qOrder.length + ' 题 · 第' + num(q.ch) + '章 ' + chName + '</div>' +
+    '<div class="qtext">' + q.q + '</div><div class="opts">' +
+    q.o.map((o,i) => '<button class="opt" data-i="' + i + '" onclick="pick(' + i + ')">' + String.fromCharCode(65+i) + '. ' + o + '</button>').join('') +
+    '</div><div class="exp" id="exp"><b>解析：</b>' + q.e + '</div>' +
+    '<div class="btnrow"><button class="btn" onclick="nextQ()">下一题</button>' +
+    '<button class="btn ghost" onclick="qOrder=[];renderMCQ()">重新洗牌</button>' +
+    '<span class="tiny">答错自动进错题本，答对自动移出</span></div></div>';
+  answered = false;
+}
+function pick(i){
+  if(answered) return;
+  answered = true;
+  const idx = qOrder[qi], q = DATA.mcq[idx];
+  document.querySelectorAll('#quizBody .opt').forEach((b,k) => {
+    if(k === q.a) b.classList.add('right');
+    if(k === i && i !== q.a) b.classList.add('wrong');
+  });
+  document.getElementById('exp').classList.add('on');
+  if(i !== q.a){ if(ST.wrong.indexOf(idx) < 0) ST.wrong.push(idx); }
+  else { ST.wrong = ST.wrong.filter(x => x !== idx); }
+  save();
+}
+function nextQ(){ qi = (qi + 1) % qOrder.length; renderMCQ(); }
+
+function buildCardQueue(){
+  const due = dueList().sort((a,b) => card(a.id).due - card(b.id).due);
+  const weak = ALL.filter(t => !isDue(card(t.id)) && (mark(t.id) === 2 || mark(t.id) === 3) && pass(t.lv));
+  const fresh = shuffle(ALL.filter(t => mark(t.id) === 0 && pass(t.lv))).slice(0, 20);
+  cardQ = due.filter(t => pass(t.lv)).concat(weak, fresh).slice(0, 40);
+  ci = 0; cardShown = false;
+}
+function renderCard(){
+  if(!cardQ.length){
+    buildCardQueue();
+    if(!cardQ.length){ document.getElementById('quizBody').innerHTML = '<div class="empty">当前筛选下没有可复习的卡片。把筛选改成「全部」，或去章节页标几个「模糊」。</div>'; return; }
+  }
+  if(ci >= cardQ.length){
+    const d = dueList().length;
+    document.getElementById('quizBody').innerHTML = '<div class="empty">这一轮 ' + cardQ.length + ' 张过完了。<br>队列中仍有 <b>' + d + '</b> 张到期卡片。<br><br><button class="btn" onclick="cardQ=[];renderCard()">再来一轮</button></div>';
+    return;
+  }
+  const t = cardQ[ci], c = card(t.id), b = c ? c.b : 0;
+  document.getElementById('quizBody').innerHTML =
+    '<div class="flash" onclick="revealCard()">' +
+      (cardShown
+        ? '<div class="fa">' + t.v + '</div><div class="fh">第' + num(t.ch) + '章 · ' + LBL[t.lv] + ' · 点击翻回正面</div>'
+        : '<div class="fq">' + t.k + '</div><div class="fh">第' + num(t.ch) + '章 · ' + LBL[t.lv] + (t.hard ? ' · 难记' : '') + ' · 点击翻面</div>') +
+    '</div><div class="grade">' +
+      '<button class="btn ghost" onclick="gradeCard(1)">✓ 掌握</button>' +
+      '<button class="btn ghost" onclick="gradeCard(2)">~ 模糊</button>' +
+      '<button class="btn ghost" onclick="gradeCard(3)">✗ 不会</button>' +
+    '</div><div class="tiny" style="text-align:center;margin-top:12px">' + (ci+1) + ' / ' + cardQ.length +
+    ' · 记忆档位 ' + b + ' / 6 · 下一轮间隔 ' + IVL[Math.min(b,6)] + ' 天</div>';
+}
+function revealCard(){ cardShown = !cardShown; renderCard(); }
+function gradeCard(s){
+  const t = cardQ[ci], c = card(t.id), b = c ? c.b : 0;
+  const nb = s === 1 ? Math.min(b + 1, 6) : (s === 2 ? Math.max(0, b - 1) : 0);
+  ST.terms[t.id] = s;
+  ST.cards[t.id] = {b:nb, due: Date.now() + IVL[nb] * DAY};
+  save();
+  ci++; cardShown = false; renderCard();
+}
+
+function essayCard(e, badge){
+  const i = DATA.essays.indexOf(e);
+  return '<div class="esq" id="esq-' + i + '"><h3>' + e.q + badge + '</h3><div class="src">第' + num(e.ch) + '章</div>' +
+  '<button class="btn ghost" onclick="var p=this.parentElement.querySelector(\'.pts\');p.classList.toggle(\'on\');this.textContent=p.classList.contains(\'on\')?\'收起要点\':\'看答题要点\'">看答题要点</button>' +
+  '<button class="btn ghost" style="margin-left:8px" onclick="toggleEssay(' + i + ',this)">' + (ST.essay[i] ? '已背过 ✓' : '标记已背') + '</button>' +
+  '<div class="pts"><ul>' + e.pts.map(p => '<li>' + p + '</li>').join('') + '</ul></div></div>';
+}
+function renderEssay(){
+  const lun = DATA.essays.filter(e => e.lun);
+  const wen = DATA.essays.filter(e => !e.lun);
+  let h = '<div class="note" style="margin-bottom:6px"><b>论述题只有 7 道，全部出自第 17 章</b>（老师发的），卷面 1 题 15 分；其余题目都是问答 6 分档，答到 5～6 条要点即可，不要摊成论述。</div>';
+  h += '<h3 style="margin:20px 0 8px">一、论述题 · 15 分（7 道，必背）</h3>' + lun.map(e => essayCard(e, '<i class="b lv1">论述 15 分</i>')).join('');
+  h += '<h3 style="margin:24px 0 8px">二、问答题要点 · 6 分档（逐条列点即可）</h3>' + wen.map(e => essayCard(e, '<i class="b lv2">问答 6 分</i>')).join('');
+  h += '<div class="note">先自己列提纲，再展开要点对照。论述题按「结构 → 功能 → 进化意义」三层写；问答题按点作答、每点一句话。</div>';
+  document.getElementById('quizBody').innerHTML = h;
+}
+function toggleEssay(i, el){
+  if(ST.essay[i]) delete ST.essay[i]; else ST.essay[i] = 1;
+  save();
+  el.textContent = ST.essay[i] ? '已背过 ✓' : '标记已背';
+}
+
+/* ==================================================================
+   复习队列
+   ================================================================== */
+function renderWrong(){
+  const wrongQ = ST.wrong.map(i => ({i:i, q: DATA.mcq[i]})).filter(x => x.q);
+  const weak = ALL.filter(t => mark(t.id) === 2 || mark(t.id) === 3);
+  const due = dueList().sort((a,b) => card(a.id).due - card(b.id).due);
+  let h = '';
+
+  h += '<div class="sec"><h3><span>选择题错题 · ' + wrongQ.length + ' 道</span></h3>';
+  h += wrongQ.length ? wrongQ.map(x =>
+    '<div class="trow"><div class="tmain"><div class="tterm">' + x.q.q + '</div>' +
+    '<div class="tdef">正确答案：<b>' + String.fromCharCode(65 + x.q.a) + '. ' + x.q.o[x.q.a] + '</b><br>' + x.q.e + '</div></div>' +
+    '<div class="tmark"><button onclick="dropWrong(' + x.i + ')">已解决</button></div></div>').join('')
+    : '<div class="tiny" style="padding:12px 0">还没有错题。去自测刷一轮选择题。</div>';
+  h += '</div>';
+
+  h += '<div class="sec"><h3><span>今日到期卡片 · ' + due.length + ' 张</span></h3>';
+  h += due.length ? due.map(t =>
+    '<div class="trow"><div class="tmain"><div class="tterm">' + t.k + lvBadge(t.lv) + hardBadge(t.hard) + '<span class="pill">第' + num(t.ch) + '章</span></div>' +
+    '<div class="tdef">' + t.v + '</div></div>' +
+    '<div class="tmark"><button onclick="doneCard(\'' + t.id.replace(/'/g,"\\'") + '\')">记住了</button></div></div>').join('')
+    : '<div class="tiny" style="padding:12px 0">今天没有到期卡片。翻卡自测后会按 1、2、4、7、15、30 天的间隔重新排期。</div>';
+  h += '</div>';
+
+  h += '<div class="sec"><h3><span>待攻名词 · ' + weak.length + ' 条</span></h3>';
+  h += weak.length ? weak.map(t =>
+    '<div class="trow"><div class="tmain"><div class="tterm">' + t.k + lvBadge(t.lv) + hardBadge(t.hard) + '<span class="pill">第' + num(t.ch) + '章</span></div>' +
+    '<div class="tdef">' + t.v + '</div></div>' +
+    '<div class="tmark"><button onclick="setMark(\'' + t.id.replace(/'/g,"\\'") + '\',1,this)">已掌握</button></div></div>').join('')
+    : '<div class="tiny" style="padding:12px 0">没有待攻的名词。在章节页或名词速查里标「模糊」「不会」，就会出现在这里。</div>';
+  h += '</div>';
+  document.getElementById('wrongBody').innerHTML = h;
+}
+function dropWrong(i){ ST.wrong = ST.wrong.filter(x => x !== i); save(); renderWrong(); }
+function doneCard(id){
+  const b = card(id) ? card(id).b : 0, nb = Math.min(b + 1, 6);
+  ST.terms[id] = 1; ST.cards[id] = {b:nb, due: Date.now() + IVL[nb] * DAY};
+  save(); renderWrong();
+}
+
+/* ==================================================================
+   事件
+   ================================================================== */
+document.querySelectorAll('#modebar button').forEach(b => {
+  b.onclick = () => { mode = b.dataset.mode; cardQ = []; qOrder = []; renderQuiz(); };
+});
+document.getElementById('termSearch').addEventListener('input', e => { termFilter = e.target.value; renderTerms(); });
+window.addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>
